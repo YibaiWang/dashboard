@@ -1,10 +1,14 @@
 {
   "session": "Laser Diode + LED",
   "project": "1116AL LED/LD series-R study",
-  "updated": "2026-12-02 14:43",
+  "updated": "2026-12-02 14:54",
   "status": "active",
   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports. The LED analyzer handles pulse-width and current-limit series automatically; all changes are tested headless and reviewed by Codex.",
   "done": [
+    {
+      "time": "2026-12-02 14:54",
+      "item": "TLM analyzer: slide deck export per sample folder (one slide per version plus a summary slide with both comparison figures and the concluding table); figure export split into two buttons so both images download"
+    },
     {
       "time": "2026-12-02 14:43",
       "item": "TLM analyzer: one-click slide export in the user's deck style (template, figure, native table), copy-table design matching the slides, main figure opens at the report current"
