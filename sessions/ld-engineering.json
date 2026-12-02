@@ -1,0 +1,99 @@
+{
+  "session": "LD Engineering",
+  "project": "1116AL LED/LD series-R study",
+  "updated": "2026-12-02",
+  "status": "active",
+  "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer can now compare several measured versions of one sample at a chosen current. The LED analyzer handles pulse-width and current-limit series automatically, and both were tested headless and reviewed by Codex. Next is applying the tools to the next round of measurements.",
+  "done": [
+    {
+      "date": "2026-12-02",
+      "item": "TLM analyzer: separate current slider for the version comparison, kept in sync with dragging and the report-current box"
+    },
+    {
+      "date": "2026-12-02",
+      "item": "TLM analyzer: draggable current line in the comparison figures; parameter legends list each version's value"
+    },
+    {
+      "date": "2026-12-02",
+      "item": "TLM analyzer: all versions' TLM fits combined in one gray-scale panel, with matching overlays and a one-page PNG export"
+    },
+    {
+      "date": "2026-12-02",
+      "item": "TLM analyzer: 'report at I' setting (exact fit at one current) and a sample -> v1/v2/v3 version comparison table and figures"
+    },
+    {
+      "date": "2026-12-01",
+      "item": "LED analyzer: current-limit (repeat-sweep) series with per-device drift figures and a common fit window"
+    },
+    {
+      "date": "2026-12-01",
+      "item": "LED analyzer: detection of pulsed points clamped below the compliance limit, applied to all folders"
+    },
+    {
+      "date": "2026-12-01",
+      "item": "LED analyzer: pulse-condition comparison (pulse-width / duty-cycle series) read automatically from folder label and CSV settings"
+    },
+    {
+      "date": "2026-11-23",
+      "item": "Series-resistance estimate workbook made the standard, with sliders, cited sources and model notes"
+    },
+    {
+      "date": "2026-11-24",
+      "item": "TLM analyzer flags poor fits (R² below threshold) in yellow across parameters, tables and data points"
+    },
+    {
+      "date": "2026-11-23",
+      "item": "Vertical test-structure proposal (PDF) with verified sources; vectorized low-bias pTLM plot"
+    }
+  ],
+  "findings": [
+    {
+      "text": "Low-current p-TLM on p-on-n epi is published practice (Maaskant 2002; Lewis 2007)",
+      "tag": "sourced"
+    },
+    {
+      "text": "This wafer shows heavy junction leakage and non-ohmic contacts",
+      "tag": "my data"
+    },
+    {
+      "text": "So low-current p-TLM here gives only a rough bound",
+      "tag": "derived here"
+    },
+    {
+      "text": "Contact resistivity from TLM is Rsh*LT^2 (Berger 1972); dividing by pad area underestimates the TLM contact resistance for long contacts",
+      "tag": "sourced"
+    },
+    {
+      "text": "The current-spreading length shrinks as current density rises; the workbook uses its high-current limit, so its crowding term is a worst case",
+      "tag": "derived here"
+    },
+    {
+      "text": "Laser-diode resistance is dominated by the vertical path; the LED's extra resistance comes from lateral and perimeter terms",
+      "tag": "derived here"
+    },
+    {
+      "text": "Repeated pulsed sweeps at rising current limit: some devices improve with each sweep (burn-in-like), one drifts up at high current",
+      "tag": "my data"
+    },
+    {
+      "text": "In pulsed mode the source clamps below the set compliance, so earlier compliance checks missed those points",
+      "tag": "my data"
+    },
+    {
+      "text": "Clamp detection leaves the long-pulse (750 µs) and CW fit values unchanged, so they are not clamp artefacts",
+      "tag": "my data"
+    },
+    {
+      "text": "Cause of the odd long-pulse / CW fit values",
+      "tag": "open"
+    }
+  ],
+  "open": [
+    "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison (waits on user / data)",
+    "Analyse the low-bias pTLM sweeps for linearity below about 1 V (waits on user go-ahead)",
+    "Refit and accept fit windows for the long-pulse and CW LED runs before reading pulse trends (user)",
+    "Verify remaining workbook sources: Mg activation and p-AlGaN mobility references (user / literature)",
+    "Duty-cycle-series folders are not yet tested with real data (data)"
+  ],
+  "next": "Load the first measured v1/v2/v3 TLM sample into the updated analyzer and review the comparison at the report current."
+}

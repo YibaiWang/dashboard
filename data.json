@@ -1,0 +1,333 @@
+{
+ "built": "2026-12-02 12:34",
+ "sessions": [
+  {
+   "session": "读博日记 + daily update",
+   "project": "PhD diary log and daily update emails",
+   "updated": "2026-12-02",
+   "status": "active",
+   "conclusion": "A nightly job collects the prompts given to the working sessions into one dated diary page per day. Daily update emails are drafted on request and left for the user to review and send.",
+   "done": [
+    {
+     "date": "2026-12-02",
+     "item": "Nightly diary run up to date"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Diary builder and daily scheduled task set up"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Daily-update email format set up; drafts are never sent automatically"
+    }
+   ],
+   "findings": [],
+   "open": [
+    "Research summaries are on request only; ask for the next one when wanted (user)"
+   ],
+   "next": "Keep the nightly job running; draft the next daily update when asked."
+  },
+  {
+   "session": "LD Engineering",
+   "project": "1116AL LED/LD series-R study",
+   "updated": "2026-12-02",
+   "status": "active",
+   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer can now compare several measured versions of one sample at a chosen current. The LED analyzer handles pulse-width and current-limit series automatically, and both were tested headless and reviewed by Codex. Next is applying the tools to the next round of measurements.",
+   "done": [
+    {
+     "date": "2026-12-02",
+     "item": "TLM analyzer: separate current slider for the version comparison, kept in sync with dragging and the report-current box"
+    },
+    {
+     "date": "2026-12-02",
+     "item": "TLM analyzer: draggable current line in the comparison figures; parameter legends list each version's value"
+    },
+    {
+     "date": "2026-12-02",
+     "item": "TLM analyzer: all versions' TLM fits combined in one gray-scale panel, with matching overlays and a one-page PNG export"
+    },
+    {
+     "date": "2026-12-02",
+     "item": "TLM analyzer: 'report at I' setting (exact fit at one current) and a sample -> v1/v2/v3 version comparison table and figures"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "LED analyzer: current-limit (repeat-sweep) series with per-device drift figures and a common fit window"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "LED analyzer: detection of pulsed points clamped below the compliance limit, applied to all folders"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "LED analyzer: pulse-condition comparison (pulse-width / duty-cycle series) read automatically from folder label and CSV settings"
+    },
+    {
+     "date": "2026-11-23",
+     "item": "Series-resistance estimate workbook made the standard, with sliders, cited sources and model notes"
+    },
+    {
+     "date": "2026-11-24",
+     "item": "TLM analyzer flags poor fits (R² below threshold) in yellow across parameters, tables and data points"
+    },
+    {
+     "date": "2026-11-23",
+     "item": "Vertical test-structure proposal (PDF) with verified sources; vectorized low-bias pTLM plot"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Low-current p-TLM on p-on-n epi is published practice (Maaskant 2002; Lewis 2007)",
+     "tag": "sourced"
+    },
+    {
+     "text": "This wafer shows heavy junction leakage and non-ohmic contacts",
+     "tag": "my data"
+    },
+    {
+     "text": "So low-current p-TLM here gives only a rough bound",
+     "tag": "derived here"
+    },
+    {
+     "text": "Contact resistivity from TLM is Rsh*LT^2 (Berger 1972); dividing by pad area underestimates the TLM contact resistance for long contacts",
+     "tag": "sourced"
+    },
+    {
+     "text": "The current-spreading length shrinks as current density rises; the workbook uses its high-current limit, so its crowding term is a worst case",
+     "tag": "derived here"
+    },
+    {
+     "text": "Laser-diode resistance is dominated by the vertical path; the LED's extra resistance comes from lateral and perimeter terms",
+     "tag": "derived here"
+    },
+    {
+     "text": "Repeated pulsed sweeps at rising current limit: some devices improve with each sweep (burn-in-like), one drifts up at high current",
+     "tag": "my data"
+    },
+    {
+     "text": "In pulsed mode the source clamps below the set compliance, so earlier compliance checks missed those points",
+     "tag": "my data"
+    },
+    {
+     "text": "Clamp detection leaves the long-pulse (750 µs) and CW fit values unchanged, so they are not clamp artefacts",
+     "tag": "my data"
+    },
+    {
+     "text": "Cause of the odd long-pulse / CW fit values",
+     "tag": "open"
+    }
+   ],
+   "open": [
+    "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison (waits on user / data)",
+    "Analyse the low-bias pTLM sweeps for linearity below about 1 V (waits on user go-ahead)",
+    "Refit and accept fit windows for the long-pulse and CW LED runs before reading pulse trends (user)",
+    "Verify remaining workbook sources: Mg activation and p-AlGaN mobility references (user / literature)",
+    "Duty-cycle-series folders are not yet tested with real data (data)"
+   ],
+   "next": "Load the first measured v1/v2/v3 TLM sample into the updated analyzer and review the comparison at the report current."
+  },
+  {
+   "session": "Literature Reading",
+   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
+   "updated": "2026-12-02",
+   "status": "waiting-on-user",
+   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved open-access sources (Claude-verified when Codex was throttled). It finished the current-crowding paper read, the water-film sample mounting question, pulse-width and duty-cycle literature on R_s and V_on, junction-heating formulas, two rounds of etch-chemistry research loops, and a quick loop scan on spectrometer gratings. Four deep-read reports are drafts waiting for the user's approval, and the latest skill changes still need to be committed through Github Manager.",
+   "done": [
+    {
+     "date": "2026-12-02",
+     "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map"
+    },
+    {
+     "date": "2026-12-02",
+     "item": "Session handoff written (rules, skills, finished topics, open items)"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Junction self-heating formulas (typeset HTML)"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure"
+    },
+    {
+     "date": "2026-11-30",
+     "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Guo et al. SPIE paper: one equation is misprinted (the book version is correct); saturation is mostly thermal",
+     "tag": "derived here"
+    },
+    {
+     "text": "van Deurzen et al. (arXiv:2109.10515): the quoted mirror-loss example is twice the value given by the paper's own equation",
+     "tag": "derived here"
+    },
+    {
+     "text": "Cho et al. 2020: only a pure-Cl2 slow etch finish gave an ohmic n-contact on high-Al AlGaN",
+     "tag": "sourced"
+    },
+    {
+     "text": "Ghosh et al. 2024: hot TMAH smooths m-plane AlGaN sidewalls but not a-plane",
+     "tag": "sourced"
+    },
+    {
+     "text": "Grating efficiency peaks at the blaze wavelength and falls off faster on the short side; second-order light from a 250-265 nm emitter lands near 500-530 nm unless an order-sorting filter blocks it",
+     "tag": "sourced"
+    },
+    {
+     "text": "Spectral stray light is often the dominant uncertainty when single-grating spectrometers measure LEDs (NIST, Zong et al. 2006)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Water-film mount: less water keeps the sample removable; a bake thins the film and can form a strong bond (hypothesis, untested)",
+     "tag": "open"
+    }
+   ],
+   "open": [
+    "Four etch-chemistry deep-read reports are drafts awaiting approval (user)",
+    "phd-reader skill changes are not committed yet (Github Manager)",
+    "Water-film mount: which carrier side (polished/unpolished) was used (user)",
+    "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices (user)",
+    "Optional deeper loops for etch chemistry and spectrometer gratings (user decision)"
+   ],
+   "next": "Get the user's approval on the four draft deep-read reports and their spectrometer details, then export and close out."
+  },
+  {
+   "session": "Obsidian Build",
+   "project": "PhD Mindmap (Obsidian canvas, AlGaN UV-C LED / laser diode literature)",
+   "updated": "2026-12-02",
+   "status": "waiting-on-user",
+   "conclusion": "Built an Obsidian canvas mindmap (Optics → LED / Laser Diode → Growth / Fabrication / Characterization) and grew the UV-C-focused \"PhD Mindmap\" into a literature map of 26 cards: Characterization subsections on current spreading, diode-equation series-resistance fitting, V_on, TLM and pulsed I–V, plus a Fabrication branch with Nagoya University and water bonding. Every paper card carries a verified citation and DOI, read papers are marked ✅ from the user's literature-review slides, and all formulas are LaTeX that Obsidian renders. Each edit was checked by a Codex verify worker; the map now holds only paper-backed topics, never the user's own experiment plans.",
+   "done": [
+    {
+     "date": "2026-12-01",
+     "item": "Converted all card formulas to LaTeX (inline and display); 38 expressions render in KaTeX with no errors; Codex confirmed the math is unchanged"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Added Fabrication → Water Bonding with two papers (Masteika et al. 2014 hydrophilic wafer bonding review; Plößl 1999 wafer direct bonding)"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Removed experiment-plan cards at the user's request; the map now holds only paper-backed topics and paper cards"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Added Pulsed I–V Measurements papers: Reed et al. 2008 (deep-UV LED self-heating vs pulse width / duty cycle) and Xi et al. 2005 (junction temperature in deep-UV LEDs)"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Synced the Guo & Schubert current-crowding card from the literature-review slides (keywords, L_s model, conclusions) and marked it read with ✅; citation corrected to the SPIE version"
+    },
+    {
+     "date": "2026-12-01",
+     "item": "Deleted a duplicate TLM paper card"
+    },
+    {
+     "date": "2026-11-26",
+     "item": "Added citations and DOIs to the current-spreading cards (Kim et al. 2002; Guo & Schubert 2001) and restored a card lost to a sync overwrite"
+    },
+    {
+     "date": "2026-11-23",
+     "item": "Added TLM (Berger 1972) and the Lambert-W exact diode solution (Banwell & Jayakumar 2000) under Characterization"
+    },
+    {
+     "date": "2026-11-23",
+     "item": "Added Nagoya University under Fabrication, worded for AlGaN UV-C devices"
+    },
+    {
+     "date": "2026-11-23",
+     "item": "Created the Optics Mindmap canvas and a copy (later renamed PhD Mindmap), then added the current-spreading branch with two papers"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Current crowds at the mesa edge nearest the n-contact; a thick, low-resistivity n-layer (long current-spreading length) reduces crowding (Guo & Schubert 2001)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Deep-UV LED output falls as pulse width and duty cycle rise and approaches DC at 50 % duty, pointing to self-heating (Reed et al. 2008)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Forward-voltage method is the most accurate junction-temperature probe for deep-UV LEDs (Xi et al. 2005)",
+     "tag": "sourced"
+    },
+    {
+     "text": "No paper found that specifically tests water-film mounting of small samples for lithography; only general hydrophilic-bonding reviews",
+     "tag": "open"
+    },
+    {
+     "text": "A canvas save that came from Obsidian Sync or a stale window once overwrote newer edits; read the canvas before every edit",
+     "tag": "derived here"
+    }
+   ],
+   "open": [
+    "Whether to build a Laser Diode papers branch from the 12 UV-C laser-diode papers on the literature-review slides (waits on user)",
+    "Plößl 1999 card has citation only: abstract not accessible (waits on user access or a PDF)",
+    "A third paper mentioned for the TLM / log-ohmic additions was never named (waits on user)"
+   ],
+   "next": "Ask the user whether to add the UV-C laser-diode papers branch, then mark papers ✅ as they appear in the literature-review slides."
+  },
+  {
+   "session": "Project Manager",
+   "project": "Workspace management and the Codex-workers kit",
+   "updated": "2026-12-02",
+   "status": "active",
+   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and ported it from macOS; the port lives on the kit's windows branch (the PR was closed by choice). Git and GitHub work is routed through the Github Manager session. Today it built this dashboard.",
+   "done": [
+    {
+     "date": "2026-12-02",
+     "item": "Built this sessions dashboard (GitHub Pages)"
+    },
+    {
+     "date": "2026-11-21",
+     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane"
+    },
+    {
+     "date": "2026-11-21",
+     "item": "Headless Codex computer use on Windows working (approved-apps list fix)"
+    },
+    {
+     "date": "2026-11-21",
+     "item": "Workspace rule added: git and GitHub only through the Github Manager session"
+    }
+   ],
+   "findings": [
+    {
+     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
+     "tag": "my data"
+    }
+   ],
+   "open": [
+    "Folder rename of the kit clone (Github Manager), then re-check the plugin install and e2e test"
+   ],
+   "next": "Verify the plugin after the folder move."
+  }
+ ]
+}

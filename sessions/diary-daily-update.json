@@ -1,0 +1,30 @@
+{
+  "session": "读博日记 + daily update",
+  "project": "PhD diary log and daily update emails",
+  "updated": "2026-12-02",
+  "status": "active",
+  "conclusion": "A nightly job collects the prompts given to the working sessions into one dated diary page per day. Daily update emails are drafted on request and left for the user to review and send.",
+  "done": [
+    {
+      "date": "2026-12-02",
+      "item": "Nightly diary run up to date"
+    },
+    {
+      "date": "2026-12-01",
+      "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified"
+    },
+    {
+      "date": "2026-12-01",
+      "item": "Diary builder and daily scheduled task set up"
+    },
+    {
+      "date": "2026-12-01",
+      "item": "Daily-update email format set up; drafts are never sent automatically"
+    }
+  ],
+  "findings": [],
+  "open": [
+    "Research summaries are on request only; ask for the next one when wanted (user)"
+  ],
+  "next": "Keep the nightly job running; draft the next daily update when asked."
+}

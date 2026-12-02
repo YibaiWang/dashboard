@@ -1,0 +1,35 @@
+{
+  "session": "Project Manager",
+  "project": "Workspace management and the Codex-workers kit",
+  "updated": "2026-12-02",
+  "status": "active",
+  "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and ported it from macOS; the port lives on the kit's windows branch (the PR was closed by choice). Git and GitHub work is routed through the Github Manager session. Today it built this dashboard.",
+  "done": [
+    {
+      "date": "2026-12-02",
+      "item": "Built this sessions dashboard (GitHub Pages)"
+    },
+    {
+      "date": "2026-11-21",
+      "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane"
+    },
+    {
+      "date": "2026-11-21",
+      "item": "Headless Codex computer use on Windows working (approved-apps list fix)"
+    },
+    {
+      "date": "2026-11-21",
+      "item": "Workspace rule added: git and GitHub only through the Github Manager session"
+    }
+  ],
+  "findings": [
+    {
+      "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
+      "tag": "my data"
+    }
+  ],
+  "open": [
+    "Folder rename of the kit clone (Github Manager), then re-check the plugin install and e2e test"
+  ],
+  "next": "Verify the plugin after the folder move."
+}
