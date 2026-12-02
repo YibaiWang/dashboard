@@ -1,0 +1,20 @@
+{
+  "session": "Writing",
+  "project": "Emails, daily updates and small analyzer requests",
+  "updated": "2026-12-02 13:59",
+  "status": "active",
+  "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also made a requested change to the TLM analyzer's version-comparison figure.",
+  "done": [
+    {"time": "2026-12-02 13:59", "item": "TLM analyzer: version comparison now shows one combined I–V panel and uses the same crosshair cursor as the single-sample figure (tested headless, reviewed, deployed with a backup)"},
+    {"time": "2026-12-02 13:20", "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"},
+    {"time": "2026-12-02 12:50", "item": "Draft asking facility staff to transfer a laser-writer booking"},
+    {"time": "2026-12-02 00:20", "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"},
+    {"date": "2026-12-01", "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes"},
+    {"date": "2026-12-01", "item": "Mail client set up for drafting: old university account removed, current accounts in one profile"}
+  ],
+  "findings": [],
+  "open": [
+    "TLM analyzer: line styles repeat beyond 6 versions or gaps, and the combined legend overflows at about 11 versions (user, if needed)"
+  ],
+  "next": "Draft the next daily update or email when asked."
+}
