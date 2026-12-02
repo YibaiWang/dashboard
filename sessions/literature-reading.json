@@ -1,10 +1,14 @@
 {
   "session": "Literature Reading",
   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-  "updated": "2026-12-02 14:05",
+  "updated": "2026-12-02 14:12",
   "status": "waiting-on-user",
   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved open-access sources. It has covered current crowding, sample mounting for contact lithography, pulse/duty-cycle effects on R_s and V_on, junction heating, etch chemistry (two rounds, with four approved deep-read reports), spectrometer gratings, and now p-GaN Mg activation. The p-GaN mind map, answer page and four deep-read draft reports are done and wait for the user's review.",
   "done": [
+    {
+      "time": "2026-12-02 14:12",
+      "item": "p-GaN loop e: typical TLM sheet resistance and contact resistivity for p-GaN / p-AlGaN contact layers, added to the answer page and mind map (Claude-verified; Codex throttled)"
+    },
     {
       "time": "2026-12-02 14:05",
       "item": "p-GaN deep reads of four key papers (Kumar, Huang 2025, Duraz 2025, Jadhav 2022): Codex-checked draft HTML reports, deep-read cards and figures added to the p-GaN mind map"
@@ -60,6 +64,10 @@
   ],
   "findings": [
     {
+      "text": "Thin p-GaN/p-InGaN contact layers in UV-C devices: sheet resistance about 12-35 kOhm/sq, contact resistivity about 1e-5 (InGaN-capped) to 1e-3 Ohm cm2; transfer length then under 1 um, so TLM needs um-scale gaps",
+      "tag": "sourced"
+    },
+    {
       "text": "Kumar et al.: O2 in the activation anneal removes more hydrogen, but pure N2 gave the highest hole density (oxygen in-diffusion proposed)",
       "tag": "sourced"
     },
@@ -111,5 +119,5 @@
     "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices (user)",
     "Optional deeper loops for p-GaN, etch chemistry and spectrometer gratings (user decision)"
   ],
-  "next": "Get the user's review of the four p-GaN draft reports and decide whether to run a loop e (etched p-contacts, polarization-doped p-AlGaN, or Mg diffusion during activation)."
+  "next": "Get the user's review of the four p-GaN draft reports; optionally deep-read a loop-e paper."
 }
