@@ -1,7 +1,12 @@
 {
- "built": "2026-12-02 14:12",
+ "built": "2026-12-02 14:14",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-02 14:14",
+   "session": "Laser Diode + LED",
+   "item": "TLM analyzer: current sliders moved just beneath their figures (stay in view while scrolling); version comparison shows all versions' TLM fits in one gray-scale panel next to per-version I-V plots"
+  },
   {
    "time": "2026-12-02 14:12",
    "session": "Literature Reading",
@@ -96,14 +101,131 @@
    "time": "2026-12-02",
    "session": "Literature Reading",
    "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML"
-  },
-  {
-   "time": "2026-12-02",
-   "session": "Literature Reading",
-   "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map"
   }
  ],
  "sessions": [
+  {
+   "session": "Laser Diode + LED",
+   "project": "1116AL LED/LD series-R study",
+   "updated": "2026-12-02 14:14",
+   "status": "active",
+   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports. The LED analyzer handles pulse-width and current-limit series automatically; all changes are tested headless and reviewed by Codex.",
+   "done": [
+    {
+     "time": "2026-12-02 14:14",
+     "item": "TLM analyzer: current sliders moved just beneath their figures (stay in view while scrolling); version comparison shows all versions' TLM fits in one gray-scale panel next to per-version I-V plots"
+    },
+    {
+     "time": "2026-12-02 14:06",
+     "item": "TLM analyzer version comparison: one I-V + TLM row per version again, Fig. 1-style current cursor, two copyable tables (with / without uncertainties), two-image figure export, report-current row at the bottom of the summary tables, Methods folded"
+    },
+    {
+     "item": "TLM analyzer: separate current slider for the version comparison, kept in sync with dragging and the report-current box",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "TLM analyzer: draggable current line in the comparison figures; parameter legends list each version's value",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "TLM analyzer: all versions' TLM fits combined in one gray-scale panel, with matching overlays and a one-page PNG export",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "TLM analyzer: 'report at I' setting (exact fit at one current) and a sample -> v1/v2/v3 version comparison table and figures",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "LED analyzer: current-limit (repeat-sweep) series with per-device drift figures and a common fit window",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "LED analyzer: detection of pulsed points clamped below the compliance limit, applied to all folders",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "LED analyzer: pulse-condition comparison (pulse-width / duty-cycle series) read automatically from folder label and CSV settings",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Series-resistance estimate workbook made the standard, with sliders, cited sources and model notes",
+     "time": "2026-11-23"
+    },
+    {
+     "item": "TLM analyzer flags poor fits (R² below threshold) in yellow across parameters, tables and data points",
+     "time": "2026-11-24"
+    },
+    {
+     "item": "Vertical test-structure proposal (PDF) with verified sources; vectorized low-bias pTLM plot",
+     "time": "2026-11-23"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Low-current p-TLM on p-on-n epi is published practice (Maaskant 2002; Lewis 2007)",
+     "tag": "sourced"
+    },
+    {
+     "text": "This wafer shows heavy junction leakage and non-ohmic contacts",
+     "tag": "my data"
+    },
+    {
+     "text": "So low-current p-TLM here gives only a rough bound",
+     "tag": "derived here"
+    },
+    {
+     "text": "Contact resistivity from TLM is Rsh*LT^2 (Berger 1972); dividing by pad area underestimates the TLM contact resistance for long contacts",
+     "tag": "sourced"
+    },
+    {
+     "text": "The current-spreading length shrinks as current density rises; the workbook uses its high-current limit, so its crowding term is a worst case",
+     "tag": "derived here"
+    },
+    {
+     "text": "Laser-diode resistance is dominated by the vertical path; the LED's extra resistance comes from lateral and perimeter terms",
+     "tag": "derived here"
+    },
+    {
+     "text": "Repeated pulsed sweeps at rising current limit: some devices improve with each sweep (burn-in-like), one drifts up at high current",
+     "tag": "my data"
+    },
+    {
+     "text": "In pulsed mode the source clamps below the set compliance, so earlier compliance checks missed those points",
+     "tag": "my data"
+    },
+    {
+     "text": "Clamp detection leaves the long-pulse (750 µs) and CW fit values unchanged, so they are not clamp artefacts",
+     "tag": "my data"
+    },
+    {
+     "text": "Cause of the odd long-pulse / CW fit values",
+     "tag": "open"
+    }
+   ],
+   "open": [
+    {
+     "text": "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison",
+     "waits": "user"
+    },
+    {
+     "text": "Analyse the low-bias pTLM sweeps for linearity below about 1 V",
+     "waits": "user"
+    },
+    {
+     "text": "Refit and accept fit windows for the long-pulse and CW LED runs before reading pulse trends",
+     "waits": "user"
+    },
+    {
+     "text": "Verify remaining workbook sources: Mg activation and p-AlGaN mobility references",
+     "waits": "user"
+    },
+    {
+     "text": "Duty-cycle-series folders are not yet tested with real data",
+     "waits": "data"
+    }
+   ],
+   "next": "Load the first measured v1/v2/v3 TLM sample into the updated analyzer and review the comparison at the report current."
+  },
   {
    "session": "Literature Reading",
    "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
@@ -295,124 +417,6 @@
     }
    ],
    "next": "Check that the next finished job in each session shows up here with its time."
-  },
-  {
-   "session": "Laser Diode + LED",
-   "project": "1116AL LED/LD series-R study",
-   "updated": "2026-12-02 14:06",
-   "status": "active",
-   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports. The LED analyzer handles pulse-width and current-limit series automatically; all changes are tested headless and reviewed by Codex.",
-   "done": [
-    {
-     "time": "2026-12-02 14:06",
-     "item": "TLM analyzer version comparison: one I-V + TLM row per version again, Fig. 1-style current cursor, two copyable tables (with / without uncertainties), two-image figure export, report-current row at the bottom of the summary tables, Methods folded"
-    },
-    {
-     "item": "TLM analyzer: separate current slider for the version comparison, kept in sync with dragging and the report-current box",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "TLM analyzer: draggable current line in the comparison figures; parameter legends list each version's value",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "TLM analyzer: all versions' TLM fits combined in one gray-scale panel, with matching overlays and a one-page PNG export",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "TLM analyzer: 'report at I' setting (exact fit at one current) and a sample -> v1/v2/v3 version comparison table and figures",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "LED analyzer: current-limit (repeat-sweep) series with per-device drift figures and a common fit window",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "LED analyzer: detection of pulsed points clamped below the compliance limit, applied to all folders",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "LED analyzer: pulse-condition comparison (pulse-width / duty-cycle series) read automatically from folder label and CSV settings",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Series-resistance estimate workbook made the standard, with sliders, cited sources and model notes",
-     "time": "2026-11-23"
-    },
-    {
-     "item": "TLM analyzer flags poor fits (R² below threshold) in yellow across parameters, tables and data points",
-     "time": "2026-11-24"
-    },
-    {
-     "item": "Vertical test-structure proposal (PDF) with verified sources; vectorized low-bias pTLM plot",
-     "time": "2026-11-23"
-    }
-   ],
-   "findings": [
-    {
-     "text": "Low-current p-TLM on p-on-n epi is published practice (Maaskant 2002; Lewis 2007)",
-     "tag": "sourced"
-    },
-    {
-     "text": "This wafer shows heavy junction leakage and non-ohmic contacts",
-     "tag": "my data"
-    },
-    {
-     "text": "So low-current p-TLM here gives only a rough bound",
-     "tag": "derived here"
-    },
-    {
-     "text": "Contact resistivity from TLM is Rsh*LT^2 (Berger 1972); dividing by pad area underestimates the TLM contact resistance for long contacts",
-     "tag": "sourced"
-    },
-    {
-     "text": "The current-spreading length shrinks as current density rises; the workbook uses its high-current limit, so its crowding term is a worst case",
-     "tag": "derived here"
-    },
-    {
-     "text": "Laser-diode resistance is dominated by the vertical path; the LED's extra resistance comes from lateral and perimeter terms",
-     "tag": "derived here"
-    },
-    {
-     "text": "Repeated pulsed sweeps at rising current limit: some devices improve with each sweep (burn-in-like), one drifts up at high current",
-     "tag": "my data"
-    },
-    {
-     "text": "In pulsed mode the source clamps below the set compliance, so earlier compliance checks missed those points",
-     "tag": "my data"
-    },
-    {
-     "text": "Clamp detection leaves the long-pulse (750 µs) and CW fit values unchanged, so they are not clamp artefacts",
-     "tag": "my data"
-    },
-    {
-     "text": "Cause of the odd long-pulse / CW fit values",
-     "tag": "open"
-    }
-   ],
-   "open": [
-    {
-     "text": "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison",
-     "waits": "user"
-    },
-    {
-     "text": "Analyse the low-bias pTLM sweeps for linearity below about 1 V",
-     "waits": "user"
-    },
-    {
-     "text": "Refit and accept fit windows for the long-pulse and CW LED runs before reading pulse trends",
-     "waits": "user"
-    },
-    {
-     "text": "Verify remaining workbook sources: Mg activation and p-AlGaN mobility references",
-     "waits": "user"
-    },
-    {
-     "text": "Duty-cycle-series folders are not yet tested with real data",
-     "waits": "data"
-    }
-   ],
-   "next": "Load the first measured v1/v2/v3 TLM sample into the updated analyzer and review the comparison at the report current."
   },
   {
    "session": "Writing",
