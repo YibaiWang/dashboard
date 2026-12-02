@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-02 13:57",
+  "updated": "2026-12-02 14:09",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine (Windows port on the kit's windows branch). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
   "done": [
+    {
+      "time": "2026-12-02 14:09",
+      "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
+    },
     {
       "time": "2026-12-02 13:57",
       "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
@@ -41,7 +45,7 @@
     }
   ],
   "open": [
-    "Sessions adopt the new 'update the dashboard after each job' rule (all sessions)"
+    "Sessions tag each open item with who it waits on: user, Github Manager, data or session (session)"
   ],
   "next": "Check that the next finished job in each session shows up here with its time."
 }

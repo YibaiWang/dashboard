@@ -6,6 +6,28 @@ here = os.path.dirname(os.path.abspath(__file__))
 REQ = ["session", "project", "updated", "status", "conclusion"]
 STAMP = re.compile(r"^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$")
 out, bad, warn, recent = [], [], [], []
+WAITS = ("user", "github", "data", "session")
+
+
+def classify(o):
+    """Open item -> {"text", "waits"}. Explicit {"text","waits"} wins; else read the trailing "(...)" tag:
+    user/you -> user; Github Manager -> github; data/measurement -> data; anything else -> session."""
+    if isinstance(o, dict):
+        w = o.get("waits", "session")
+        return {"text": o.get("text", ""), "waits": w if w in WAITS else "session"}
+    m = re.search(r"\(([^()]*)\)\s*$", o)
+    tag = (m.group(1) if m else "").lower()
+    text = o[:m.start()].rstrip() if m else o
+    if re.search(r"\buser\b|\byou\b", tag):
+        w = "user"
+    elif "github" in tag:
+        w = "github"
+    elif re.search(r"\bdata\b|measure", tag):
+        w = "data"
+    else:
+        w = "session"
+    return {"text": text, "waits": w}
+
 
 for f in sorted(glob.glob(os.path.join(here, "sessions", "*.json"))):
     name = os.path.basename(f)
@@ -23,6 +45,7 @@ for f in sorted(glob.glob(os.path.join(here, "sessions", "*.json"))):
                 raise ValueError("%s must be a list" % k)
             d.setdefault(k, [])
         d.setdefault("next", "")
+        d["open"] = [classify(o) for o in d["open"]]
         for x in d["done"]:
             x["time"] = x.get("time") or x.get("date", "")
             x.pop("date", None)

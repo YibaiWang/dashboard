@@ -1,7 +1,12 @@
 {
- "built": "2026-12-02 14:08",
+ "built": "2026-12-02 14:09",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-02 14:09",
+   "session": "Project Manager",
+   "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
+  },
   {
    "time": "2026-12-02 14:06",
    "session": "Laser Diode + LED",
@@ -96,14 +101,63 @@
    "time": "2026-12-02",
    "session": "Literature Reading",
    "item": "Session handoff written (rules, skills, finished topics, open items)"
-  },
-  {
-   "time": "2026-12-02",
-   "session": "Project Manager",
-   "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
   }
  ],
  "sessions": [
+  {
+   "session": "Project Manager",
+   "project": "Workspace management and the Codex-workers kit",
+   "updated": "2026-12-02 14:09",
+   "status": "active",
+   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine (Windows port on the kit's windows branch). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
+   "done": [
+    {
+     "time": "2026-12-02 14:09",
+     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
+    },
+    {
+     "time": "2026-12-02 13:57",
+     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
+    },
+    {
+     "time": "2026-12-02",
+     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
+    },
+    {
+     "time": "2026-12-02 13:04",
+     "item": "Dashboard made public on GitHub Pages and checked live"
+    },
+    {
+     "time": "2026-12-02 12:34",
+     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
+    },
+    {
+     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Workspace rule added: git and GitHub only through the Github Manager session",
+     "time": "2026-11-21"
+    }
+   ],
+   "findings": [
+    {
+     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
+     "tag": "my data"
+    }
+   ],
+   "open": [
+    {
+     "text": "Sessions tag each open item with who it waits on: user, Github Manager, data or session",
+     "waits": "session"
+    }
+   ],
+   "next": "Check that the next finished job in each session shows up here with its time."
+  },
   {
    "session": "Laser Diode + LED",
    "project": "1116AL LED/LD series-R study",
@@ -199,11 +253,26 @@
     }
    ],
    "open": [
-    "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison (waits on user / data)",
-    "Analyse the low-bias pTLM sweeps for linearity below about 1 V (waits on user go-ahead)",
-    "Refit and accept fit windows for the long-pulse and CW LED runs before reading pulse trends (user)",
-    "Verify remaining workbook sources: Mg activation and p-AlGaN mobility references (user / literature)",
-    "Duty-cycle-series folders are not yet tested with real data (data)"
+    {
+     "text": "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison",
+     "waits": "user"
+    },
+    {
+     "text": "Analyse the low-bias pTLM sweeps for linearity below about 1 V",
+     "waits": "user"
+    },
+    {
+     "text": "Refit and accept fit windows for the long-pulse and CW LED runs before reading pulse trends",
+     "waits": "user"
+    },
+    {
+     "text": "Verify remaining workbook sources: Mg activation and p-AlGaN mobility references",
+     "waits": "user"
+    },
+    {
+     "text": "Duty-cycle-series folders are not yet tested with real data",
+     "waits": "data"
+    }
    ],
    "next": "Load the first measured v1/v2/v3 TLM sample into the updated analyzer and review the comparison at the report current."
   },
@@ -314,11 +383,26 @@
     }
    ],
    "open": [
-    "Four p-GaN deep-read reports are drafts awaiting approval (user)",
-    "phd-reader skill changes are not committed yet (Github Manager)",
-    "Water-film mount: which carrier side (polished/unpolished) was used (user)",
-    "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices (user)",
-    "Optional deeper loops for p-GaN, etch chemistry and spectrometer gratings (user decision)"
+    {
+     "text": "Four p-GaN deep-read reports are drafts awaiting approval",
+     "waits": "user"
+    },
+    {
+     "text": "phd-reader skill changes are not committed yet",
+     "waits": "github"
+    },
+    {
+     "text": "Water-film mount: which carrier side (polished/unpolished) was used",
+     "waits": "user"
+    },
+    {
+     "text": "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices",
+     "waits": "user"
+    },
+    {
+     "text": "Optional deeper loops for p-GaN, etch chemistry and spectrometer gratings",
+     "waits": "user"
+    }
    ],
    "next": "Get the user's review of the four p-GaN draft reports and decide whether to run a loop e (etched p-contacts, polarization-doped p-AlGaN, or Mg diffusion during activation)."
   },
@@ -388,56 +472,12 @@
    ],
    "findings": [],
    "open": [
-    "Research summaries are on request only; ask for the next one when wanted (user)"
+    {
+     "text": "Research summaries are on request only; ask for the next one when wanted",
+     "waits": "user"
+    }
    ],
    "next": "Keep the nightly job running; draft the next daily update when asked."
-  },
-  {
-   "session": "Project Manager",
-   "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-02 13:57",
-   "status": "active",
-   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine (Windows port on the kit's windows branch). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
-   "done": [
-    {
-     "time": "2026-12-02 13:57",
-     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
-    },
-    {
-     "time": "2026-12-02",
-     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
-    },
-    {
-     "time": "2026-12-02 13:04",
-     "item": "Dashboard made public on GitHub Pages and checked live"
-    },
-    {
-     "time": "2026-12-02 12:34",
-     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
-    },
-    {
-     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Workspace rule added: git and GitHub only through the Github Manager session",
-     "time": "2026-11-21"
-    }
-   ],
-   "findings": [
-    {
-     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
-     "tag": "my data"
-    }
-   ],
-   "open": [
-    "Sessions adopt the new 'update the dashboard after each job' rule (all sessions)"
-   ],
-   "next": "Check that the next finished job in each session shows up here with its time."
   },
   {
    "session": "Obsidian Build",
@@ -510,9 +550,18 @@
     }
    ],
    "open": [
-    "Whether to build a Laser Diode papers branch from the 12 UV-C laser-diode papers on the literature-review slides (waits on user)",
-    "Plößl 1999 card has citation only: abstract not accessible (waits on user access or a PDF)",
-    "A third paper mentioned for the TLM / log-ohmic additions was never named (waits on user)"
+    {
+     "text": "Whether to build a Laser Diode papers branch from the 12 UV-C laser-diode papers on the literature-review slides",
+     "waits": "user"
+    },
+    {
+     "text": "Plößl 1999 card has citation only: abstract not accessible",
+     "waits": "user"
+    },
+    {
+     "text": "A third paper mentioned for the TLM / log-ohmic additions was never named",
+     "waits": "user"
+    }
    ],
    "next": "Ask the user whether to add the UV-C laser-diode papers branch, then mark papers ✅ as they appear in the literature-review slides."
   }

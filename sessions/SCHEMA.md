@@ -11,7 +11,7 @@ Get it with: `date "+%Y-%m-%d %H:%M"` (Git Bash) or `Get-Date -Format "yyyy-MM-d
   "conclusion": "2-4 plain sentences: what this session achieved overall and where it stands.",
   "done":     [ {"time": "2026-12-02 13:56", "item": "one line per finished job"} ],
   "findings": [ {"text": "one line", "tag": "sourced|derived here|my data|open"} ],
-  "open":     [ "one line per open item; say who it waits on (user / Github Manager / data)" ],
+  "open":     [ "one line per open item, ending with who it waits on: (user) | (Github Manager) | (data) | (session)" ],
   "next":     "the single next step"
 }
 
@@ -27,3 +27,11 @@ Get it with: `date "+%Y-%m-%d %H:%M"` (Git Bash) or `Get-Date -Format "yyyy-MM-d
 - Keep raw unpublished measurement numbers out unless the user approved; describe the trend instead.
 - Most recent first. Keep at most ~15 "done" items (drop the oldest). Plain JSON (no comments).
 - Older entries may still use "date" instead of "time"; that is accepted.
+
+## Who an open item waits on
+End each open item with one tag in parentheses. The page counts "(user)" items as **Waiting on you**:
+- `(user)`: needs the user (approval, decision, data or files from them)
+- `(Github Manager)`: needs a commit/push
+- `(data)`: waits on measurements that don't exist yet
+- `(session)`: the session itself will do it next
+You can also write an object: {"text": "...", "waits": "user|github|data|session"}.
