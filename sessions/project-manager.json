@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-02 14:09",
+  "updated": "2026-12-02 15:28",
   "status": "active",
-  "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine (Windows port on the kit's windows branch). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
+  "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
   "done": [
+    {
+      "time": "2026-12-02 15:28",
+      "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
+    },
     {
       "time": "2026-12-02 14:09",
       "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
@@ -45,7 +49,8 @@
     }
   ],
   "open": [
+    "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog) (user)",
     "Sessions tag each open item with who it waits on: user, Github Manager, data or session (session)"
   ],
-  "next": "Check that the next finished job in each session shows up here with its time."
+  "next": "Codex-workers: start a new session or /reload-plugins to load plugin 0.3.1; Google/Kaggle setup only when asked."
 }
