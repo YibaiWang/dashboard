@@ -1,11 +1,31 @@
 {
- "built": "2026-12-02 13:58",
+ "built": "2026-12-02 13:59",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-02 13:59",
+   "session": "Writing",
+   "item": "TLM analyzer: version comparison now shows one combined I–V panel and uses the same crosshair cursor as the single-sample figure (tested headless, reviewed, deployed with a backup)"
+  },
+  {
+   "time": "2026-12-02 13:58",
+   "session": "读博日记 + daily update",
+   "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
+  },
+  {
+   "time": "2026-12-02 13:58",
+   "session": "Literature Reading",
+   "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page"
+  },
   {
    "time": "2026-12-02 13:57",
    "session": "Project Manager",
    "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
+  },
+  {
+   "time": "2026-12-02 13:20",
+   "session": "Writing",
+   "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
   },
   {
    "time": "2026-12-02 13:04",
@@ -13,9 +33,19 @@
    "item": "Dashboard made public on GitHub Pages and checked live"
   },
   {
+   "time": "2026-12-02 12:50",
+   "session": "Writing",
+   "item": "Draft asking facility staff to transfer a laser-writer booking"
+  },
+  {
    "time": "2026-12-02 12:34",
    "session": "Project Manager",
    "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
+  },
+  {
+   "time": "2026-12-02 00:20",
+   "session": "Writing",
+   "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
   },
   {
    "time": "2026-12-02",
@@ -45,6 +75,11 @@
   {
    "time": "2026-12-02",
    "session": "Literature Reading",
+   "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "Literature Reading",
    "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map"
   },
   {
@@ -66,44 +101,184 @@
    "time": "2026-12-01",
    "session": "读博日记 + daily update",
    "item": "Diary builder and daily scheduled task set up"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "读博日记 + daily update",
-   "item": "Daily-update email format set up; drafts are never sent automatically"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "LD Engineering",
-   "item": "LED analyzer: current-limit (repeat-sweep) series with per-device drift figures and a common fit window"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "LD Engineering",
-   "item": "LED analyzer: detection of pulsed points clamped below the compliance limit, applied to all folders"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "LD Engineering",
-   "item": "LED analyzer: pulse-condition comparison (pulse-width / duty-cycle series) read automatically from folder label and CSV settings"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Literature Reading",
-   "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Literature Reading",
-   "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Literature Reading",
-   "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)"
   }
  ],
  "sessions": [
+  {
+   "session": "Writing",
+   "project": "Emails, daily updates and small analyzer requests",
+   "updated": "2026-12-02 13:59",
+   "status": "active",
+   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also made a requested change to the TLM analyzer's version-comparison figure.",
+   "done": [
+    {
+     "time": "2026-12-02 13:59",
+     "item": "TLM analyzer: version comparison now shows one combined I–V panel and uses the same crosshair cursor as the single-sample figure (tested headless, reviewed, deployed with a backup)"
+    },
+    {
+     "time": "2026-12-02 13:20",
+     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
+    },
+    {
+     "time": "2026-12-02 12:50",
+     "item": "Draft asking facility staff to transfer a laser-writer booking"
+    },
+    {
+     "time": "2026-12-02 00:20",
+     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
+    },
+    {
+     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
+     "time": "2026-12-01"
+    }
+   ],
+   "findings": [],
+   "open": [
+    "TLM analyzer: line styles repeat beyond 6 versions or gaps, and the combined legend overflows at about 11 versions (user, if needed)"
+   ],
+   "next": "Draft the next daily update or email when asked."
+  },
+  {
+   "session": "读博日记 + daily update",
+   "project": "PhD diary log and daily update emails",
+   "updated": "2026-12-02 13:58",
+   "status": "active",
+   "conclusion": "A nightly job collects the prompts given to the working sessions into one dated diary page per day. Daily update emails are drafted on request and left for the user to review and send.",
+   "done": [
+    {
+     "time": "2026-12-02 13:58",
+     "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
+    },
+    {
+     "item": "Nightly diary run up to date",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Diary builder and daily scheduled task set up",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Daily-update email format set up; drafts are never sent automatically",
+     "time": "2026-12-01"
+    }
+   ],
+   "findings": [],
+   "open": [
+    "Research summaries are on request only; ask for the next one when wanted (user)"
+   ],
+   "next": "Keep the nightly job running; draft the next daily update when asked."
+  },
+  {
+   "session": "Literature Reading",
+   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
+   "updated": "2026-12-02 13:58",
+   "status": "active",
+   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved open-access sources. It has covered current crowding, sample mounting for contact lithography, pulse/duty-cycle effects on R_s and V_on, junction heating, etch chemistry (two rounds, with four approved deep-read reports), spectrometer gratings, and now p-GaN Mg activation. The p-GaN mind map and answer page are done; deep reads of four key p-GaN papers are being reviewed.",
+   "done": [
+    {
+     "time": "2026-12-02 13:58",
+     "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page"
+    },
+    {
+     "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "Session handoff written (rules, skills, finished topics, open items)",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Junction self-heating formulas (typeset HTML)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck",
+     "time": "2026-11-30"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Kumar et al.: O2 in the activation anneal removes more hydrogen, but pure N2 gave the highest hole density (oxygen in-diffusion proposed)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Li et al. 2018: p-GaN buried under a regrown n+ layer activates only through mesa sidewalls, below a 10-20 um lateral size in their geometry",
+     "tag": "sourced"
+    },
+    {
+     "text": "Huang et al. 2025: in 268 nm LEDs a SiO2 cap keeps the p-contact low-resistance through the 800 C n-contact anneal",
+     "tag": "sourced"
+    },
+    {
+     "text": "Guo et al. SPIE paper: one equation is misprinted (the book version is correct); saturation is mostly thermal",
+     "tag": "derived here"
+    },
+    {
+     "text": "van Deurzen et al. (arXiv:2109.10515): the quoted mirror-loss example is twice the value given by the paper's own equation",
+     "tag": "derived here"
+    },
+    {
+     "text": "Cho et al. 2020: only a pure-Cl2 slow etch finish gave an ohmic n-contact on high-Al AlGaN",
+     "tag": "sourced"
+    },
+    {
+     "text": "Ghosh et al. 2024: hot TMAH smooths m-plane AlGaN sidewalls but not a-plane",
+     "tag": "sourced"
+    },
+    {
+     "text": "Grating efficiency peaks at the blaze wavelength; second-order light from a 250-265 nm emitter lands near 500-530 nm unless an order-sorting filter blocks it",
+     "tag": "sourced"
+    },
+    {
+     "text": "Water-film mount: less water keeps the sample removable; a bake thins the film and can form a strong bond (hypothesis, untested)",
+     "tag": "open"
+    }
+   ],
+   "open": [
+    "p-GaN deep reads of four key papers: review worker output, write draft reports, add deep-read cards to the mind map (this session)",
+    "phd-reader skill changes are not committed yet (Github Manager)",
+    "Water-film mount: which carrier side (polished/unpolished) was used (user)",
+    "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices (user)",
+    "Optional deeper loops for p-GaN, etch chemistry and spectrometer gratings (user decision)"
+   ],
+   "next": "Finish the four p-GaN deep-read drafts and add their cards and figures to the p-GaN mind map."
+  },
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
@@ -150,36 +325,6 @@
     "Sessions adopt the new 'update the dashboard after each job' rule (all sessions)"
    ],
    "next": "Check that the next finished job in each session shows up here with its time."
-  },
-  {
-   "session": "读博日记 + daily update",
-   "project": "PhD diary log and daily update emails",
-   "updated": "2026-12-02",
-   "status": "active",
-   "conclusion": "A nightly job collects the prompts given to the working sessions into one dated diary page per day. Daily update emails are drafted on request and left for the user to review and send.",
-   "done": [
-    {
-     "item": "Nightly diary run up to date",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Diary builder and daily scheduled task set up",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Daily-update email format set up; drafts are never sent automatically",
-     "time": "2026-12-01"
-    }
-   ],
-   "findings": [],
-   "open": [
-    "Research summaries are on request only; ask for the next one when wanted (user)"
-   ],
-   "next": "Keep the nightly job running; draft the next daily update when asked."
   },
   {
    "session": "LD Engineering",
@@ -279,93 +424,6 @@
     "Duty-cycle-series folders are not yet tested with real data (data)"
    ],
    "next": "Load the first measured v1/v2/v3 TLM sample into the updated analyzer and review the comparison at the report current."
-  },
-  {
-   "session": "Literature Reading",
-   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-   "updated": "2026-12-02",
-   "status": "waiting-on-user",
-   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved open-access sources (Claude-verified when Codex was throttled). It finished the current-crowding paper read, the water-film sample mounting question, pulse-width and duty-cycle literature on R_s and V_on, junction-heating formulas, two rounds of etch-chemistry research loops, and a quick loop scan on spectrometer gratings. Four deep-read reports are drafts waiting for the user's approval, and the latest skill changes still need to be committed through Github Manager.",
-   "done": [
-    {
-     "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "Session handoff written (rules, skills, finished topics, open items)",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Junction self-heating formulas (typeset HTML)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck",
-     "time": "2026-11-30"
-    }
-   ],
-   "findings": [
-    {
-     "text": "Guo et al. SPIE paper: one equation is misprinted (the book version is correct); saturation is mostly thermal",
-     "tag": "derived here"
-    },
-    {
-     "text": "van Deurzen et al. (arXiv:2109.10515): the quoted mirror-loss example is twice the value given by the paper's own equation",
-     "tag": "derived here"
-    },
-    {
-     "text": "Cho et al. 2020: only a pure-Cl2 slow etch finish gave an ohmic n-contact on high-Al AlGaN",
-     "tag": "sourced"
-    },
-    {
-     "text": "Ghosh et al. 2024: hot TMAH smooths m-plane AlGaN sidewalls but not a-plane",
-     "tag": "sourced"
-    },
-    {
-     "text": "Grating efficiency peaks at the blaze wavelength and falls off faster on the short side; second-order light from a 250-265 nm emitter lands near 500-530 nm unless an order-sorting filter blocks it",
-     "tag": "sourced"
-    },
-    {
-     "text": "Spectral stray light is often the dominant uncertainty when single-grating spectrometers measure LEDs (NIST, Zong et al. 2006)",
-     "tag": "sourced"
-    },
-    {
-     "text": "Water-film mount: less water keeps the sample removable; a bake thins the film and can form a strong bond (hypothesis, untested)",
-     "tag": "open"
-    }
-   ],
-   "open": [
-    "Four etch-chemistry deep-read reports are drafts awaiting approval (user)",
-    "phd-reader skill changes are not committed yet (Github Manager)",
-    "Water-film mount: which carrier side (polished/unpolished) was used (user)",
-    "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices (user)",
-    "Optional deeper loops for etch chemistry and spectrometer gratings (user decision)"
-   ],
-   "next": "Get the user's approval on the four draft deep-read reports and their spectrometer details, then export and close out."
   },
   {
    "session": "Obsidian Build",
