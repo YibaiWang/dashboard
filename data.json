@@ -1,7 +1,12 @@
 {
- "built": "2026-12-02 14:00",
+ "built": "2026-12-02 14:06",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-02 14:05",
+   "session": "Literature Reading",
+   "item": "p-GaN deep reads of four key papers (Kumar, Huang 2025, Duraz 2025, Jadhav 2022): Codex-checked draft HTML reports, deep-read cards and figures added to the p-GaN mind map"
+  },
   {
    "time": "2026-12-02 13:59",
    "session": "Writing",
@@ -96,14 +101,124 @@
    "time": "2026-12-01",
    "session": "读博日记 + daily update",
    "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "读博日记 + daily update",
-   "item": "Diary builder and daily scheduled task set up"
   }
  ],
  "sessions": [
+  {
+   "session": "Literature Reading",
+   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
+   "updated": "2026-12-02 14:05",
+   "status": "waiting-on-user",
+   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved open-access sources. It has covered current crowding, sample mounting for contact lithography, pulse/duty-cycle effects on R_s and V_on, junction heating, etch chemistry (two rounds, with four approved deep-read reports), spectrometer gratings, and now p-GaN Mg activation. The p-GaN mind map, answer page and four deep-read draft reports are done and wait for the user's review.",
+   "done": [
+    {
+     "time": "2026-12-02 14:05",
+     "item": "p-GaN deep reads of four key papers (Kumar, Huang 2025, Duraz 2025, Jadhav 2022): Codex-checked draft HTML reports, deep-read cards and figures added to the p-GaN mind map"
+    },
+    {
+     "time": "2026-12-02 13:58",
+     "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page"
+    },
+    {
+     "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "Session handoff written (rules, skills, finished topics, open items)",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Junction self-heating formulas (typeset HTML)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck",
+     "time": "2026-11-30"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Kumar et al.: O2 in the activation anneal removes more hydrogen, but pure N2 gave the highest hole density (oxygen in-diffusion proposed)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Li et al. 2018: p-GaN buried under a regrown n+ layer activates only through mesa sidewalls, below a 10-20 um lateral size in their geometry",
+     "tag": "sourced"
+    },
+    {
+     "text": "Huang et al. 2025: in 268 nm LEDs a SiO2 cap keeps the p-contact low-resistance through the 800 C n-contact anneal",
+     "tag": "sourced"
+    },
+    {
+     "text": "Duraz et al. 2025: Ni/Au on p-GaN became more ohmic after a 450 C O2 anneal but not after the same anneal in N2",
+     "tag": "sourced"
+    },
+    {
+     "text": "Jadhav et al. 2022: the stated 330 um contact radius looks like a typo for ~300 um (the 600 um diameter matches the reported geometry factor)",
+     "tag": "derived here"
+    },
+    {
+     "text": "Guo et al. SPIE paper: one equation is misprinted (the book version is correct); saturation is mostly thermal",
+     "tag": "derived here"
+    },
+    {
+     "text": "van Deurzen et al. (arXiv:2109.10515): the quoted mirror-loss example is twice the value given by the paper's own equation",
+     "tag": "derived here"
+    },
+    {
+     "text": "Cho et al. 2020: only a pure-Cl2 slow etch finish gave an ohmic n-contact on high-Al AlGaN",
+     "tag": "sourced"
+    },
+    {
+     "text": "Ghosh et al. 2024: hot TMAH smooths m-plane AlGaN sidewalls but not a-plane",
+     "tag": "sourced"
+    },
+    {
+     "text": "Grating efficiency peaks at the blaze wavelength; second-order light from a 250-265 nm emitter lands near 500-530 nm unless an order-sorting filter blocks it",
+     "tag": "sourced"
+    },
+    {
+     "text": "Water-film mount: less water keeps the sample removable; a bake thins the film and can form a strong bond (hypothesis, untested)",
+     "tag": "open"
+    }
+   ],
+   "open": [
+    "Four p-GaN deep-read reports are drafts awaiting approval (user)",
+    "phd-reader skill changes are not committed yet (Github Manager)",
+    "Water-film mount: which carrier side (polished/unpolished) was used (user)",
+    "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices (user)",
+    "Optional deeper loops for p-GaN, etch chemistry and spectrometer gratings (user decision)"
+   ],
+   "next": "Get the user's review of the four p-GaN draft reports and decide whether to run a loop e (etched p-contacts, polarization-doped p-AlGaN, or Mg diffusion during activation)."
+  },
   {
    "session": "Writing",
    "project": "Emails, daily updates and small analyzer requests",
@@ -175,109 +290,6 @@
     "Research summaries are on request only; ask for the next one when wanted (user)"
    ],
    "next": "Keep the nightly job running; draft the next daily update when asked."
-  },
-  {
-   "session": "Literature Reading",
-   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-   "updated": "2026-12-02 13:58",
-   "status": "active",
-   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved open-access sources. It has covered current crowding, sample mounting for contact lithography, pulse/duty-cycle effects on R_s and V_on, junction heating, etch chemistry (two rounds, with four approved deep-read reports), spectrometer gratings, and now p-GaN Mg activation. The p-GaN mind map and answer page are done; deep reads of four key p-GaN papers are being reviewed.",
-   "done": [
-    {
-     "time": "2026-12-02 13:58",
-     "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page"
-    },
-    {
-     "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "Session handoff written (rules, skills, finished topics, open items)",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Junction self-heating formulas (typeset HTML)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck",
-     "time": "2026-11-30"
-    }
-   ],
-   "findings": [
-    {
-     "text": "Kumar et al.: O2 in the activation anneal removes more hydrogen, but pure N2 gave the highest hole density (oxygen in-diffusion proposed)",
-     "tag": "sourced"
-    },
-    {
-     "text": "Li et al. 2018: p-GaN buried under a regrown n+ layer activates only through mesa sidewalls, below a 10-20 um lateral size in their geometry",
-     "tag": "sourced"
-    },
-    {
-     "text": "Huang et al. 2025: in 268 nm LEDs a SiO2 cap keeps the p-contact low-resistance through the 800 C n-contact anneal",
-     "tag": "sourced"
-    },
-    {
-     "text": "Guo et al. SPIE paper: one equation is misprinted (the book version is correct); saturation is mostly thermal",
-     "tag": "derived here"
-    },
-    {
-     "text": "van Deurzen et al. (arXiv:2109.10515): the quoted mirror-loss example is twice the value given by the paper's own equation",
-     "tag": "derived here"
-    },
-    {
-     "text": "Cho et al. 2020: only a pure-Cl2 slow etch finish gave an ohmic n-contact on high-Al AlGaN",
-     "tag": "sourced"
-    },
-    {
-     "text": "Ghosh et al. 2024: hot TMAH smooths m-plane AlGaN sidewalls but not a-plane",
-     "tag": "sourced"
-    },
-    {
-     "text": "Grating efficiency peaks at the blaze wavelength; second-order light from a 250-265 nm emitter lands near 500-530 nm unless an order-sorting filter blocks it",
-     "tag": "sourced"
-    },
-    {
-     "text": "Water-film mount: less water keeps the sample removable; a bake thins the film and can form a strong bond (hypothesis, untested)",
-     "tag": "open"
-    }
-   ],
-   "open": [
-    "p-GaN deep reads of four key papers: review worker output, write draft reports, add deep-read cards to the mind map (this session)",
-    "phd-reader skill changes are not committed yet (Github Manager)",
-    "Water-film mount: which carrier side (polished/unpolished) was used (user)",
-    "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices (user)",
-    "Optional deeper loops for p-GaN, etch chemistry and spectrometer gratings (user decision)"
-   ],
-   "next": "Finish the four p-GaN deep-read drafts and add their cards and figures to the p-GaN mind map."
   },
   {
    "session": "Project Manager",
