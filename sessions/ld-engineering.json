@@ -1,10 +1,14 @@
 {
   "session": "Laser Diode + LED",
   "project": "1116AL LED/LD series-R study",
-  "updated": "2026-12-02 15:52",
+  "updated": "2026-12-02 15:55",
   "status": "active",
   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports. The LED analyzer handles pulse-width and current-limit series automatically; all changes are tested headless and reviewed by Codex.",
   "done": [
+    {
+      "time": "2026-12-02 15:55",
+      "item": "TLM analyzer: all-I–V figure export refitted (legend outside the plot, wide image)"
+    },
     {
       "time": "2026-12-02 15:52",
       "item": "TLM analyzer: new bottom figure overlaying the I–V curves of every loaded data set, one distinct colour per data set"
@@ -60,10 +64,6 @@
     {
       "date": "2026-12-01",
       "item": "LED analyzer: pulse-condition comparison (pulse-width / duty-cycle series) read automatically from folder label and CSV settings"
-    },
-    {
-      "date": "2026-11-23",
-      "item": "Series-resistance estimate workbook made the standard, with sliders, cited sources and model notes"
     }
   ],
   "findings": [
