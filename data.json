@@ -1,7 +1,12 @@
 {
- "built": "2026-12-02 15:08",
+ "built": "2026-12-02 15:11",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-02 15:11",
+   "session": "Writing",
+   "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
+  },
   {
    "time": "2026-12-02 15:07",
    "session": "Laser Diode + LED",
@@ -96,14 +101,49 @@
    "time": "2026-12-02",
    "session": "Laser Diode + LED",
    "item": "TLM analyzer: separate current slider for the version comparison, kept in sync with dragging and the report-current box"
-  },
-  {
-   "time": "2026-12-02",
-   "session": "Laser Diode + LED",
-   "item": "TLM analyzer: draggable current line in the comparison figures; parameter legends list each version's value"
   }
  ],
  "sessions": [
+  {
+   "session": "Writing",
+   "project": "Emails, daily updates and small analyzer requests",
+   "updated": "2026-12-02 15:11",
+   "status": "active",
+   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
+   "done": [
+    {
+     "time": "2026-12-02 15:11",
+     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
+    },
+    {
+     "time": "2026-12-02 13:59",
+     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
+    },
+    {
+     "time": "2026-12-02 13:20",
+     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
+    },
+    {
+     "time": "2026-12-02 12:50",
+     "item": "Draft asking facility staff to transfer a laser-writer booking"
+    },
+    {
+     "time": "2026-12-02 00:20",
+     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
+    },
+    {
+     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
+     "time": "2026-12-01"
+    }
+   ],
+   "findings": [],
+   "open": [],
+   "next": "Draft the next daily update or email when asked."
+  },
   {
    "session": "Laser Diode + LED",
    "project": "1116AL LED/LD series-R study",
@@ -429,42 +469,6 @@
     }
    ],
    "next": "Check that the next finished job in each session shows up here with its time."
-  },
-  {
-   "session": "Writing",
-   "project": "Emails, daily updates and small analyzer requests",
-   "updated": "2026-12-02 13:59",
-   "status": "active",
-   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
-   "done": [
-    {
-     "time": "2026-12-02 13:59",
-     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
-    },
-    {
-     "time": "2026-12-02 13:20",
-     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
-    },
-    {
-     "time": "2026-12-02 12:50",
-     "item": "Draft asking facility staff to transfer a laser-writer booking"
-    },
-    {
-     "time": "2026-12-02 00:20",
-     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
-    },
-    {
-     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
-     "time": "2026-12-01"
-    }
-   ],
-   "findings": [],
-   "open": [],
-   "next": "Draft the next daily update or email when asked."
   },
   {
    "session": "读博日记 + daily update",

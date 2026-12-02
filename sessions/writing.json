@@ -1,10 +1,14 @@
 {
   "session": "Writing",
   "project": "Emails, daily updates and small analyzer requests",
-  "updated": "2026-12-02 13:59",
+  "updated": "2026-12-02 15:11",
   "status": "active",
   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
   "done": [
+    {
+      "time": "2026-12-02 15:11",
+      "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
+    },
     {
       "time": "2026-12-02 13:59",
       "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
