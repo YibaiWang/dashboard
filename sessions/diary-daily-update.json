@@ -1,10 +1,14 @@
 {
   "session": "读博日记 + daily update",
   "project": "PhD diary log and daily update emails",
-  "updated": "2026-12-02",
+  "updated": "2026-12-02 13:58",
   "status": "active",
   "conclusion": "A nightly job collects the prompts given to the working sessions into one dated diary page per day. Daily update emails are drafted on request and left for the user to review and send.",
   "done": [
+    {
+      "time": "2026-12-02 13:58",
+      "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
+    },
     {
       "date": "2026-12-02",
       "item": "Nightly diary run up to date"
