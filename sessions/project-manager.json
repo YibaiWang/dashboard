@@ -1,25 +1,37 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-02",
+  "updated": "2026-12-02 13:57",
   "status": "active",
-  "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and ported it from macOS; the port lives on the kit's windows branch (the PR was closed by choice). Git and GitHub work is routed through the Github Manager session. Today it built this dashboard.",
+  "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine (Windows port on the kit's windows branch). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
   "done": [
     {
-      "date": "2026-12-02",
-      "item": "Built this sessions dashboard (GitHub Pages)"
+      "time": "2026-12-02 13:57",
+      "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
     },
     {
-      "date": "2026-11-21",
-      "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane"
+      "time": "2026-12-02",
+      "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
     },
     {
-      "date": "2026-11-21",
-      "item": "Headless Codex computer use on Windows working (approved-apps list fix)"
+      "time": "2026-12-02 13:04",
+      "item": "Dashboard made public on GitHub Pages and checked live"
     },
     {
-      "date": "2026-11-21",
-      "item": "Workspace rule added: git and GitHub only through the Github Manager session"
+      "time": "2026-12-02 12:34",
+      "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
+    },
+    {
+      "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
+      "time": "2026-11-21"
+    },
+    {
+      "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
+      "time": "2026-11-21"
+    },
+    {
+      "item": "Workspace rule added: git and GitHub only through the Github Manager session",
+      "time": "2026-11-21"
     }
   ],
   "findings": [
@@ -29,7 +41,7 @@
     }
   ],
   "open": [
-    "Folder rename of the kit clone (Github Manager), then re-check the plugin install and e2e test"
+    "Sessions adopt the new 'update the dashboard after each job' rule (all sessions)"
   ],
-  "next": "Verify the plugin after the folder move."
+  "next": "Check that the next finished job in each session shows up here with its time."
 }

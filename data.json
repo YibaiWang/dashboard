@@ -1,6 +1,156 @@
 {
- "built": "2026-12-02 12:34",
+ "built": "2026-12-02 13:58",
+ "tz": "CT",
+ "recent": [
+  {
+   "time": "2026-12-02 13:57",
+   "session": "Project Manager",
+   "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
+  },
+  {
+   "time": "2026-12-02 13:04",
+   "session": "Project Manager",
+   "item": "Dashboard made public on GitHub Pages and checked live"
+  },
+  {
+   "time": "2026-12-02 12:34",
+   "session": "Project Manager",
+   "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "读博日记 + daily update",
+   "item": "Nightly diary run up to date"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "LD Engineering",
+   "item": "TLM analyzer: separate current slider for the version comparison, kept in sync with dragging and the report-current box"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "LD Engineering",
+   "item": "TLM analyzer: draggable current line in the comparison figures; parameter legends list each version's value"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "LD Engineering",
+   "item": "TLM analyzer: all versions' TLM fits combined in one gray-scale panel, with matching overlays and a one-page PNG export"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "LD Engineering",
+   "item": "TLM analyzer: 'report at I' setting (exact fit at one current) and a sample -> v1/v2/v3 version comparison table and figures"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "Literature Reading",
+   "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "Literature Reading",
+   "item": "Session handoff written (rules, skills, finished topics, open items)"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "Project Manager",
+   "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "读博日记 + daily update",
+   "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "读博日记 + daily update",
+   "item": "Diary builder and daily scheduled task set up"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "读博日记 + daily update",
+   "item": "Daily-update email format set up; drafts are never sent automatically"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "LD Engineering",
+   "item": "LED analyzer: current-limit (repeat-sweep) series with per-device drift figures and a common fit window"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "LD Engineering",
+   "item": "LED analyzer: detection of pulsed points clamped below the compliance limit, applied to all folders"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "LD Engineering",
+   "item": "LED analyzer: pulse-condition comparison (pulse-width / duty-cycle series) read automatically from folder label and CSV settings"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Literature Reading",
+   "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Literature Reading",
+   "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Literature Reading",
+   "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)"
+  }
+ ],
  "sessions": [
+  {
+   "session": "Project Manager",
+   "project": "Workspace management and the Codex-workers kit",
+   "updated": "2026-12-02 13:57",
+   "status": "active",
+   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine (Windows port on the kit's windows branch). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
+   "done": [
+    {
+     "time": "2026-12-02 13:57",
+     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
+    },
+    {
+     "time": "2026-12-02",
+     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
+    },
+    {
+     "time": "2026-12-02 13:04",
+     "item": "Dashboard made public on GitHub Pages and checked live"
+    },
+    {
+     "time": "2026-12-02 12:34",
+     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
+    },
+    {
+     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Workspace rule added: git and GitHub only through the Github Manager session",
+     "time": "2026-11-21"
+    }
+   ],
+   "findings": [
+    {
+     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
+     "tag": "my data"
+    }
+   ],
+   "open": [
+    "Sessions adopt the new 'update the dashboard after each job' rule (all sessions)"
+   ],
+   "next": "Check that the next finished job in each session shows up here with its time."
+  },
   {
    "session": "读博日记 + daily update",
    "project": "PhD diary log and daily update emails",
@@ -9,20 +159,20 @@
    "conclusion": "A nightly job collects the prompts given to the working sessions into one dated diary page per day. Daily update emails are drafted on request and left for the user to review and send.",
    "done": [
     {
-     "date": "2026-12-02",
-     "item": "Nightly diary run up to date"
+     "item": "Nightly diary run up to date",
+     "time": "2026-12-02"
     },
     {
-     "date": "2026-12-01",
-     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified"
+     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Diary builder and daily scheduled task set up"
+     "item": "Diary builder and daily scheduled task set up",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Daily-update email format set up; drafts are never sent automatically"
+     "item": "Daily-update email format set up; drafts are never sent automatically",
+     "time": "2026-12-01"
     }
    ],
    "findings": [],
@@ -39,44 +189,44 @@
    "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer can now compare several measured versions of one sample at a chosen current. The LED analyzer handles pulse-width and current-limit series automatically, and both were tested headless and reviewed by Codex. Next is applying the tools to the next round of measurements.",
    "done": [
     {
-     "date": "2026-12-02",
-     "item": "TLM analyzer: separate current slider for the version comparison, kept in sync with dragging and the report-current box"
+     "item": "TLM analyzer: separate current slider for the version comparison, kept in sync with dragging and the report-current box",
+     "time": "2026-12-02"
     },
     {
-     "date": "2026-12-02",
-     "item": "TLM analyzer: draggable current line in the comparison figures; parameter legends list each version's value"
+     "item": "TLM analyzer: draggable current line in the comparison figures; parameter legends list each version's value",
+     "time": "2026-12-02"
     },
     {
-     "date": "2026-12-02",
-     "item": "TLM analyzer: all versions' TLM fits combined in one gray-scale panel, with matching overlays and a one-page PNG export"
+     "item": "TLM analyzer: all versions' TLM fits combined in one gray-scale panel, with matching overlays and a one-page PNG export",
+     "time": "2026-12-02"
     },
     {
-     "date": "2026-12-02",
-     "item": "TLM analyzer: 'report at I' setting (exact fit at one current) and a sample -> v1/v2/v3 version comparison table and figures"
+     "item": "TLM analyzer: 'report at I' setting (exact fit at one current) and a sample -> v1/v2/v3 version comparison table and figures",
+     "time": "2026-12-02"
     },
     {
-     "date": "2026-12-01",
-     "item": "LED analyzer: current-limit (repeat-sweep) series with per-device drift figures and a common fit window"
+     "item": "LED analyzer: current-limit (repeat-sweep) series with per-device drift figures and a common fit window",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "LED analyzer: detection of pulsed points clamped below the compliance limit, applied to all folders"
+     "item": "LED analyzer: detection of pulsed points clamped below the compliance limit, applied to all folders",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "LED analyzer: pulse-condition comparison (pulse-width / duty-cycle series) read automatically from folder label and CSV settings"
+     "item": "LED analyzer: pulse-condition comparison (pulse-width / duty-cycle series) read automatically from folder label and CSV settings",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-11-23",
-     "item": "Series-resistance estimate workbook made the standard, with sliders, cited sources and model notes"
+     "item": "Series-resistance estimate workbook made the standard, with sliders, cited sources and model notes",
+     "time": "2026-11-23"
     },
     {
-     "date": "2026-11-24",
-     "item": "TLM analyzer flags poor fits (R² below threshold) in yellow across parameters, tables and data points"
+     "item": "TLM analyzer flags poor fits (R² below threshold) in yellow across parameters, tables and data points",
+     "time": "2026-11-24"
     },
     {
-     "date": "2026-11-23",
-     "item": "Vertical test-structure proposal (PDF) with verified sources; vectorized low-bias pTLM plot"
+     "item": "Vertical test-structure proposal (PDF) with verified sources; vectorized low-bias pTLM plot",
+     "time": "2026-11-23"
     }
    ],
    "findings": [
@@ -138,44 +288,44 @@
    "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved open-access sources (Claude-verified when Codex was throttled). It finished the current-crowding paper read, the water-film sample mounting question, pulse-width and duty-cycle literature on R_s and V_on, junction-heating formulas, two rounds of etch-chemistry research loops, and a quick loop scan on spectrometer gratings. Four deep-read reports are drafts waiting for the user's approval, and the latest skill changes still need to be committed through Github Manager.",
    "done": [
     {
-     "date": "2026-12-02",
-     "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map"
+     "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map",
+     "time": "2026-12-02"
     },
     {
-     "date": "2026-12-02",
-     "item": "Session handoff written (rules, skills, finished topics, open items)"
+     "item": "Session handoff written (rules, skills, finished topics, open items)",
+     "time": "2026-12-02"
     },
     {
-     "date": "2026-12-01",
-     "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)"
+     "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff"
+     "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)"
+     "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page"
+     "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Junction self-heating formulas (typeset HTML)"
+     "item": "Junction self-heating formulas (typeset HTML)",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage"
+     "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure"
+     "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-11-30",
-     "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck"
+     "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck",
+     "time": "2026-11-30"
     }
    ],
    "findings": [
@@ -225,44 +375,44 @@
    "conclusion": "Built an Obsidian canvas mindmap (Optics → LED / Laser Diode → Growth / Fabrication / Characterization) and grew the UV-C-focused \"PhD Mindmap\" into a literature map of 26 cards: Characterization subsections on current spreading, diode-equation series-resistance fitting, V_on, TLM and pulsed I–V, plus a Fabrication branch with Nagoya University and water bonding. Every paper card carries a verified citation and DOI, read papers are marked ✅ from the user's literature-review slides, and all formulas are LaTeX that Obsidian renders. Each edit was checked by a Codex verify worker; the map now holds only paper-backed topics, never the user's own experiment plans.",
    "done": [
     {
-     "date": "2026-12-01",
-     "item": "Converted all card formulas to LaTeX (inline and display); 38 expressions render in KaTeX with no errors; Codex confirmed the math is unchanged"
+     "item": "Converted all card formulas to LaTeX (inline and display); 38 expressions render in KaTeX with no errors; Codex confirmed the math is unchanged",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Added Fabrication → Water Bonding with two papers (Masteika et al. 2014 hydrophilic wafer bonding review; Plößl 1999 wafer direct bonding)"
+     "item": "Added Fabrication → Water Bonding with two papers (Masteika et al. 2014 hydrophilic wafer bonding review; Plößl 1999 wafer direct bonding)",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Removed experiment-plan cards at the user's request; the map now holds only paper-backed topics and paper cards"
+     "item": "Removed experiment-plan cards at the user's request; the map now holds only paper-backed topics and paper cards",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Added Pulsed I–V Measurements papers: Reed et al. 2008 (deep-UV LED self-heating vs pulse width / duty cycle) and Xi et al. 2005 (junction temperature in deep-UV LEDs)"
+     "item": "Added Pulsed I–V Measurements papers: Reed et al. 2008 (deep-UV LED self-heating vs pulse width / duty cycle) and Xi et al. 2005 (junction temperature in deep-UV LEDs)",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Synced the Guo & Schubert current-crowding card from the literature-review slides (keywords, L_s model, conclusions) and marked it read with ✅; citation corrected to the SPIE version"
+     "item": "Synced the Guo & Schubert current-crowding card from the literature-review slides (keywords, L_s model, conclusions) and marked it read with ✅; citation corrected to the SPIE version",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-12-01",
-     "item": "Deleted a duplicate TLM paper card"
+     "item": "Deleted a duplicate TLM paper card",
+     "time": "2026-12-01"
     },
     {
-     "date": "2026-11-26",
-     "item": "Added citations and DOIs to the current-spreading cards (Kim et al. 2002; Guo & Schubert 2001) and restored a card lost to a sync overwrite"
+     "item": "Added citations and DOIs to the current-spreading cards (Kim et al. 2002; Guo & Schubert 2001) and restored a card lost to a sync overwrite",
+     "time": "2026-11-26"
     },
     {
-     "date": "2026-11-23",
-     "item": "Added TLM (Berger 1972) and the Lambert-W exact diode solution (Banwell & Jayakumar 2000) under Characterization"
+     "item": "Added TLM (Berger 1972) and the Lambert-W exact diode solution (Banwell & Jayakumar 2000) under Characterization",
+     "time": "2026-11-23"
     },
     {
-     "date": "2026-11-23",
-     "item": "Added Nagoya University under Fabrication, worded for AlGaN UV-C devices"
+     "item": "Added Nagoya University under Fabrication, worded for AlGaN UV-C devices",
+     "time": "2026-11-23"
     },
     {
-     "date": "2026-11-23",
-     "item": "Created the Optics Mindmap canvas and a copy (later renamed PhD Mindmap), then added the current-spreading branch with two papers"
+     "item": "Created the Optics Mindmap canvas and a copy (later renamed PhD Mindmap), then added the current-spreading branch with two papers",
+     "time": "2026-11-23"
     }
    ],
    "findings": [
@@ -293,41 +443,6 @@
     "A third paper mentioned for the TLM / log-ohmic additions was never named (waits on user)"
    ],
    "next": "Ask the user whether to add the UV-C laser-diode papers branch, then mark papers ✅ as they appear in the literature-review slides."
-  },
-  {
-   "session": "Project Manager",
-   "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-02",
-   "status": "active",
-   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and ported it from macOS; the port lives on the kit's windows branch (the PR was closed by choice). Git and GitHub work is routed through the Github Manager session. Today it built this dashboard.",
-   "done": [
-    {
-     "date": "2026-12-02",
-     "item": "Built this sessions dashboard (GitHub Pages)"
-    },
-    {
-     "date": "2026-11-21",
-     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane"
-    },
-    {
-     "date": "2026-11-21",
-     "item": "Headless Codex computer use on Windows working (approved-apps list fix)"
-    },
-    {
-     "date": "2026-11-21",
-     "item": "Workspace rule added: git and GitHub only through the Github Manager session"
-    }
-   ],
-   "findings": [
-    {
-     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
-     "tag": "my data"
-    }
-   ],
-   "open": [
-    "Folder rename of the kit clone (Github Manager), then re-check the plugin install and e2e test"
-   ],
-   "next": "Verify the plugin after the folder move."
   }
  ]
 }

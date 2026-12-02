@@ -45,6 +45,11 @@
   .t-my-data { color: var(--t-data); } .t-open { color: var(--t-open); }
   details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 12px; }
   .upd { color: var(--muted); font-size: 12px; }
+  .sec { font-size: 15px; margin: 0 0 8px; }
+  #recentWrap { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; margin-bottom: 20px; }
+  .recent { margin: 0; padding-left: 0; list-style: none; max-height: 260px; overflow: auto; }
+  .recent li { padding: 3px 0; border-bottom: 1px solid var(--line); }
+  .recent li:last-child { border-bottom: 0; }
   footer { color: var(--muted); font-size: 12px; margin-top: 32px; }
   .err { color: var(--waiting); }
 </style>
@@ -54,19 +59,30 @@
   <h1>Working sessions</h1>
   <p class="sub" id="sub">Loading…</p>
   <section class="tiles" id="tiles"></section>
+  <section id="recentWrap" hidden>
+    <h2 class="sec">Recent updates</h2>
+    <ol class="recent" id="recent"></ol>
+  </section>
   <section class="grid" id="grid"></section>
-  <footer>Each session writes its own <code>sessions/&lt;name&gt;.json</code>; <code>python build.py</code> merges them into <code>data.json</code>.</footer>
+  <footer>Times are local Central time (CT). Each session updates its own <code>sessions/&lt;name&gt;.json</code> when it finishes a job;
+    <code>python build.py</code> merges them into <code>data.json</code>, and the commit message carries the same time.</footer>
 </main>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug = s => String(s || "").toLowerCase().replace(/[^a-z]+/g, "-");
 fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => {
   const S = d.sessions;
-  const open = S.reduce((n, s) => n + s.open.length, 0);
   for (const s of S) for (const k of ["done","findings","open"]) if (!Array.isArray(s[k])) s[k] = [];
+  const open = S.reduce((n, s) => n + s.open.length, 0);
+  const R = Array.isArray(d.recent) ? d.recent : [];
+  if (R.length) {
+    document.getElementById("recentWrap").hidden = false;
+    document.getElementById("recent").innerHTML = R.map(r =>
+      `<li><span class="date">${esc(r.time)}</span><b>${esc(r.session)}</b> — ${esc(r.item)}</li>`).join("");
+  }
   const done = S.reduce((n, s) => n + s.done.length, 0);
   const waiting = S.reduce((n, s) => n + s.open.filter(o => /\(user\)|user\b/i.test(o)).length, 0);
-  document.getElementById("sub").textContent = `${S.length} sessions · built ${d.built}`;
+  document.getElementById("sub").textContent = `${S.length} sessions · last built ${d.built} ${d.tz || ""}`;
   document.getElementById("tiles").innerHTML = [
     [S.length, "sessions"], [done, "pieces of work done"], [open, "open items"], [waiting, "waiting on you"]
   ].map(([n, l]) => `<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
@@ -78,7 +94,7 @@ fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(d => {
       ${s.open.length ? `<h3>Open</h3><ul>${s.open.map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}
       ${s.next ? `<div class="next"><b>Next:</b> ${esc(s.next)}</div>` : ""}
       ${s.done.length ? `<details><summary>Done (${s.done.length})</summary><ul>${s.done.map(x =>
-        `<li><span class="date">${esc(x.date)}</span>${esc(x.item)}</li>`).join("")}</ul></details>` : ""}
+        `<li><span class="date">${esc(x.time || x.date)}</span>${esc(x.item)}</li>`).join("")}</ul></details>` : ""}
       ${s.findings.length ? `<details><summary>Findings (${s.findings.length})</summary><ul>${s.findings.map(f =>
         `<li>${esc(f.text)}${f.tag ? `<span class="tag t-${slug(f.tag)}">${esc(f.tag)}</span>` : ""}</li>`).join("")}</ul></details>` : ""}
     </article>`).join("");
