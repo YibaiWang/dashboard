@@ -119,7 +119,7 @@ class Publisher:
         return b"DSH1" + iv + AESGCM(self.key).encrypt(iv, data, None)
 
     # ---- one file ----
-    def _publish(self, owner, title, src, locked):
+    def _publish(self, owner, title, src, locked, tool=False):
         if not os.path.isfile(src):
             return None
         if os.path.islink(src):   # never follow a link: it could point at a private file elsewhere
@@ -137,6 +137,11 @@ class Publisher:
             return None
         kind = _kind(src)
         ext = os.path.splitext(src)[1].lower()
+        if tool:
+            if ext not in (".html", ".htm") or not locked:
+                self.warn.append("%s: '%s' tools must be locked .html files; skipped" % (owner, title))
+                return None
+            kind, ext = "tool", ".tool.html"   # view.html opens these as a full page (they need storage, downloads, folders)
         suffix = ".enc" if locked else (".raw" if ext in INERT_EXT else "")
         name = _slug(title) + "-" + hashlib.sha1(src.encode("utf-8")).hexdigest()[:6] + ext + suffix
         rel = "files/%s/%s" % (_slug(owner, 40), name)
@@ -196,7 +201,7 @@ class Publisher:
             for i, s in enumerate(srcs):
                 t = e["title"] if len(srcs) == 1 else "%s: %s" % (e["title"], os.path.splitext(os.path.basename(s))[0][:60])
                 try:
-                    f = self._publish(owner, t, s, locked)
+                    f = self._publish(owner, t, s, locked, e.get("tool") is True)
                 except Exception as x:
                     self.warn.append("%s: a file could not be published (%s)" % (owner, x.__class__.__name__))
                     f = None

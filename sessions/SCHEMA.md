@@ -47,3 +47,5 @@ You can also write an object: {"text": "...", "waits": "user|github|data|session
   Files are locked (encrypted, opened only with the user's passphrase) unless `"locked": false`. Mark a file public only
   if it holds nothing unpublished or private. Public text files have local paths and e-mail addresses removed.
   Types: html, pdf, png/jpg/svg/gif/webp, md/txt/csv, Obsidian .canvas; max 25 MB each. Titles follow the same public rules.
+- `"tool": true` (locked .html only): a program such as an analyzer. After the passphrase it opens as a full page, so
+  folder pickers, saved settings and downloads work. Copied from its source on every build.

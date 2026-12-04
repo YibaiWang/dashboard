@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-04 16:01",
+  "updated": "2026-12-04 16:06",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
   "done": [
+    {
+      "time": "2026-12-04 16:06",
+      "item": "Dashboard: the four lab analyzers (LED, TLM, TLM batch, laser-diode IV) are on the Laser Diode + LED card, locked; after the passphrase each opens as a full working page (folder picking, saved settings, downloads); refreshed from the deployed copies on every build; Codex-checked"
+    },
     {
       "time": "2026-12-04 16:01",
       "item": "Dashboard: file publishing now re-checks each published copy against its own record, so a rebuild in a fresh copy can no longer keep an outdated locked file (found while checking Mask Design's new laser-diode spec, which is live and correct); Codex-checked"

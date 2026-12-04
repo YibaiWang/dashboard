@@ -34,6 +34,7 @@ form.lock label{display:block;font-weight:600;margin-bottom:8px}
 form.lock input{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 form.lock button{font:inherit;margin-top:10px;padding:7px 14px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
 .err{color:var(--you)}
+.openbtn{display:inline-block;padding:8px 16px;border-radius:4px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
 /* canvas map */
 .cv{position:relative;height:80vh;border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden;cursor:grab;touch-action:none}
 .cv.drag{cursor:grabbing}
@@ -74,7 +75,8 @@ const KIND = {".html":"html",".htm":"html",".pdf":"pdf",".png":"image",".jpg":"i
   ".md":"text",".txt":"text",".csv":"text",".canvas":"canvas",".json":"canvas"};
 const MIME = {".html":"text/html",".htm":"text/html",".pdf":"application/pdf",".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",
   ".gif":"image/gif",".svg":"image/svg+xml",".webp":"image/webp"};
-const kind = KIND[ext] || "file";
+const tool = /\.tool\.html$/.test(base) && locked;   // the user's own HTML analyzers: run as a full page
+const kind = tool ? "tool" : (KIND[ext] || "file");
 const title = Q.get("t") || base.split("/").pop();
 document.title = title;
 document.getElementById("head").textContent = title;
@@ -169,6 +171,13 @@ function renderCanvas(text) {
   start();
 }
 function show(buf) {
+  if (kind === "tool") {
+    // Runs as its own page (not in the sandboxed frame): the analyzers need folder pickers, drag-and-drop, saved
+    // settings and downloads. They are the user's own programs and are only reachable after the passphrase.
+    const url = URL.createObjectURL(new Blob([buf], {type: "text/html"}));
+    out.innerHTML = `<p><a class="openbtn" href="${url}">Open ${esc(title)}</a></p><p class="sub">Unlocked. The analyzer opens in this tab as a full page; use Back to return here.</p>`;
+    return;
+  }
   if (kind === "html") {
     const f = document.createElement("iframe");
     // Reports need their own scripts (KaTeX) but get no same-origin access, no network calls and no form posts;
