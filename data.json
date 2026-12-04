@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 01:37",
+ "built": "2026-12-04 01:39",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 01:38",
+   "session": "Project Manager",
+   "item": "Dashboard: one tab bar and Display menu on every page (board, learning map, today's questions), so the chosen style, width and tabs stay the same when switching pages; three more styles (Blueprint, Journal, Glass), seven in all; Codex-checked",
+   "color": "orange"
+  },
   {
    "time": "2026-12-04 01:37",
    "session": "Obsidian Build",
@@ -355,15 +361,84 @@
    "session": "Literature Reading",
    "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck",
    "color": "yellow"
-  },
-  {
-   "time": "2026-11-26",
-   "session": "Obsidian Build",
-   "item": "Added citations and DOIs to the current-spreading cards (Kim et al. 2002; Guo & Schubert 2001) and restored a card lost to a sync overwrite",
-   "color": "purple"
   }
  ],
  "sessions": [
+  {
+   "session": "Project Manager",
+   "project": "Workspace management and the Codex-workers kit",
+   "updated": "2026-12-04 01:38",
+   "status": "active",
+   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
+   "done": [
+    {
+     "time": "2026-12-04 01:38",
+     "item": "Dashboard: one tab bar and Display menu on every page (board, learning map, today's questions), so the chosen style, width and tabs stay the same when switching pages; three more styles (Blueprint, Journal, Glass), seven in all; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:25",
+     "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:13",
+     "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 00:59",
+     "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
+    },
+    {
+     "time": "2026-12-02 15:28",
+     "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
+    },
+    {
+     "time": "2026-12-02 14:09",
+     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
+    },
+    {
+     "time": "2026-12-02 13:57",
+     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
+    },
+    {
+     "time": "2026-12-02",
+     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
+    },
+    {
+     "time": "2026-12-02 13:04",
+     "item": "Dashboard made public on GitHub Pages and checked live"
+    },
+    {
+     "time": "2026-12-02 12:34",
+     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
+    },
+    {
+     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Workspace rule added: git and GitHub writes only through the Github Manager session",
+     "time": "2026-11-21"
+    }
+   ],
+   "findings": [
+    {
+     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
+     "tag": "my data"
+    }
+   ],
+   "open": [
+    {
+     "text": "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog)",
+     "waits": "user"
+    }
+   ],
+   "next": "Keep new dashboard pages on the shared tab bar and styles (site.css, site.js).",
+   "color": "orange"
+  },
   {
    "session": "Obsidian Build",
    "project": "PhD Mindmap (Obsidian canvas, AlGaN UV-C LED / laser diode literature)",
@@ -605,81 +680,6 @@
    ],
    "next": "Run the batch page on the full sample folder at the wanted currents and review the overview slides.",
    "color": "green"
-  },
-  {
-   "session": "Project Manager",
-   "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 01:25",
-   "status": "active",
-   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
-   "done": [
-    {
-     "time": "2026-12-04 01:25",
-     "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 01:13",
-     "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 00:59",
-     "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
-    },
-    {
-     "time": "2026-12-02 15:28",
-     "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
-    },
-    {
-     "time": "2026-12-02 14:09",
-     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
-    },
-    {
-     "time": "2026-12-02 13:57",
-     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
-    },
-    {
-     "time": "2026-12-02",
-     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
-    },
-    {
-     "time": "2026-12-02 13:04",
-     "item": "Dashboard made public on GitHub Pages and checked live"
-    },
-    {
-     "time": "2026-12-02 12:34",
-     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
-    },
-    {
-     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Workspace rule added: git and GitHub writes only through the Github Manager session",
-     "time": "2026-11-21"
-    }
-   ],
-   "findings": [
-    {
-     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
-     "tag": "my data"
-    }
-   ],
-   "open": [
-    {
-     "text": "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog)",
-     "waits": "user"
-    },
-    {
-     "text": "Today's questions: cut to the top-priority few, handed to the Laser Diode + LED session",
-     "waits": "session"
-    }
-   ],
-   "next": "Confirm Today's questions shows the compact, ranked batch once Laser Diode + LED changes it.",
-   "color": "orange"
   },
   {
    "session": "Literature Reading",

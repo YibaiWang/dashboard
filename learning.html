@@ -18,10 +18,6 @@
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,"Segoe UI",sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,52px) max(4vw,16px) 56px}
-nav{font-size:14px;margin:0 0 14px;color:var(--muted)}
-nav a{color:var(--ink);text-decoration:none;font-weight:600}
-nav a:hover{text-decoration:underline}
-nav b{color:var(--you)}
 h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:0 0 10px;max-width:26ch}
 .sub{color:var(--muted);margin:0;font-size:15px;max-width:70ch}
 .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;border-bottom:2px solid var(--rule);padding-bottom:22px}
@@ -69,10 +65,12 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 .err{color:var(--you)}
 @media(max-width:900px){.top{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.gh{display:none}.cell{border-left:0}.cell::before{content:attr(data-l);font-size:12px;color:var(--muted);font-weight:600}.weeks li{grid-template-columns:5em minmax(0,1fr)}.chips{grid-column:2}}
 </style>
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <nav><a href="index.html">Board</a> · <b>Learning map</b> · <a href="questions.html">Today's questions</a></nav>
+  <nav class="sitenav" id="sitenav" data-page="learning" aria-label="Pages"></nav>
   <header class="top">
     <div><h1 id="head">Learning map</h1><p class="sub" id="sub">Loading…</p></div>
     <div class="figs" id="figs"></div>

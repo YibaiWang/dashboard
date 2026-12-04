@@ -1,0 +1,196 @@
+/* Shared by every dashboard page (board, learning map, today's questions): theme switch, tab bar, Display menu,
+   display options and the alternative styles. Each page keeps its own layout CSS; this file loads first. */
+:root{--maxw:1720px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+.wrap{max-width:var(--maxw)!important}
+/* tab bar: same place and same links on every page; Display menu at its right end */
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:14px;margin:0 0 14px;position:relative;z-index:6}
+.sitenav a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;font-weight:400}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);border-bottom-color:currentColor}
+.sitenav a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:currentColor}
+.sitenav .disp{margin-left:auto;position:relative}
+.sitenav .disp summary{list-style:none;cursor:pointer;color:var(--muted);border-bottom:1px solid transparent}
+.sitenav .disp summary::-webkit-details-marker{display:none}
+.sitenav .disp summary:hover,.sitenav .disp[open] summary{color:var(--ink);border-bottom-color:currentColor}
+.dmenu{position:absolute;right:0;top:1.9em;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+  box-shadow:0 8px 24px rgb(0 0 0 / .14);display:grid;grid-template-columns:max-content minmax(10em,1fr);gap:8px 12px;align-items:center;font-size:14px;width:max-content;max-width:calc(100vw - 32px)}
+.dmenu label{color:var(--muted)}
+.dmenu select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+.dmenu button{grid-column:1/-1;font:inherit;font-size:13px;color:var(--muted);background:none;border:0;text-align:left;padding:2px 0;cursor:pointer;text-decoration:underline}
+@media(max-width:520px){.dmenu{grid-template-columns:1fr}.dmenu label{margin-top:4px}}
+/* density */
+html[data-density=compact] body{font-size:14.5px;line-height:1.45}
+html[data-density=compact] .panel,html[data-density=compact] .card{padding:12px 14px}
+html[data-density=compact] .todo li,html[data-density=compact] .feed li,html[data-density=compact] .serial li{padding:5px 0}
+html[data-density=compact] .row{padding:4px 0}
+html[data-density=compact] .panels,html[data-density=compact] .cards{gap:12px}
+html[data-density=compact] .board{padding-top:16px}
+html[data-density=compact] h1{font-size:clamp(26px,3.2vw,38px)}
+/* width */
+html[data-width=standard]{--maxw:1240px}
+html[data-width=full]{--maxw:none}
+
+/* ===== Alternative styles (Display > Style). Original CSS, no external libraries; directions from
+   terminal UIs (WebTUI, terminal.css), the Swiss International Typographic Style, and neo-brutalist bento grids. ===== */
+
+/* --- Terminal: monospace, box-drawn panels titled on their border, [ ] checkboxes, square marks --- */
+html[data-style=terminal]{--bg:light-dark(#f3f0e8,#0c0e0b);--panel:var(--bg);--ink:light-dark(#1c2118,#d5e2c4);
+  --muted:light-dark(#5e6655,#7d896e);--line:light-dark(#9fa592,#34402c);--rule:var(--line);--you:light-dark(#b3261e,#ff7a59);
+  --gh:light-dark(#3b4a5c,#8fb3d9);--data:light-dark(#8a7a3c,#c9b25e);--sess:light-dark(#b9bdaf,#46523d)}
+html[data-style=terminal] body{font:14.5px/1.55 ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,monospace}
+html[data-style=terminal] h1{font-size:clamp(22px,2.6vw,32px);letter-spacing:0;font-weight:700;max-width:60ch}
+html[data-style=terminal] h1::before{content:"$ ";color:var(--muted)}
+html[data-style=terminal] h1 em{background:var(--you);color:var(--bg);padding:0 .25em}
+html[data-style=terminal] .top{border-bottom:1px dashed var(--line)}
+html[data-style=terminal] .fg{border-left:1px dashed var(--line)}
+html[data-style=terminal] .fg b{font-size:clamp(22px,2.6vw,30px)}
+html[data-style=terminal] .panel,html[data-style=terminal] .card,html[data-style=terminal] .tcard,html[data-style=terminal] .board{
+  position:relative;border:1px solid var(--line);border-radius:0;background:var(--bg);padding:22px 18px 14px;box-shadow:none}
+html[data-style=terminal] .board{margin-top:26px}
+html[data-style=terminal] .panel>h2,html[data-style=terminal] .board>h2,html[data-style=terminal] .vpanel>h2{
+  position:absolute;top:-.8em;left:12px;margin:0;padding:0 6px;background:var(--bg);font-size:14px;font-weight:700;letter-spacing:0}
+html[data-style=terminal] .panel>h2::before,html[data-style=terminal] .board>h2::before{content:"┤ "}
+html[data-style=terminal] .panel>h2::after,html[data-style=terminal] .board>h2::after{content:" ├"}
+html[data-style=terminal] #tasks.vpanel{border:1px solid var(--line);padding:26px 18px 18px;position:relative}
+html[data-style=terminal] .card h3,html[data-style=terminal] .tcard h3{font-size:15.5px}
+html[data-style=terminal] .cards .card{border-top:1px solid var(--line);border-left:4px solid var(--sc,var(--line))}
+html[data-style=terminal] .rname{border-left-width:2px}
+html[data-style=terminal] .seg,html[data-style=terminal] .seg:first-child,html[data-style=terminal] .seg:last-child,html[data-style=terminal] .legend i{border-radius:0}
+html[data-style=terminal] .track{height:16px}
+html[data-style=terminal] .todo li{grid-template-columns:3.4ch minmax(0,1fr)}
+html[data-style=terminal] .todo .box{border:0;width:auto;height:auto;margin:0}
+html[data-style=terminal] .todo .box::before{content:"[ ]";color:var(--you);font-weight:700}
+html[data-style=terminal] .sdot,html[data-style=terminal] .st::before,html[data-style=terminal] .card ul li::before,html[data-style=terminal] .serial .parts li::before{border-radius:0}
+html[data-style=terminal] .tag{border-radius:0}
+html[data-style=terminal] .tcard .big{font-size:24px}
+html[data-style=terminal] .dmenu{border-radius:0;box-shadow:none}
+
+/* --- Swiss: Helvetica, hairline rules, flush-left grid, no boxes, one red accent, very large numerals --- */
+html[data-style=swiss]{--bg:light-dark(#f1f0ec,#0f0f0f);--panel:transparent;--ink:light-dark(#0f0f0f,#f1f0ec);--muted:light-dark(#5a5a5a,#a8a8a8);
+  --line:light-dark(#0f0f0f,#f1f0ec);--rule:var(--ink);--you:light-dark(#e4002b,#ff3a55);--gh:light-dark(#0f0f0f,#f1f0ec);
+  --data:light-dark(#8c8c8c,#8c8c8c);--sess:light-dark(#cfcdc6,#3a3a3a)}
+html[data-style=swiss] body{font:16px/1.45 "Helvetica Neue",Helvetica,Arial,"Nimbus Sans",sans-serif}
+html[data-style=swiss] h1{font-size:clamp(40px,5.6vw,84px);line-height:.95;letter-spacing:-.035em;font-weight:600;max-width:16ch}
+html[data-style=swiss] h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.09em}
+html[data-style=swiss] .top{border-bottom:6px solid var(--ink)}
+html[data-style=swiss] .fg{border-left:0;border-top:2px solid var(--ink);padding:8px 14px 0 0;margin-right:14px}
+html[data-style=swiss] .fg b{font-size:clamp(40px,4.6vw,68px);font-weight:600;letter-spacing:-.03em}
+html[data-style=swiss] .fg span{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
+html[data-style=swiss] .panel,html[data-style=swiss] .card,html[data-style=swiss] .tcard{background:transparent;border:0;border-top:2px solid var(--ink);border-radius:0;padding:12px 0 0;box-shadow:none}
+html[data-style=swiss] .cards .card{border-top:6px solid var(--sc,var(--ink))}
+html[data-style=swiss] .panels,html[data-style=swiss] .cards,html[data-style=swiss] .tgrid{gap:40px}
+html[data-style=swiss] .row{border-top:1px solid var(--ink)}
+html[data-style=swiss] .row:last-child{border-bottom:1px solid var(--ink)}
+html[data-style=swiss] .seg,html[data-style=swiss] .seg:first-child,html[data-style=swiss] .seg:last-child{border-radius:0}
+html[data-style=swiss] .track{height:28px;gap:0}
+html[data-style=swiss] .seg+.seg{border-left:2px solid var(--bg)}
+html[data-style=swiss] .todo li,html[data-style=swiss] .feed li,html[data-style=swiss] .serial li{border-top:1px solid var(--line)}
+html[data-style=swiss] .todo .box{border-radius:0;border-width:2px}
+html[data-style=swiss] .sdot,html[data-style=swiss] .tag{border-radius:0}
+html[data-style=swiss] .tcard .big{font-size:56px;letter-spacing:-.03em;font-weight:600}
+html[data-style=swiss] .serial .no{color:var(--you);font-size:20px;font-weight:600}
+html[data-style=swiss] .dmenu{border-radius:0;border:2px solid var(--ink);background:var(--bg);box-shadow:none}
+
+/* --- Bento: thick outlines, hard offset shadows, chunky rounded tiles, session-tinted cards --- */
+html[data-style=bento]{--bg:light-dark(#f4ecdc,#17140f);--panel:light-dark(#fffaf0,#231f18);--ink:light-dark(#111,#f4ecdc);
+  --muted:light-dark(#4f4a42,#b9b0a0);--line:light-dark(#111,#f4ecdc);--rule:var(--ink);--you:light-dark(#ff4d2e,#ff6a4d);
+  --gh:light-dark(#2b2b2b,#d9d2c3);--data:light-dark(#9a8f7c,#8d8473);--sess:light-dark(#d9cfbd,#4a4438);--pop:light-dark(#ffd23f,#3f350c)}
+html[data-style=bento] body{font-weight:500}
+html[data-style=bento] .top,html[data-style=bento] .board,html[data-style=bento] .panel,html[data-style=bento] .card,html[data-style=bento] .tcard{
+  background:var(--panel);border:2.5px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px 22px}
+html[data-style=bento] .top{background:var(--pop);border-bottom:2.5px solid var(--ink)}
+html[data-style=bento] .board{margin-top:26px}
+html[data-style=bento] .fg{border:2.5px solid var(--ink);border-radius:14px;background:var(--panel);margin:4px;padding:8px 12px}
+html[data-style=bento] .fg.you{background:var(--you)}
+html[data-style=bento] .fg.you b,html[data-style=bento] .fg.you span{color:#111}
+html[data-style=bento] h1 em{background:var(--panel);border:2.5px solid var(--ink);border-radius:10px;padding:0 .2em}
+html[data-style=bento] .cards .card{border-top:2.5px solid var(--ink);background:color-mix(in oklab,var(--sc,var(--panel)) 16%,var(--panel))}
+html[data-style=bento] .card,html[data-style=bento] .tcard{transition:transform .12s,box-shadow .12s}
+html[data-style=bento] .card:hover,html[data-style=bento] .tcard:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+html[data-style=bento] .row{border-top:0}
+html[data-style=bento] .row:last-child{border-bottom:0}
+html[data-style=bento] .rname{border:2px solid var(--ink);border-radius:10px;background:color-mix(in oklab,var(--sc,var(--panel)) 22%,var(--panel));padding:4px 10px}
+html[data-style=bento] .track{height:26px;gap:4px}
+html[data-style=bento] .seg,html[data-style=bento] .seg:first-child,html[data-style=bento] .seg:last-child{border-radius:8px;border:2px solid var(--ink)}
+html[data-style=bento] .todo .box{border-radius:5px;border-color:var(--ink);background:var(--panel)}
+html[data-style=bento] .tag{border:2px solid var(--ink);border-radius:999px;color:var(--ink)}
+html[data-style=bento] .tcard .big{font-size:40px}
+html[data-style=bento] .dmenu{border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink)}
+@media(prefers-reduced-motion:reduce){html[data-style=bento] .card,html[data-style=bento] .tcard{transition:none}}
+/* Session colours off: void --sc everywhere (it is set inline), so every style falls back to its neutral colour */
+html[data-scol=off] [style*="--sc"]{--sc:initial!important}
+
+/* --- Blueprint: drawing-office sheet, fine grid, condensed technical type, hard ruled boxes --- */
+html[data-style=blueprint]{--bg:light-dark(#f3f7fc,#0c2846);--panel:light-dark(#ffffff,#0f3157);--ink:light-dark(#0b2545,#e6f0fb);
+  --muted:light-dark(#46617f,#a3c1e3);--line:light-dark(#9cb8da,#3d6698);--rule:var(--ink);--you:light-dark(#c8243c,#ffb347);
+  --gh:light-dark(#1f4e89,#cfe2ff);--data:light-dark(#7090b6,#7fa4d0);--sess:light-dark(#cbdaec,#2a5284);--grid:light-dark(#e2ebf6,#13355c)}
+html[data-style=blueprint] body{font:16px/1.5 Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+html[data-style=blueprint] h1{font-weight:600;letter-spacing:.01em;text-transform:uppercase;font-size:clamp(28px,3.6vw,44px);max-width:30ch}
+html[data-style=blueprint] h2{text-transform:uppercase;letter-spacing:.12em;font-size:14px;font-weight:600}
+html[data-style=blueprint] h2::before{content:"◇ ";color:var(--you)}
+html[data-style=blueprint] .top{border-bottom:2px solid var(--ink)}
+html[data-style=blueprint] .fg{border-left:1px solid var(--ink)}
+html[data-style=blueprint] .fg span{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
+html[data-style=blueprint] .panel,html[data-style=blueprint] .card,html[data-style=blueprint] .tcard{border:1.5px solid var(--ink);border-radius:0;box-shadow:none;
+  background:color-mix(in oklab,var(--panel) 88%,transparent)}
+html[data-style=blueprint] .cards .card{border-top:5px solid var(--sc,var(--ink))}
+html[data-style=blueprint] .row{border-top:1px dashed var(--line)}
+html[data-style=blueprint] .row:last-child{border-bottom:1px dashed var(--line)}
+html[data-style=blueprint] .seg,html[data-style=blueprint] .seg:first-child,html[data-style=blueprint] .seg:last-child,html[data-style=blueprint] .legend i{border-radius:0}
+html[data-style=blueprint] .track{height:18px}
+html[data-style=blueprint] .todo .box,html[data-style=blueprint] .sdot,html[data-style=blueprint] .tag{border-radius:0}
+html[data-style=blueprint] .dmenu{border-radius:0;border:1.5px solid var(--ink);box-shadow:none}
+
+/* --- Journal: a printed research journal; serif text, small-caps heads, double rules, no boxes --- */
+html[data-style=journal]{--bg:light-dark(#fbf8f1,#1b1916);--panel:transparent;--ink:light-dark(#1d1b18,#ece6da);--muted:light-dark(#5f584e,#b0a796);
+  --line:light-dark(#d8d0c0,#3e3830);--rule:var(--ink);--you:light-dark(#9b1c1c,#e8826f);--gh:light-dark(#3a3631,#d6cfc2);
+  --data:light-dark(#9a907f,#8f8676);--sess:light-dark(#d6cebf,#4a443b)}
+html[data-style=journal] body{font:17px/1.6 Charter,"Bitstream Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+html[data-style=journal] h1{font-weight:400;letter-spacing:-.01em;font-size:clamp(32px,4.2vw,52px);max-width:24ch}
+html[data-style=journal] h1 em{font-style:italic}
+html[data-style=journal] h2{font-variant:small-caps;letter-spacing:.05em;font-weight:600;font-size:19px;border-bottom:1px solid var(--line);padding-bottom:4px}
+html[data-style=journal] .top{border-bottom:4px double var(--ink)}
+html[data-style=journal] .fg b{font-weight:400}
+html[data-style=journal] .fg span{font-style:italic}
+html[data-style=journal] .panel,html[data-style=journal] .card,html[data-style=journal] .tcard{background:transparent;border:0;border-top:3px double var(--ink);border-radius:0;padding:12px 0 0;box-shadow:none}
+html[data-style=journal] .cards .card{border-top:3px solid var(--sc,var(--ink))}
+html[data-style=journal] .panels,html[data-style=journal] .cards,html[data-style=journal] .tgrid{gap:36px}
+html[data-style=journal] .seg,html[data-style=journal] .seg:first-child,html[data-style=journal] .seg:last-child{border-radius:0}
+html[data-style=journal] .track{height:14px}
+html[data-style=journal] .serial .no{font-style:italic;font-weight:400}
+html[data-style=journal] .tag{border-radius:0;font-style:italic}
+html[data-style=journal] .nav,html[data-style=journal] .sitenav{font-variant:small-caps;letter-spacing:.04em;font-size:15px}
+html[data-style=journal] .dmenu{border-radius:0;box-shadow:none;background:var(--bg)}
+
+/* --- Glass: soft colour field behind frosted, translucent panels; rounded, airy --- */
+html[data-style=glass]{--bg:light-dark(#e8edfb,#0b0f1e);--panel:light-dark(rgb(255 255 255 / .58),rgb(28 34 60 / .55));--ink:light-dark(#0f1530,#eef1ff);
+  --muted:light-dark(#465072,#aab3d8);--line:light-dark(rgb(255 255 255 / .8),rgb(255 255 255 / .14));--rule:light-dark(rgb(15 21 48 / .25),rgb(255 255 255 / .22));
+  --you:light-dark(#b8104a,#ff6b96);--gh:light-dark(#3a4a8c,#9fb0ff);--data:light-dark(#7c86ad,#7d88b3);--sess:light-dark(#c3cbe6,#3a4366)}
+html[data-style=glass] body{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;background:
+  radial-gradient(60vw 45vw at 8% 0%,light-dark(#c4d2ff,#2b1f63),transparent 62%),
+  radial-gradient(50vw 40vw at 95% 15%,light-dark(#ffd3e6,#0f3d63),transparent 62%),
+  radial-gradient(60vw 50vw at 45% 105%,light-dark(#cff3e6,#1b2f52),transparent 62%),var(--bg);background-attachment:fixed}
+html[data-style=glass] .top,html[data-style=glass] .board,html[data-style=glass] .panel,html[data-style=glass] .card,html[data-style=glass] .tcard{
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 34px rgb(20 30 80 / .13);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);padding:18px 22px}
+html[data-style=glass] .board{margin-top:24px}
+html[data-style=glass] .fg{border-left:1px solid var(--rule)}
+html[data-style=glass] .cards .card{border-top:1px solid var(--line);box-shadow:inset 0 4px 0 var(--sc,transparent),0 10px 34px rgb(20 30 80 / .13)}
+html[data-style=glass] .row{border-top:1px solid var(--rule)}
+html[data-style=glass] .row:last-child{border-bottom:0}
+html[data-style=glass] .rname{border-left:0;padding-left:0}
+html[data-style=glass] .rname::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sc,var(--sess));margin-right:8px}
+html[data-style=glass] .seg,html[data-style=glass] .seg:first-child,html[data-style=glass] .seg:last-child,html[data-style=glass] .seg:only-child{border-radius:999px}
+html[data-style=glass] .track{gap:4px;height:18px}
+html[data-style=glass] .todo li,html[data-style=glass] .feed li,html[data-style=glass] .serial li{border-top-color:var(--rule)}
+html[data-style=glass] .tag{border-radius:999px;border-color:var(--rule)}
+html[data-style=glass] .dmenu{border-radius:14px;background:light-dark(rgb(255 255 255 / .9),rgb(24 30 54 / .95));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+
+/* accent for "waiting on you": last, so the chosen colour wins in every style (brick = the style's own colour) */
+html[data-accent=orange]{--you:light-dark(#c15f3c,#e5865e)}
+html[data-accent=blue]{--you:light-dark(#2d5fd0,#6f9dff)}
+html[data-accent=violet]{--you:light-dark(#7a3fd1,#b393ff)}
+html[data-accent=ink]{--you:light-dark(#141210,#eeeae4)}
