@@ -1,10 +1,14 @@
 {
  "session": "Literature Reading",
  "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
- "updated": "2026-12-04 14:40",
+ "updated": "2026-12-04 15:51",
  "status": "waiting-on-user",
  "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Topics so far: current crowding, sample mounting, pulse/duty-cycle effects, junction heating, etch chemistry, spectrometer gratings, p-GaN Mg activation and TLM numbers, and now pre-metal HCl/HF surface cleaning. Latest: a constant series resistor in a 2-wire SMU path leaves the TLM slope (sheet resistance) intact but inflates contact resistivity roughly with the square of the intercept error, so subtract it carefully or measure 4-wire; plus a beginner's guide to UV-C LED development.",
  "done": [
+  {
+   "time": "2026-12-04 15:51",
+   "item": "Added a Files tab to the dashboard: one page listing every output file from all sessions and timed tasks, grouped by category with search and session/type/access filters (Codex-reviewed); the HVSMU/LED guide is published there as a locked file"
+  },
   {
    "time": "2026-12-04 14:40",
    "item": "Explained a B1505A note on 2-wire high-voltage SMU measurements of TLMs (built-in series resistor, its effect on sheet resistance vs contact resistivity) and wrote a beginner's guide to UV-C LED development (efficiency chain, doping, polarization, contacts, history), Codex-verified in two rounds"

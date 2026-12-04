@@ -33,13 +33,14 @@
     const nav = document.getElementById("sitenav");
     if (mounted || !nav) return;
     mounted = true;
-    const page = nav.dataset.page || "";            // board | learning | questions
+    const page = nav.dataset.page || "";            // board | files | learning | questions
     const onBoard = page === "board";
     const tabs = [
       ["board", onBoard ? "#board" : "index.html#board", "Board"],
       ["today", onBoard ? "#today" : "index.html#today", "Today"],
       ["rules", onBoard ? "#rules" : "index.html#rules", "Rules"],
       ["tasks", onBoard ? "#tasks" : "index.html#tasks", "Timed tasks"],
+      ["files", "files.html", "Files"],
       ["learning", "learning.html", "Learning map"],
       ["questions", "questions.html", "Today's questions"]];
     nav.innerHTML = tabs.map(([k, href, t]) => {

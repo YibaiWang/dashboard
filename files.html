@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Same ground, ink and type as the board. Every output file from every session card and timed task, in one place:
+   grouped by category (the file's group, without its "(locked: …)" note), filterable by text, session, type and lock. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141210,#eeeae4);
+--muted:light-dark(#5d5853,#a59f97);--line:light-dark(#d4cfc8,#36312c);--rule:light-dark(#141210,#eeeae4);
+--you:light-dark(#c8371e,#f0644a);--sess:light-dark(#c4beb6,#55504a)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,52px) max(4vw,16px) 56px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:0 0 10px}
+.sub{color:var(--muted);margin:0;font-size:15px;max-width:70ch}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;border-bottom:2px solid var(--rule);padding-bottom:22px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fg{padding:4px 14px;border-left:1px solid var(--line)}
+.fg b{display:block;font-size:clamp(26px,3.2vw,38px);line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
+.fg span{font-size:13px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:20px 0 4px;font-size:14px}
+.bar input,.bar select{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:4px 8px}
+.bar input{min-width:16em;flex:1 1 16em}
+.bar label{color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.jump a{font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:1px 7px;text-decoration:none;background:var(--panel)}
+.jump a:hover{border-color:var(--ink)}
+.jump a span{color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums}
+h2{font-size:20px;line-height:1.2;margin:30px 0 8px;font-weight:700;display:flex;gap:10px;align-items:baseline;scroll-margin-top:16px}
+h2 small{font-size:13px;color:var(--muted);font-weight:500}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--rule);font-size:14.5px;table-layout:fixed}
+th:nth-child(2){width:19%}th:nth-child(3){width:8%}th:nth-child(4){width:15%}th:nth-child(5){width:10%}
+td:first-child{overflow-wrap:anywhere}
+th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+td a{color:var(--ink);text-decoration:none;font-weight:500}
+td a:hover{text-decoration:underline}
+.k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.d{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);font-size:13.5px}
+.s{white-space:nowrap;font-size:13.5px}
+.lock{white-space:nowrap;font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);margin-top:24px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.err{color:var(--you)}
+@media(max-width:900px){.top{grid-template-columns:1fr}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}td{display:inline;border:0;padding:0 8px 0 0}td:first-child{display:block}}
+</style>
+<link rel="stylesheet" href="site.css?v=5">
+<script src="site.js?v=5"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="sitenav" id="sitenav" data-page="files" aria-label="Pages"></nav>
+  <header class="top">
+    <div><h1>Files</h1><p class="sub" id="sub">Loading…</p></div>
+    <div class="figs" id="figs"></div>
+  </header>
+
+  <div class="bar" role="search">
+    <input type="search" id="q" placeholder="Search titles, categories, sessions…" aria-label="Search files">
+    <label>Session <select id="fs"><option value="">All</option></select></label>
+    <label>Type <select id="fk"><option value="">All</option></select></label>
+    <label>Access <select id="fl"><option value="">All</option><option value="1">🔒 Locked</option><option value="0">Public</option></select></label>
+  </div>
+  <nav class="jump" id="jump" aria-label="Categories"></nav>
+  <div id="list"></div>
+
+  <footer>Each session lists its own output files; this page gathers all of them in one place, newest first within each category.
+    🔒 files are encrypted and ask for the passphrase when opened. Categories come from each file's group.</footer>
+</div>
+<script>
+{
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const OK = h => /^files\/[a-z0-9-]+\/[A-Za-z0-9._-]+$/.test(h || "") && !String(h).includes("..");
+// "Reading reports (locked: contain paper figures)" -> "Reading reports"
+const cat = (g, fallback) => { g = String(g || "").replace(/\s*\(locked(?::[^)]*)?\)\s*$/i, "").trim(); return g || fallback; };
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x";
+let ALL = [];
+fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  (d.sessions || []).forEach(c => (c.files || []).forEach(f => ALL.push({...f, src: c.session, cat: cat(f.group, c.session)})));
+  (d.schedules || []).forEach(t => (t.files || []).forEach(f => ALL.push({...f, src: t.name + " (timed task)", cat: cat(f.group, t.name)})));
+  ALL = ALL.filter(f => OK(f.href));
+  const uniq = k => [...new Set(ALL.map(f => f[k]))].sort((a, b) => a.localeCompare(b));
+  document.getElementById("fs").insertAdjacentHTML("beforeend", uniq("src").map(s => `<option>${esc(s)}</option>`).join(""));
+  document.getElementById("fk").insertAdjacentHTML("beforeend", uniq("kind").map(s => `<option>${esc(s)}</option>`).join(""));
+  const week = ALL.filter(f => String(f.updated) >= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).length;
+  document.getElementById("figs").innerHTML = [[ALL.length, "files"], [uniq("cat").length, "categories"], [uniq("src").length, "sources"], [week, "updated in 7 days"]]
+    .map(([n, l]) => `<div class="fg"><b>${n}</b><span>${l}</span></div>`).join("");
+  document.getElementById("sub").textContent = "Every output file from every session and timed task, sorted into categories. Data built " + (d.built || "") + " CT.";
+  ["q", "fs", "fk", "fl"].forEach(id => document.getElementById(id).addEventListener("input", draw));
+  draw();
+}).catch(e => { document.getElementById("sub").innerHTML = `<span class="err">Could not load data.json (${esc(e.message || e)})</span>`; });
+
+function draw() {
+  const q = document.getElementById("q").value.trim().toLowerCase(), s = document.getElementById("fs").value,
+        k = document.getElementById("fk").value, l = document.getElementById("fl").value;
+  const fs = ALL.filter(f => (!s || f.src === s) && (!k || f.kind === k) && (!l || String(+!!f.locked) === l) &&
+    (!q || [f.title, f.cat, f.src, f.kind].join(" ").toLowerCase().includes(q)));
+  const groups = Object.create(null);
+  fs.forEach(f => (groups[f.cat] ||= []).push(f));
+  const names = Object.keys(groups).sort((a, b) => a.localeCompare(b));
+  const ids = Object.create(null), used = new Set();
+  names.forEach(n => { let b = "c-" + slug(n), id = b, i = 2; while (used.has(id)) id = b + "-" + i++; used.add(id); ids[n] = id; });
+  names.forEach(n => groups[n].sort((a, b) => String(b.updated).localeCompare(String(a.updated)) || String(a.title).localeCompare(String(b.title))));
+  document.getElementById("jump").innerHTML = names.map(n => `<a href="#${ids[n]}">${esc(n)}<span>${groups[n].length}</span></a>`).join("");
+  document.getElementById("list").innerHTML = names.length ? names.map(n => `<h2 id="${ids[n]}">${esc(n)} <small>${groups[n].length} file${groups[n].length > 1 ? "s" : ""}</small></h2>
+    <table><thead><tr><th>Title</th><th>From</th><th>Type</th><th>Updated</th><th>Access</th></tr></thead><tbody>${groups[n].map(f =>
+      `<tr><td><a href="view.html?f=${encodeURIComponent(f.href)}&amp;t=${encodeURIComponent(f.title || "")}">${esc(f.title)}</a></td>
+       <td class="s">${esc(f.src)}</td><td class="k">${esc(f.kind)}</td><td class="d">${esc(f.updated)}</td><td class="lock">${f.locked ? "🔒 locked" : "public"}</td></tr>`).join("")}</tbody></table>`).join("")
+    : `<p class="empty">No files match.</p>`;
+}
+}
+</script>
+</body>
+</html>

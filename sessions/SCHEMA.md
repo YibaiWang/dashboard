@@ -41,6 +41,9 @@ You can also write an object: {"text": "...", "waits": "user|github|data|session
   on your card, and only while your `updated` time is within the last 24 hours.
 - Output files: list them in `local-exports/<your-card-slug>.json` (git-ignored, never published):
   `{"files": [{"title": "...", "src": "<local file>", "locked": true, "group": "..."}]}` (or `"src_glob"` + `"last": N`).
+  The Files page (files.html) lists every file from all cards and timed tasks by category = `group` (a trailing
+  "(locked: …)" note is dropped), so give each file a clear, shared group name (e.g. "Research answers", "Reading reports",
+  "Mindmaps", "Guides and explainers", "Specs").
   Files are locked (encrypted, opened only with the user's passphrase) unless `"locked": false`. Mark a file public only
   if it holds nothing unpublished or private. Public text files have local paths and e-mail addresses removed.
   Types: html, pdf, png/jpg/svg/gif/webp, md/txt/csv, Obsidian .canvas; max 25 MB each. Titles follow the same public rules.
