@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 01:42",
+ "built": "2026-12-04 01:49",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 01:49",
+   "session": "Project Manager",
+   "item": "Dashboard: tab bar and heading now sit at exactly the same height on every page (the board's own card-menu styling was pushing them down); twelve more styles (Paper notebook, E-ink, Nordic minimal, Risograph print, Memphis, Magazine cover, Oscilloscope, Lab notebook, Data terminal, Neumorphic, Pastel cards, Aurora), eighteen in all, each in light and dark; checked by screenshots (Codex unavailable, skipped at the user's request)",
+   "color": "orange"
+  },
   {
    "time": "2026-12-04 01:41",
    "session": "Project Manager",
@@ -355,22 +361,20 @@
    "session": "Writing",
    "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
    "color": "cyan"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Writing",
-   "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
-   "color": "cyan"
   }
  ],
  "sessions": [
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 01:41",
+   "updated": "2026-12-04 01:49",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
    "done": [
+    {
+     "time": "2026-12-04 01:49",
+     "item": "Dashboard: tab bar and heading now sit at exactly the same height on every page (the board's own card-menu styling was pushing them down); twelve more styles (Paper notebook, E-ink, Nordic minimal, Risograph print, Memphis, Magazine cover, Oscilloscope, Lab notebook, Data terminal, Neumorphic, Pastel cards, Aurora), eighteen in all, each in light and dark; checked by screenshots (Codex unavailable, skipped at the user's request)"
+    },
     {
      "time": "2026-12-04 01:41",
      "item": "Dashboard: Blueprint style removed at the user's request (six styles left; a saved Blueprint choice falls back to the default Board look)"
@@ -440,7 +444,7 @@
      "waits": "user"
     }
    ],
-   "next": "Build the next dashboard styles the user picks from the suggested list.",
+   "next": "Prune or tune the dashboard styles once the user has tried them.",
    "color": "orange"
   },
   {

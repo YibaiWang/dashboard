@@ -6,12 +6,12 @@
 [hidden]{display:none!important}
 .wrap{max-width:var(--maxw)!important}
 /* tab bar: same place and same links on every page; Display menu at its right end */
-.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:14px;margin:0 0 14px;position:relative;z-index:6}
+.sitenav{min-height:22px;line-height:1.55;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;font-size:14px;margin:0 0 14px;position:relative;z-index:6}
 .sitenav a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;font-weight:400}
 .sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);border-bottom-color:currentColor}
 .sitenav a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:currentColor}
-.sitenav .disp{margin-left:auto;position:relative}
-.sitenav .disp summary{list-style:none;cursor:pointer;color:var(--muted);border-bottom:1px solid transparent}
+.sitenav .disp{margin:0 0 0 auto;position:relative;font-size:14px}
+.sitenav .disp summary{list-style:none;cursor:pointer;color:var(--muted);border-bottom:1px solid transparent;padding:0;font-size:14px;line-height:inherit}
 .sitenav .disp summary::-webkit-details-marker{display:none}
 .sitenav .disp summary:hover,.sitenav .disp[open] summary{color:var(--ink);border-bottom-color:currentColor}
 .dmenu{position:absolute;right:0;top:1.9em;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
@@ -166,6 +166,159 @@ html[data-style=glass] .track{gap:4px;height:18px}
 html[data-style=glass] .todo li,html[data-style=glass] .feed li,html[data-style=glass] .serial li{border-top-color:var(--rule)}
 html[data-style=glass] .tag{border-radius:999px;border-color:var(--rule)}
 html[data-style=glass] .dmenu{border-radius:14px;background:light-dark(rgb(255 255 255 / .9),rgb(24 30 54 / .95));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+
+/* --- Paper notebook: ruled paper with a red margin line, handwritten headings, ticked-off items --- */
+html[data-style=notebook]{--bg:light-dark(#fdfcf6,#1d2026);--panel:light-dark(#fffef9,#23272e);--ink:light-dark(#22303f,#e6e9ee);--muted:light-dark(#5b6878,#a3adba);--line:light-dark(#d6e2f0,#323946);--rule:light-dark(#22303f,#e6e9ee);--you:light-dark(#c0392b,#ff7a6b);--gh:light-dark(#2c5d8f,#8fb8e6);--data:light-dark(#8a9bb0,#7d8ea3);--sess:light-dark(#d5dce6,#3b4350);--nbline:light-dark(#dde7f3,#2b313b);--nbmargin:light-dark(#f2a7a0,#8a3f3a)}
+html[data-style=notebook] body{font-family:"Segoe UI",system-ui,sans-serif;background-image:linear-gradient(90deg,transparent calc(max(4vw,16px) - 18px),var(--nbmargin) calc(max(4vw,16px) - 18px),var(--nbmargin) calc(max(4vw,16px) - 16px),transparent calc(max(4vw,16px) - 16px)),repeating-linear-gradient(to bottom,transparent 0 27px,var(--nbline) 27px 28px)}
+html[data-style=notebook] h1,html[data-style=notebook] h2,html[data-style=notebook] .fg b{font-family:"Segoe Print","Ink Free","Bradley Hand","Comic Sans MS",cursive;font-weight:700;letter-spacing:0}
+html[data-style=notebook] h1 em{text-decoration:underline wavy var(--you) 2px;text-underline-offset:6px}
+html[data-style=notebook] .panel,html[data-style=notebook] .card,html[data-style=notebook] .tcard,html[data-style=notebook] .lc,html[data-style=notebook] .fq{background:transparent;border:0;border-bottom:1.5px dashed var(--line);border-radius:0;box-shadow:none}
+html[data-style=notebook] .ob{background:var(--panel);border-radius:2px}
+html[data-style=notebook] .cards .card{border-top:0;border-left:4px solid var(--sc,var(--line));padding-left:14px}
+html[data-style=notebook] .todo .box{border:0;width:auto;height:auto}
+html[data-style=notebook] .todo .box::before{content:"☐";color:var(--you);font-size:17px;line-height:1}
+html[data-style=notebook] .seg,html[data-style=notebook] .seg:first-child,html[data-style=notebook] .seg:last-child{border-radius:3px}
+html[data-style=notebook] .dmenu{border-radius:2px;background:var(--panel)}
+/* --- E-ink: greyscale, high contrast, no shadows; only 'waiting on you' stands out (bold, underlined) --- */
+html[data-style=eink]{--bg:light-dark(#f1f1ec,#121212);--panel:light-dark(#f1f1ec,#121212);--ink:light-dark(#111111,#ecece6);--muted:light-dark(#4d4d4d,#b0b0aa);--line:light-dark(#b5b5ae,#4a4a46);--rule:light-dark(#111111,#ecece6);--you:light-dark(#000000,#ffffff);--gh:light-dark(#555555,#9a9a95);--data:light-dark(#8c8c87,#6c6c68);--sess:light-dark(#c9c9c3,#3a3a37)}
+html[data-style=eink] body{font-family:Charter,"Bookerly",Georgia,"Times New Roman",serif}
+html[data-style=eink] h1 em,html[data-style=eink] .fg.you b{text-decoration:underline 4px;text-underline-offset:6px}
+html[data-style=eink] [style*='--sc']{--sc:var(--ink)!important}
+html[data-style=eink] .panel,html[data-style=eink] .card,html[data-style=eink] .tcard,html[data-style=eink] .lc,html[data-style=eink] .fq{border:1px solid var(--ink);border-radius:0;box-shadow:none;background:var(--panel)}
+html[data-style=eink] .ob{border-radius:0;box-shadow:none}
+html[data-style=eink] .seg,html[data-style=eink] .seg:first-child,html[data-style=eink] .seg:last-child,html[data-style=eink] .legend i,html[data-style=eink] .sdot,html[data-style=eink] .tag{border-radius:0}
+html[data-style=eink] .dmenu{border-radius:0;box-shadow:none;border-color:var(--ink)}
+/* --- Nordic minimal: frost blues and greys, light type, lots of air, borderless tiles --- */
+html[data-style=nordic]{--bg:light-dark(#f3f5f8,#1e232b);--panel:light-dark(#ffffff,#262c36);--ink:light-dark(#2e3440,#e5e9f0);--muted:light-dark(#66717f,#9ba6b6);--line:light-dark(#e1e6ec,#343b47);--rule:light-dark(#c9d2dd,#434c5e);--you:light-dark(#b84d57,#e0858d);--gh:light-dark(#5e81ac,#88c0d0);--data:light-dark(#9aab8b,#a3be8c);--sess:light-dark(#d8dee9,#434c5e)}
+html[data-style=nordic] body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:.005em}
+html[data-style=nordic] h1{font-weight:300;letter-spacing:-.02em}
+html[data-style=nordic] h1 em,html[data-style=nordic] .fg b{font-weight:400}
+html[data-style=nordic] h2{font-weight:500;font-size:15px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+html[data-style=nordic] .top{border-bottom:1px solid var(--rule)}
+html[data-style=nordic] .panel,html[data-style=nordic] .card,html[data-style=nordic] .tcard,html[data-style=nordic] .lc,html[data-style=nordic] .fq{border:0;border-radius:12px;box-shadow:0 1px 2px rgb(46 52 64 / .06),0 6px 20px rgb(46 52 64 / .06);padding:22px 24px}
+html[data-style=nordic] .ob{border-top:0;border-right:0;border-bottom:0;border-radius:10px;box-shadow:0 1px 2px rgb(46 52 64 / .06)}
+html[data-style=nordic] .cards .card{border-top:0;box-shadow:inset 0 3px 0 var(--sc,transparent),0 6px 20px rgb(46 52 64 / .06)}
+html[data-style=nordic] .panels,html[data-style=nordic] .cards,html[data-style=nordic] .tgrid{gap:28px}
+html[data-style=nordic] .seg,html[data-style=nordic] .seg:first-child,html[data-style=nordic] .seg:last-child,html[data-style=nordic] .seg:only-child{border-radius:999px}
+html[data-style=nordic] .track{height:12px;gap:4px}
+html[data-style=nordic] .dmenu{border:0;border-radius:12px}
+/* --- Risograph print: two inks (blue + fluoro pink), off-register headings, paper grain --- */
+html[data-style=riso]{--bg:light-dark(#f6f0e4,#17161f);--panel:light-dark(#fbf6ec,#1f1d29);--ink:light-dark(#203a8c,#efe7d6);--muted:light-dark(#4e5f99,#b9b0c9);--line:light-dark(#c7c2dd,#3b3750);--rule:light-dark(#203a8c,#efe7d6);--you:light-dark(#e0217e,#ff5fae);--gh:light-dark(#00837f,#3cd0c6);--data:light-dark(#7f93cf,#7d86b8);--sess:light-dark(#efc9db,#4a3448)}
+html[data-style=riso] body{background-image:radial-gradient(rgb(0 0 0 / .07) .6px,transparent .9px);background-size:4px 4px}
+html[data-style=riso] h1{text-shadow:3px 2px 0 color-mix(in oklab,var(--you) 70%,transparent);letter-spacing:-.01em}
+html[data-style=riso] h2{text-transform:uppercase;letter-spacing:.06em;text-shadow:2px 1px 0 color-mix(in oklab,var(--you) 55%,transparent)}
+html[data-style=riso] .fg b{text-shadow:3px 2px 0 color-mix(in oklab,var(--you) 55%,transparent)}
+html[data-style=riso] .panel,html[data-style=riso] .card,html[data-style=riso] .tcard,html[data-style=riso] .lc,html[data-style=riso] .fq{background:var(--panel);border:2px solid var(--ink);border-radius:2px;box-shadow:5px 5px 0 color-mix(in oklab,var(--you) 70%,transparent)}
+html[data-style=riso] .ob{border-top-color:var(--ink);border-right-color:var(--ink);border-bottom-color:var(--ink);border-radius:2px}
+html[data-style=riso] .seg,html[data-style=riso] .seg:first-child,html[data-style=riso] .seg:last-child{border-radius:0}
+html[data-style=riso] .dmenu{border:2px solid var(--ink);border-radius:2px;box-shadow:4px 4px 0 var(--you)}
+/* --- Memphis / 80s: bright flat colours, dotted ground, heavy outlines, offset coloured shadows --- */
+html[data-style=memphis]{--bg:light-dark(#fff7ec,#1a1530);--panel:light-dark(#ffffff,#241d42);--ink:light-dark(#161616,#fbf5ff);--muted:light-dark(#4b4b4b,#c3b9da);--line:light-dark(#161616,#fbf5ff);--rule:light-dark(#161616,#fbf5ff);--you:light-dark(#e8175d,#ff5c93);--gh:light-dark(#2350f5,#7f9cff);--data:light-dark(#f0a800,#ffc93d);--sess:light-dark(#14b8a6,#2fd4c1);--mdot:light-dark(#f8c8dc,#3a2d63)}
+html[data-style=memphis] body{background-image:radial-gradient(var(--mdot) 2px,transparent 2.6px);background-size:26px 26px;font-weight:500}
+html[data-style=memphis] h1{font-weight:800;letter-spacing:-.02em}
+html[data-style=memphis] h1 em{background:#ffd23f;color:#161616;padding:0 .18em;box-shadow:4px 4px 0 var(--ink)}
+html[data-style=memphis] h2{display:inline-block;background:var(--ink);color:var(--bg);padding:3px 10px;transform:rotate(-1.2deg)}
+html[data-style=memphis] .panel,html[data-style=memphis] .card,html[data-style=memphis] .tcard,html[data-style=memphis] .lc,html[data-style=memphis] .fq{border:3px solid var(--ink);border-radius:0;box-shadow:8px 8px 0 #14b8a6;background:var(--panel)}
+html[data-style=memphis] .cards .card:nth-child(3n+2),html[data-style=memphis] .panels .panel:nth-child(2){box-shadow:8px 8px 0 #ffd23f}
+html[data-style=memphis] .cards .card:nth-child(3n),html[data-style=memphis] .lc:nth-child(2n){box-shadow:8px 8px 0 #e8175d}
+html[data-style=memphis] .cards .card{border-top:8px solid var(--sc,var(--ink))}
+html[data-style=memphis] .ob{border-top:2px solid var(--ink);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);border-radius:0}
+html[data-style=memphis] .seg,html[data-style=memphis] .seg:first-child,html[data-style=memphis] .seg:last-child{border-radius:0;border:2px solid var(--ink)}
+html[data-style=memphis] .track{height:24px;gap:3px}
+html[data-style=memphis] .dmenu{border:3px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 #ffd23f}
+/* --- Magazine cover: huge serif headline and numbers, sans body, black label bars --- */
+html[data-style=magazine]{--bg:light-dark(#f6f2ea,#111111);--panel:light-dark(transparent,transparent);--ink:light-dark(#111111,#f2eee6);--muted:light-dark(#555049,#b4aea4);--line:light-dark(#cfc8bb,#3a3733);--rule:light-dark(#111111,#f2eee6);--you:light-dark(#d10a00,#ff5245);--gh:light-dark(#111111,#f2eee6);--data:light-dark(#9a9389,#7f7a72);--sess:light-dark(#d9d2c5,#3c3934)}
+html[data-style=magazine] h1{font-family:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;font-size:clamp(40px,5vw,80px);line-height:.95;letter-spacing:-.02em;font-weight:700;max-width:20ch}
+html[data-style=magazine] h1 em{font-style:italic}
+html[data-style=magazine] .fg b{font-family:Didot,"Bodoni 72","Bodoni MT",Georgia,serif;font-size:clamp(40px,4.8vw,72px);font-weight:700}
+html[data-style=magazine] h2{display:inline-block;background:var(--ink);color:var(--bg);font-size:12.5px;text-transform:uppercase;letter-spacing:.14em;padding:4px 10px}
+html[data-style=magazine] .top{border-bottom:8px solid var(--you)}
+html[data-style=magazine] .panel,html[data-style=magazine] .card,html[data-style=magazine] .tcard,html[data-style=magazine] .lc,html[data-style=magazine] .fq{background:transparent;border:0;border-top:1px solid var(--ink);border-radius:0;box-shadow:none;padding:14px 0 0}
+html[data-style=magazine] .ob{background:var(--bg);border-radius:0}
+html[data-style=magazine] .cards .card{border-top:4px solid var(--sc,var(--ink))}
+html[data-style=magazine] .panels,html[data-style=magazine] .cards,html[data-style=magazine] .tgrid{gap:36px}
+html[data-style=magazine] .seg,html[data-style=magazine] .seg:first-child,html[data-style=magazine] .seg:last-child{border-radius:0}
+html[data-style=magazine] .dmenu{border-radius:0;border:1px solid var(--ink);background:var(--bg);box-shadow:none}
+/* --- Oscilloscope: graticule grid, phosphor traces, channel colours (CH1 yellow, CH2 cyan, CH3 magenta), monospace readouts --- */
+html[data-style=scope]{--bg:light-dark(#eef2ea,#040906);--panel:light-dark(#f8faf5,#08120b);--ink:light-dark(#123d1c,#8dff9b);--muted:light-dark(#4d6b55,#4fa862);--line:light-dark(#c4d6c4,#163a1f);--rule:light-dark(#123d1c,#2f7a3d);--you:light-dark(#8a6a00,#ffd400);--gh:light-dark(#00707c,#21e3ff);--data:light-dark(#9a1a86,#ff4fd8);--sess:light-dark(#b8cdb8,#1d4426);--grat:light-dark(#d9e6d6,#0e2413)}
+html[data-style=scope] body{font:14.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,"SF Mono",monospace;background-image:linear-gradient(var(--grat) 1px,transparent 1px),linear-gradient(90deg,var(--grat) 1px,transparent 1px);background-size:48px 48px}
+html[data-style=scope] h1{font-weight:700;letter-spacing:0;font-size:clamp(24px,2.8vw,34px);max-width:56ch;text-shadow:0 0 10px color-mix(in oklab,var(--ink) 45%,transparent)}
+html[data-style=scope] h1 em,html[data-style=scope] .fg.you b{color:var(--you);text-shadow:0 0 12px color-mix(in oklab,var(--you) 60%,transparent)}
+html[data-style=scope] h2{font-size:14px;text-transform:uppercase;letter-spacing:.1em}
+html[data-style=scope] h2::before{content:"CH· ";color:var(--muted)}
+html[data-style=scope] .fg b{text-shadow:0 0 10px color-mix(in oklab,var(--ink) 40%,transparent)}
+html[data-style=scope] .panel,html[data-style=scope] .card,html[data-style=scope] .tcard,html[data-style=scope] .lc,html[data-style=scope] .fq{background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:inset 0 0 24px color-mix(in oklab,var(--ink) 8%,transparent)}
+html[data-style=scope] .ob{border-radius:3px}
+html[data-style=scope] .seg{box-shadow:0 0 8px currentColor;color:var(--ink)}
+html[data-style=scope] .seg,html[data-style=scope] .seg:first-child,html[data-style=scope] .seg:last-child{border-radius:1px}
+html[data-style=scope] .track{height:10px;gap:3px;margin:6px 0}
+html[data-style=scope] .dmenu{border-radius:4px}
+/* --- Lab notebook: green engineering-pad squares, hand headings, stamp-style tags --- */
+html[data-style=labpad]{--bg:light-dark(#edf4e4,#151d17);--panel:light-dark(#f6faf0,#1b251d);--ink:light-dark(#1f2d20,#e2ecd9);--muted:light-dark(#55684f,#9fb397);--line:light-dark(#b9cfab,#2f4231);--rule:light-dark(#3f6b3a,#86b07e);--you:light-dark(#b3261e,#ff7d70);--gh:light-dark(#2a5a8a,#8ab8e8);--data:light-dark(#8a9a6e,#7f9070);--sess:light-dark(#cddcc0,#2f3d30);--sq:light-dark(#d3e4c6,#1f2b21);--sq5:light-dark(#b7d0a5,#2a3a2c)}
+html[data-style=labpad] body{background-image:linear-gradient(var(--sq5) 1px,transparent 1px),linear-gradient(90deg,var(--sq5) 1px,transparent 1px),linear-gradient(var(--sq) 1px,transparent 1px),linear-gradient(90deg,var(--sq) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+html[data-style=labpad] h1,html[data-style=labpad] h2{font-family:"Ink Free","Segoe Print","Bradley Hand",cursive;font-weight:700;letter-spacing:0}
+html[data-style=labpad] .top{border-bottom:3px double var(--rule)}
+html[data-style=labpad] .panel,html[data-style=labpad] .card,html[data-style=labpad] .tcard,html[data-style=labpad] .lc,html[data-style=labpad] .fq{background:var(--panel);border:1px solid var(--rule);border-radius:0;box-shadow:none}
+html[data-style=labpad] .ob{border-radius:0}
+html[data-style=labpad] .tag,html[data-style=labpad] .chips a{border:2px solid var(--you);color:var(--you);text-transform:uppercase;font-weight:700;letter-spacing:.04em;border-radius:3px;transform:rotate(-2deg);display:inline-block}
+html[data-style=labpad] .seg,html[data-style=labpad] .seg:first-child,html[data-style=labpad] .seg:last-child{border-radius:0}
+html[data-style=labpad] .dmenu{border-radius:0;border-color:var(--rule);box-shadow:none}
+/* --- Data terminal: dense amber-on-black market-terminal grid, tiny caps labels, solid header bars --- */
+html[data-style=dataterm]{--bg:light-dark(#f4efe2,#000000);--panel:light-dark(#fbf7ec,#0a0a0a);--ink:light-dark(#1a1406,#ffb000);--muted:light-dark(#6b5a2e,#c98a00);--line:light-dark(#d7caa6,#3a2a00);--rule:light-dark(#1a1406,#ffb000);--you:light-dark(#c2261b,#ff453a);--gh:light-dark(#0b6fa8,#33c3ff);--data:light-dark(#4f8a2c,#7fdc4c);--sess:light-dark(#d8ccaa,#4a3c14)}
+html[data-style=dataterm] body{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"SF Mono",monospace}
+html[data-style=dataterm] h1{font-size:clamp(20px,2.2vw,28px);text-transform:uppercase;letter-spacing:.02em;max-width:70ch}
+html[data-style=dataterm] h2{background:var(--rule);color:var(--bg);font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;margin:0 0 8px}
+html[data-style=dataterm] .fg b{font-size:clamp(22px,2.4vw,30px)}
+html[data-style=dataterm] .fg span,html[data-style=dataterm] .legend,html[data-style=dataterm] .gh{text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+html[data-style=dataterm] .panel,html[data-style=dataterm] .card,html[data-style=dataterm] .tcard,html[data-style=dataterm] .lc,html[data-style=dataterm] .fq{background:var(--panel);border:1px solid var(--line);border-radius:0;box-shadow:none;padding:8px 10px}
+html[data-style=dataterm] .ob{border-radius:0;padding:5px 7px}
+html[data-style=dataterm] .panels,html[data-style=dataterm] .cards,html[data-style=dataterm] .tgrid{gap:8px}
+html[data-style=dataterm] .row{padding:3px 0}
+html[data-style=dataterm] .track{height:12px;gap:1px}
+html[data-style=dataterm] .seg,html[data-style=dataterm] .seg:first-child,html[data-style=dataterm] .seg:last-child,html[data-style=dataterm] .legend i,html[data-style=dataterm] .sdot,html[data-style=dataterm] .tag{border-radius:0}
+html[data-style=dataterm] .dmenu{border-radius:0;box-shadow:none}
+/* --- Neumorphic: one soft colour; tiles raised by light and shadow, tracks and boxes pressed in --- */
+html[data-style=neumorph]{--bg:light-dark(#e4e8ef,#23262c);--panel:light-dark(#e4e8ef,#23262c);--ink:light-dark(#2b3140,#e3e6ec);--muted:light-dark(#5d6579,#a2a9b7);--line:light-dark(#cfd5de,#30343b);--rule:light-dark(#c3cad5,#3a3f47);--you:light-dark(#c2364e,#ff7a8f);--gh:light-dark(#41579a,#97a9e6);--data:light-dark(#8a93a8,#737b8c);--sess:light-dark(#c8cfda,#3b4048);--nd:light-dark(#b8c0cc,#16181c);--nl:light-dark(#ffffff,#30343c)}
+html[data-style=neumorph] .panel,html[data-style=neumorph] .card,html[data-style=neumorph] .tcard,html[data-style=neumorph] .lc,html[data-style=neumorph] .fq{border:0;border-radius:18px;background:var(--panel);box-shadow:8px 8px 18px var(--nd),-8px -8px 18px var(--nl)}
+html[data-style=neumorph] .ob{border-top:0;border-right:0;border-bottom:0;border-radius:12px;box-shadow:4px 4px 10px var(--nd),-4px -4px 10px var(--nl)}
+html[data-style=neumorph] .cards .card{border-top:0}
+html[data-style=neumorph] .top{border-bottom:0;padding:22px;border-radius:22px;box-shadow:inset 6px 6px 14px var(--nd),inset -6px -6px 14px var(--nl)}
+html[data-style=neumorph] .fg{border-left:0}
+html[data-style=neumorph] .track{padding:4px;border-radius:999px;height:24px;box-shadow:inset 3px 3px 7px var(--nd),inset -3px -3px 7px var(--nl)}
+html[data-style=neumorph] .seg,html[data-style=neumorph] .seg:first-child,html[data-style=neumorph] .seg:last-child,html[data-style=neumorph] .seg:only-child{border-radius:999px}
+html[data-style=neumorph] .row{border-top:0}
+html[data-style=neumorph] .row:last-child{border-bottom:0}
+html[data-style=neumorph] .todo .box{border:0;border-radius:6px;box-shadow:inset 2px 2px 4px var(--nd),inset -2px -2px 4px var(--nl)}
+html[data-style=neumorph] .panels,html[data-style=neumorph] .cards,html[data-style=neumorph] .tgrid{gap:28px}
+html[data-style=neumorph] .dmenu{border:0;border-radius:16px;box-shadow:8px 8px 18px var(--nd),-8px -8px 18px var(--nl)}
+/* --- Pastel cards: rounded cards, each session in its own soft pastel; friendly rounded type --- */
+html[data-style=pastel]{--bg:light-dark(#fbf9f6,#1b1a20);--panel:light-dark(#ffffff,#25232c);--ink:light-dark(#2a2833,#efedf5);--muted:light-dark(#66637a,#aba7bd);--line:light-dark(#ece8f2,#34313d);--rule:light-dark(#dcd6e6,#45414f);--you:light-dark(#d1366b,#ff86ae);--gh:light-dark(#6a62c9,#a9a2ff);--data:light-dark(#c9a227,#d9bb5a);--sess:light-dark(#c6e4d8,#355046);--p1:light-dark(#fde2e4,#3a2730);--p2:light-dark(#e2ecfd,#26304a);--p3:light-dark(#e4f6e8,#24392c);--p4:light-dark(#fff1d6,#3d3322)}
+html[data-style=pastel] body{font-family:"Nunito","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+html[data-style=pastel] h1{font-weight:800;letter-spacing:-.015em}
+html[data-style=pastel] .panel,html[data-style=pastel] .card,html[data-style=pastel] .tcard,html[data-style=pastel] .lc,html[data-style=pastel] .fq{border:0;border-radius:24px;box-shadow:0 2px 0 var(--line);padding:20px 22px}
+html[data-style=pastel] .panels .panel:nth-child(1),html[data-style=pastel] .lc:nth-child(4n+1),html[data-style=pastel] .fq:nth-child(4n+1){background:var(--p1)}
+html[data-style=pastel] .panels .panel:nth-child(2),html[data-style=pastel] .lc:nth-child(4n+2),html[data-style=pastel] .fq:nth-child(4n+2){background:var(--p2)}
+html[data-style=pastel] .lc:nth-child(4n+3),html[data-style=pastel] .fq:nth-child(4n+3),html[data-style=pastel] .tcard:nth-child(3n+1){background:var(--p3)}
+html[data-style=pastel] .lc:nth-child(4n),html[data-style=pastel] .fq:nth-child(4n),html[data-style=pastel] .tcard:nth-child(3n+2){background:var(--p4)}
+html[data-style=pastel] .cards .card{border-top:0;background:color-mix(in oklab,var(--sc,var(--sess)) 18%,var(--panel))}
+html[data-style=pastel] .ob{border-top:0;border-right:0;border-bottom:0;border-radius:14px}
+html[data-style=pastel] .seg,html[data-style=pastel] .seg:first-child,html[data-style=pastel] .seg:last-child,html[data-style=pastel] .seg:only-child{border-radius:999px}
+html[data-style=pastel] .track{gap:5px}
+html[data-style=pastel] .tag,html[data-style=pastel] .chips a{border-radius:999px}
+html[data-style=pastel] .dmenu{border:0;border-radius:18px;box-shadow:0 10px 30px rgb(40 30 60 / .15)}
+/* --- Aurora: slow coloured light bands behind sharp, solid, high-contrast panels (motion off if reduced motion is set) --- */
+html[data-style=aurora]{--bg:light-dark(#f3f5fb,#060912);--panel:light-dark(#ffffff,#0c1222);--ink:light-dark(#0e1424,#eef2ff);--muted:light-dark(#4f5873,#a3add0);--line:light-dark(#dfe4f0,#1d2742);--rule:light-dark(#0e1424,#3a4770);--you:light-dark(#c41d5a,#ff6b9a);--gh:light-dark(#2b5fd9,#7aa6ff);--data:light-dark(#1f9d8a,#45e0c4);--sess:light-dark(#cfd6e6,#26304c);--a1:light-dark(#bdf3e1,#0f5a4c);--a2:light-dark(#d8c9ff,#3b1f7a);--a3:light-dark(#bfe0ff,#0d3b73)}
+html[data-style=aurora] body{background:radial-gradient(40vw 30vw at 15% 10%,var(--a1),transparent 70%),radial-gradient(45vw 30vw at 80% 0%,var(--a2),transparent 70%),radial-gradient(50vw 35vw at 55% 40%,var(--a3),transparent 70%),var(--bg);background-size:140% 140%;background-attachment:fixed;animation:aurora-drift 40s ease-in-out infinite alternate}
+@keyframes aurora-drift{from{background-position:0% 0%}to{background-position:100% 60%}}
+@media(prefers-reduced-motion:reduce){html[data-style=aurora] body{animation:none}}
+html[data-style=aurora] h1{font-weight:800;letter-spacing:-.025em}
+html[data-style=aurora] h1 em{background:linear-gradient(90deg,var(--you),var(--gh));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-style=aurora] .panel,html[data-style=aurora] .card,html[data-style=aurora] .tcard,html[data-style=aurora] .lc,html[data-style=aurora] .fq{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 40px -20px rgb(0 0 0 / .45)}
+html[data-style=aurora] .ob{border-radius:8px}
+html[data-style=aurora] .cards .card{border-top:3px solid var(--sc,var(--line))}
+html[data-style=aurora] .top{border-bottom:1px solid var(--rule)}
+html[data-style=aurora] .seg,html[data-style=aurora] .seg:first-child,html[data-style=aurora] .seg:last-child,html[data-style=aurora] .seg:only-child{border-radius:4px}
+html[data-style=aurora] .dmenu{border-radius:10px}
 
 /* accent for "waiting on you": last, so the chosen colour wins in every style (brick = the style's own colour) */
 html[data-accent=orange]{--you:light-dark(#c15f3c,#e5865e)}
