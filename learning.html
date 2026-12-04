@@ -54,6 +54,17 @@ h2{font-size:20px;line-height:1.2;margin:34px 0 12px;font-weight:700}
 .res{margin:0;padding-left:1.2em;font-size:15px}
 .res li{padding:3px 0}
 .res span{font-size:12px;color:var(--muted);margin-left:6px}
+.lit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px;margin-top:12px}
+.lc{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:14.5px}
+.lc h3{font-size:16px;margin:0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lc h3 span{font-size:12px;font-weight:600;white-space:nowrap}
+.lc h3 .deep-read{color:var(--ink)}.lc h3 .drafts{color:var(--you)}.lc h3 .mapped{color:var(--muted)}
+.lc .pth{color:var(--muted);font-size:13px;margin:4px 0 8px;line-height:1.45}
+.lc ul{margin:0;padding:0;list-style:none}
+.lc li{padding:3px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lc li:first-child{border-top:0}
+.ob .lt{display:block;font-size:12.5px;margin-top:3px}
+.ob .lt::before{content:"Obsidian: ";color:var(--muted)}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .err{color:var(--you)}
 @media(max-width:900px){.top{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.gh{display:none}.cell{border-left:0}.cell::before{content:attr(data-l);font-size:12px;color:var(--muted);font-weight:600}.weeks li{grid-template-columns:5em minmax(0,1fr)}.chips{grid-column:2}}
@@ -70,6 +81,10 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
   <h2>Objectives by track and level</h2>
   <div class="legend" id="legend"></div>
   <div class="grid" id="grid"></div>
+
+  <h2>Literature topics (Obsidian)</h2>
+  <p class="sub" id="litnote"></p>
+  <div class="lit" id="lit"></div>
 
   <h2>Twelve-week plan</h2>
   <ol class="weeks" id="weeks"></ol>
@@ -94,9 +109,17 @@ fetch("learning/plan.json", {cache: "no-store"}).then(r => { if (!r.ok) throw ne
   document.getElementById("legend").innerHTML = Object.entries(ST).map(([k, [l]]) => `<span><i class="dot s-${k}"></i>${l}</span>`).join("") +
     Object.entries(p.levels).map(([k, v]) => `<span><b>${k}</b> ${esc(v)}</span>`).join("");
   const L = Object.keys(p.levels);
+  // Obsidian literature topics: objective id -> topic names, shown on each objective card
+  const LIT = Array.isArray(p.literature) ? p.literature : [], litOf = {};
+  LIT.forEach(c => c.topics.forEach(t => t.objectives.forEach(o => (litOf[o] ||= []).push(t.name))));
+  const LS = {"deep-read": "deep-read", drafts: "reading drafts", mapped: "mapped"};
+  document.getElementById("litnote").textContent = p.literature_note || "";
+  document.getElementById("lit").innerHTML = LIT.map(c => `<div class="lc"><h3>${esc(c.name)}<span class="${esc(c.status)}">${esc(LS[c.status] || c.status)} · ${c.papers} papers</span></h3>
+    <div class="pth">${c.path.map(esc).join(" → ")}</div>
+    <ul>${c.topics.map(t => `<li><span>${esc(t.name)}</span><span class="chips">${t.objectives.map(o => `<a href="#${esc(o)}">${esc(o)}</a>`).join("")}</span></li>`).join("")}</ul></div>`).join("");
   document.getElementById("grid").innerHTML = `<div class="gh">Track</div>` + L.map(k => `<div class="gh">${esc(p.levels[k].split(":")[0])}</div>`).join("") +
     p.tracks.map(t => `<div class="tn"><b>${esc(t.name)}</b><small>${esc(t.why)}</small></div>` + L.map(k => `<div class="cell" data-l="${esc(p.levels[k].split(":")[0])}">${
-      t.objectives.filter(o => o.level === k).map(o => `<div class="ob ${o.status}" id="${esc(o.id)}" style="--c:${ST[o.status][1]}" title="${esc(ST[o.status][0])}"><span class="id">${esc(o.id)}</span>${esc(o.text)}${o.evidence ? `<span class="ev">${esc(o.evidence)}</span>` : ""}</div>`).join("")}</div>`).join("")).join("");
+      t.objectives.filter(o => o.level === k).map(o => `<div class="ob ${o.status}" id="${esc(o.id)}" style="--c:${ST[o.status][1]}" title="${esc(ST[o.status][0])}"><span class="id">${esc(o.id)}</span>${esc(o.text)}${o.evidence ? `<span class="ev">${esc(o.evidence)}</span>` : ""}${litOf[o.id] ? `<span class="lt">${esc([...new Set(litOf[o.id])].join(", "))}</span>` : ""}</div>`).join("")}</div>`).join("")).join("");
   // the current week is the last one whose Monday is not after today
   const now = new Date(), yr = now.getMonth() >= 10 ? now.getFullYear() : now.getFullYear() - 1;
   const start = w => { const [m, d] = w.split(" "); return new Date(MON[m] >= 10 ? yr : yr + 1, MON[m], +d); };

@@ -1,6 +1,6 @@
 {
   "title": "Learning map: AlGaN UV-C LEDs and laser diodes",
-  "updated": "2026-12-04 01:20",
+  "updated": "2026-12-04 01:15",
   "goal": "Grow from running the fabrication and test loop to designing UV-C LED and laser-diode experiments independently: know why each step works, read the field critically, and turn measurements into decisions.",
   "levels": {
     "F": "Foundation: can explain it and work textbook problems",
@@ -499,6 +499,187 @@
       "objectives": [
         "R4",
         "R5"
+      ]
+    }
+  ],
+  "literature_note": "Literature topics from the Obsidian vault: the PhD mindmap and one research-loop canvas per question. Literature only; status: mapped = canvas with verified paper cards, deep-read = full reading reports approved, drafts = reading reports written, awaiting review.",
+  "literature": [
+    {
+      "id": "mm",
+      "name": "PhD mindmap",
+      "path": [
+        "Optics",
+        "LED / laser diode",
+        "Growth / fabrication / characterization"
+      ],
+      "papers": 11,
+      "status": "mapped",
+      "topics": [
+        {
+          "name": "Current spreading and crowding",
+          "objectives": [
+            "P5",
+            "C2"
+          ]
+        },
+        {
+          "name": "Diode equation",
+          "objectives": [
+            "P1"
+          ]
+        },
+        {
+          "name": "Log + ohmic fit (R_lin, n_eff)",
+          "objectives": [
+            "P1",
+            "C5"
+          ]
+        },
+        {
+          "name": "Straight-line fit (R_s)",
+          "objectives": [
+            "P1",
+            "C2"
+          ]
+        },
+        {
+          "name": "Turn-on voltage determination",
+          "objectives": [
+            "P1",
+            "C3"
+          ]
+        },
+        {
+          "name": "TLM (transfer length method)",
+          "objectives": [
+            "C1"
+          ]
+        },
+        {
+          "name": "Pulsed I-V measurements",
+          "objectives": [
+            "C3",
+            "P7"
+          ]
+        },
+        {
+          "name": "Water bonding",
+          "objectives": [
+            "F2"
+          ]
+        },
+        {
+          "name": "AlGaN UV-C LED/LD device fabrication",
+          "objectives": [
+            "F3",
+            "F4",
+            "F6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etch",
+      "name": "Etch chemistry (AlN / AlGaN / GaN)",
+      "path": [
+        "Dry, selective and wet etch",
+        "Etch damage at contacts and sidewalls",
+        "Low-damage ALE and etched facets",
+        "Passivation and leakage"
+      ],
+      "papers": 14,
+      "status": "deep-read",
+      "topics": [
+        {
+          "name": "Etch chemistry and damage",
+          "objectives": [
+            "F3",
+            "F4"
+          ]
+        },
+        {
+          "name": "Etched facets",
+          "objectives": [
+            "L5",
+            "F6"
+          ]
+        },
+        {
+          "name": "Sidewall passivation and leakage",
+          "objectives": [
+            "P8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pgan",
+      "name": "p-GaN activation",
+      "path": [
+        "Mg activation mechanism",
+        "Device consequences",
+        "Better activation and keeping it",
+        "Measurement",
+        "Typical TLM values"
+      ],
+      "papers": 18,
+      "status": "drafts",
+      "topics": [
+        {
+          "name": "Mg activation",
+          "objectives": [
+            "P3",
+            "M4",
+            "F4"
+          ]
+        },
+        {
+          "name": "Measuring activation (TLM, Hall)",
+          "objectives": [
+            "C1",
+            "M3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clean",
+      "name": "Pre-metal surface clean (HCl / HF)",
+      "path": [
+        "What each acid removes",
+        "Effect on contacts",
+        "Sequences used in practice",
+        "How the literature measures it"
+      ],
+      "papers": 14,
+      "status": "drafts",
+      "topics": [
+        {
+          "name": "Surface clean before ohmic metal",
+          "objectives": [
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grating",
+      "name": "Spectrometer grating",
+      "path": [
+        "Blaze and efficiency",
+        "Order overlap and response",
+        "Stray light and calibration",
+        "UV LED defect bands"
+      ],
+      "papers": 8,
+      "status": "mapped",
+      "topics": [
+        {
+          "name": "Grating response and second order",
+          "objectives": [
+            "C4"
+          ]
+        }
       ]
     }
   ]
