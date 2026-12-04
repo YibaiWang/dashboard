@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Same ground, ink and type as the board (index.html). One row per track; objectives sit in three level columns,
+   marked by status: solid ink = in hand, ink outline = being learned, brick = next, grey = later (laser stage). */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141210,#eeeae4);
+--muted:light-dark(#5d5853,#a59f97);--line:light-dark(#d4cfc8,#36312c);--rule:light-dark(#141210,#eeeae4);
+--you:light-dark(#c8371e,#f0644a);--sess:light-dark(#c4beb6,#55504a)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,52px) max(4vw,16px) 56px}
+nav{font-size:14px;margin:0 0 14px;color:var(--muted)}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+nav b{color:var(--you)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:0 0 10px;max-width:26ch}
+.sub{color:var(--muted);margin:0;font-size:15px;max-width:70ch}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;border-bottom:2px solid var(--rule);padding-bottom:22px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fg{padding:4px 14px;border-left:1px solid var(--line)}
+.fg b{display:block;font-size:clamp(26px,3.2vw,38px);line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
+.fg span{font-size:13px;color:var(--muted)}
+.fg.next b{color:var(--you)}
+h2{font-size:20px;line-height:1.2;margin:34px 0 12px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:0 0 10px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.s-done{background:var(--ink)}.s-doing{border:2px solid var(--ink)}.s-next{background:var(--you)}.s-later{background:var(--sess)}
+.grid{display:grid;grid-template-columns:minmax(10em,15em) repeat(3,minmax(0,1fr));border-top:2px solid var(--rule)}
+.gh{font-size:13px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tn{padding:12px 10px 12px 0;border-bottom:1px solid var(--line)}
+.tn b{display:block;font-size:16px;line-height:1.25}
+.tn small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.4}
+.cell{padding:10px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.ob{font-size:14px;line-height:1.35;padding:7px 9px;border-radius:5px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);scroll-margin-top:20px}
+.ob:target{outline:2px solid var(--you);outline-offset:2px}
+.ob .id{font-weight:700;font-variant-numeric:tabular-nums;margin-right:6px}
+.ob .ev{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.ob.doing{border-left-style:double;border-left-width:6px}
+.weeks{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.weeks li{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.weeks .w{font-weight:700;font-variant-numeric:tabular-nums}
+.weeks .now{color:var(--you)}
+.chips a{font-size:12px;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-left:4px;text-decoration:none;font-variant-numeric:tabular-nums}
+.chips a:hover{border-color:var(--ink)}
+.res{margin:0;padding-left:1.2em;font-size:15px}
+.res li{padding:3px 0}
+.res span{font-size:12px;color:var(--muted);margin-left:6px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.err{color:var(--you)}
+@media(max-width:900px){.top{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.gh{display:none}.cell{border-left:0}.cell::before{content:attr(data-l);font-size:12px;color:var(--muted);font-weight:600}.weeks li{grid-template-columns:5em minmax(0,1fr)}.chips{grid-column:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">Board</a> · <b>Learning map</b> · <a href="questions.html">Today's questions</a></nav>
+  <header class="top">
+    <div><h1 id="head">Learning map</h1><p class="sub" id="sub">Loading…</p></div>
+    <div class="figs" id="figs"></div>
+  </header>
+
+  <h2>Objectives by track and level</h2>
+  <div class="legend" id="legend"></div>
+  <div class="grid" id="grid"></div>
+
+  <h2>Twelve-week plan</h2>
+  <ol class="weeks" id="weeks"></ol>
+
+  <h2>Core reading</h2>
+  <ol class="res" id="res"></ol>
+
+  <footer>Status comes from the work recorded in the session cards; it is refreshed when the plan file changes. Daily questions link back to these objectives.</footer>
+</div>
+<script>
+{
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ST = {done: ["In hand", "var(--ink)"], doing: ["Being learned", "var(--ink)"], next: ["Next", "var(--you)"], later: ["Laser stage", "var(--sess)"]};
+const MON = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+fetch("learning/plan.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(p => {
+  const obs = p.tracks.flatMap(t => t.objectives);
+  const n = k => obs.filter(o => o.status === k).length;
+  document.getElementById("head").textContent = p.title;
+  document.getElementById("sub").textContent = p.goal + " · plan updated " + p.updated + " CT";
+  document.getElementById("figs").innerHTML = [["done", "in hand"], ["doing", "being learned"], ["next", "next"], ["later", "laser stage"]]
+    .map(([k, l]) => `<div class="fg ${k}"><b>${n(k)}</b><span>${l}</span></div>`).join("");
+  document.getElementById("legend").innerHTML = Object.entries(ST).map(([k, [l]]) => `<span><i class="dot s-${k}"></i>${l}</span>`).join("") +
+    Object.entries(p.levels).map(([k, v]) => `<span><b>${k}</b> ${esc(v)}</span>`).join("");
+  const L = Object.keys(p.levels);
+  document.getElementById("grid").innerHTML = `<div class="gh">Track</div>` + L.map(k => `<div class="gh">${esc(p.levels[k].split(":")[0])}</div>`).join("") +
+    p.tracks.map(t => `<div class="tn"><b>${esc(t.name)}</b><small>${esc(t.why)}</small></div>` + L.map(k => `<div class="cell" data-l="${esc(p.levels[k].split(":")[0])}">${
+      t.objectives.filter(o => o.level === k).map(o => `<div class="ob ${o.status}" id="${esc(o.id)}" style="--c:${ST[o.status][1]}" title="${esc(ST[o.status][0])}"><span class="id">${esc(o.id)}</span>${esc(o.text)}${o.evidence ? `<span class="ev">${esc(o.evidence)}</span>` : ""}</div>`).join("")}</div>`).join("")).join("");
+  // the current week is the last one whose Monday is not after today
+  const now = new Date(), yr = now.getMonth() >= 10 ? now.getFullYear() : now.getFullYear() - 1;
+  const start = w => { const [m, d] = w.split(" "); return new Date(MON[m] >= 10 ? yr : yr + 1, MON[m], +d); };
+  let cur = -1; p.weeks.forEach((w, i) => { if (start(w.week) <= now) cur = i; });
+  document.getElementById("weeks").innerHTML = p.weeks.map((w, i) => `<li><span class="w ${i === cur ? "now" : ""}">${esc(w.week)}</span><span>${esc(w.focus)}</span><span class="chips">${w.objectives.map(o => `<a href="#${esc(o)}">${esc(o)}</a>`).join("")}</span></li>`).join("");
+  document.getElementById("res").innerHTML = p.resources.map(r => `<li>${esc(r.text)}<span>${esc(r.tracks.join(", "))}</span></li>`).join("");
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+}).catch(e => { document.getElementById("sub").innerHTML = `<span class="err">Could not load the plan (${esc(e.message || e)})</span>`; });
+}
+</script>
+</body>
+</html>

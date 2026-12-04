@@ -1,0 +1,505 @@
+{
+  "title": "Learning map: AlGaN UV-C LEDs and laser diodes",
+  "updated": "2026-12-04 01:20",
+  "goal": "Grow from running the fabrication and test loop to designing UV-C LED and laser-diode experiments independently: know why each step works, read the field critically, and turn measurements into decisions.",
+  "levels": {
+    "F": "Foundation: can explain it and work textbook problems",
+    "W": "Working: uses it on own devices and data without help",
+    "R": "Research: can find what is unknown, design the test, defend the result"
+  },
+  "status_legend": {
+    "done": "evidence in the sessions that this is in hand",
+    "doing": "being learned through current work",
+    "next": "not started; comes up soon in the work",
+    "later": "needed for the laser-diode stage"
+  },
+  "tracks": [
+    {
+      "id": "P",
+      "name": "Device physics of UV-C emitters",
+      "why": "Explains why AlGaN devices have high turn-on voltage, high series resistance and low efficiency, the problems the measurements keep showing.",
+      "objectives": [
+        {
+          "id": "P1",
+          "level": "F",
+          "status": "doing",
+          "text": "p-n junction and diode equation: ideality factor, series and shunt resistance, what each does to an I-V curve",
+          "evidence": "Diode-equation series-resistance fitting is used in the LED analyzer and in the mindmap"
+        },
+        {
+          "id": "P2",
+          "level": "F",
+          "status": "next",
+          "text": "Band structure of AlGaN vs Al content: bandgap, valence-band ordering, TE/TM emission and why it matters for light extraction"
+        },
+        {
+          "id": "P3",
+          "level": "W",
+          "status": "doing",
+          "text": "Mg acceptor physics: activation energy rising with Al content, hydrogen passivation, why p-AlGaN hole density is low",
+          "evidence": "Mg activation anneals done; activation and mobility sources are an open workbook item"
+        },
+        {
+          "id": "P4",
+          "level": "W",
+          "status": "doing",
+          "text": "Polarization doping in graded AlGaN layers: where the holes come from, why the layer can be undoped",
+          "evidence": "Graded-layer resistance values in the workbook come from literature"
+        },
+        {
+          "id": "P5",
+          "level": "W",
+          "status": "done",
+          "text": "Current spreading and crowding: spreading length, why current crowds at the mesa edge nearest the n-contact",
+          "evidence": "Guo-Schubert spreading length derived and used in the workbook and the mindmap"
+        },
+        {
+          "id": "P6",
+          "level": "W",
+          "status": "next",
+          "text": "Efficiency chain: injection efficiency, electron leakage and blocking layers, radiative vs non-radiative recombination (ABC model)"
+        },
+        {
+          "id": "P7",
+          "level": "R",
+          "status": "doing",
+          "text": "Self-heating: junction temperature, its measurement by forward voltage, and how pulse width and duty cycle separate thermal from electrical effects",
+          "evidence": "Pulse-condition and current-limit series analysed; heating formula asked"
+        },
+        {
+          "id": "P8",
+          "level": "R",
+          "status": "next",
+          "text": "Leakage paths: bulk vs sidewall leakage, how area and perimeter scaling separates them",
+          "evidence": "Size and perimeter analysis now in the LED analyzer, waiting for the new mask"
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "name": "Laser-diode physics",
+      "why": "The end goal is a UV-C laser diode; its threshold depends on gain, loss and confinement, which this track covers.",
+      "objectives": [
+        {
+          "id": "L1",
+          "level": "F",
+          "status": "next",
+          "text": "Rate equations, threshold condition and slope efficiency (Coldren ch. 2)",
+          "evidence": "Coldren book is on the reading list; not started"
+        },
+        {
+          "id": "L2",
+          "level": "F",
+          "status": "next",
+          "text": "Optical waveguide: transverse modes, confinement factor, why the cladding and waveguide layers are designed as they are"
+        },
+        {
+          "id": "L3",
+          "level": "W",
+          "status": "next",
+          "text": "Losses: internal loss, mirror loss from facet reflectivity and cavity length; the loss budget of a UV-C laser"
+        },
+        {
+          "id": "L4",
+          "level": "W",
+          "status": "later",
+          "text": "Gain in AlGaN quantum wells: transparency density, why UV-C thresholds are high"
+        },
+        {
+          "id": "L5",
+          "level": "W",
+          "status": "later",
+          "text": "Facets: cleaved vs etched mirrors, their roughness and tilt, and the effect on reflectivity",
+          "evidence": "Etched-facet reading is an optional literature loop"
+        },
+        {
+          "id": "L6",
+          "level": "R",
+          "status": "later",
+          "text": "Lasing evidence: threshold kink, linewidth narrowing, polarization, far field; what a credible lasing claim needs"
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "name": "Materials and growth",
+      "why": "Device results are limited by the epitaxy; reading growth data lets you tell a process problem from a material problem.",
+      "objectives": [
+        {
+          "id": "M1",
+          "level": "F",
+          "status": "next",
+          "text": "MOCVD of AlGaN: precursors, growth temperature, Al incorporation, typical layer stack of a UV-C LED and laser"
+        },
+        {
+          "id": "M2",
+          "level": "F",
+          "status": "doing",
+          "text": "Substrates: bulk AlN vs AlN on sapphire, dislocation density and why it matters",
+          "evidence": "Bulk AlN wafer diced and cleaned"
+        },
+        {
+          "id": "M3",
+          "level": "W",
+          "status": "doing",
+          "text": "Material characterization: XRD (composition, strain, crystal quality), SIMS (doping and impurity profiles), Hall effect",
+          "evidence": "Recent lab work: XRD check, SIMS-related work, contacts for Hall measurement"
+        },
+        {
+          "id": "M4",
+          "level": "W",
+          "status": "next",
+          "text": "Doping: Si n-type in high-Al AlGaN, Mg p-type, compensation and self-compensation"
+        },
+        {
+          "id": "M5",
+          "level": "R",
+          "status": "later",
+          "text": "Feed back from device data to growth: which device measurement points to which growth parameter"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Fabrication",
+      "why": "Most of the daily work; knowing the mechanism of each step makes calibration faster and failures easier to diagnose.",
+      "objectives": [
+        {
+          "id": "F1",
+          "level": "F",
+          "status": "doing",
+          "text": "Photolithography: resist chemistry, exposure dose, focus and gap, reflow; reading a dose matrix",
+          "evidence": "Dose calibrations and reflow trials; a new focus setting to try"
+        },
+        {
+          "id": "F2",
+          "level": "W",
+          "status": "doing",
+          "text": "Small-sample handling for contact lithography: carrier wafers, water-film mounting, edge bead",
+          "evidence": "Water-film mount literature search and first trial"
+        },
+        {
+          "id": "F3",
+          "level": "W",
+          "status": "doing",
+          "text": "Dry etching of AlGaN: chlorine chemistry, etch rate and selectivity, sidewall damage and its repair",
+          "evidence": "Etch recipe calibrated; etch-chemistry literature loops done"
+        },
+        {
+          "id": "F4",
+          "level": "W",
+          "status": "doing",
+          "text": "Ohmic contacts: n-contacts to high-Al AlGaN, p-contacts to p-GaN, anneal ambient and temperature, Mg activation anneal",
+          "evidence": "TLM results and p-GaN deep-read reports"
+        },
+        {
+          "id": "F5",
+          "level": "W",
+          "status": "doing",
+          "text": "Mask design: test structures (TLM, round and square LEDs, ring offsets), what each structure measures",
+          "evidence": "New square-LED test mask designed"
+        },
+        {
+          "id": "F6",
+          "level": "R",
+          "status": "later",
+          "text": "Laser process flow: ridge, facets, passivation, mounting"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Characterization and data analysis",
+      "why": "Turns measurements into numbers you can defend: the core of every result you report.",
+      "objectives": [
+        {
+          "id": "C1",
+          "level": "W",
+          "status": "done",
+          "text": "TLM: sheet resistance, contact resistivity, transfer length; limits for non-ohmic contacts and leaky junctions",
+          "evidence": "TLM analyzer and batch page built; low-current p-TLM limits understood"
+        },
+        {
+          "id": "C2",
+          "level": "W",
+          "status": "done",
+          "text": "Series-resistance decomposition: vertical, lateral and contact terms of an LED",
+          "evidence": "Sourced estimate workbook"
+        },
+        {
+          "id": "C3",
+          "level": "W",
+          "status": "doing",
+          "text": "Pulsed vs DC I-V: instrument limits (clamping, compliance), pulse width and duty cycle choice",
+          "evidence": "Clamp detection and pulse-condition comparison"
+        },
+        {
+          "id": "C4",
+          "level": "W",
+          "status": "next",
+          "text": "Electroluminescence: spectra, spectrometer and grating response, second-order artefacts, output power",
+          "evidence": "Spectrometer grating question open"
+        },
+        {
+          "id": "C5",
+          "level": "R",
+          "status": "doing",
+          "text": "Uncertainty and fit quality: fit windows, R-squared, error bars, repeat measurements, device-to-device spread"
+        },
+        {
+          "id": "C6",
+          "level": "R",
+          "status": "next",
+          "text": "Statistics over a wafer: maps, yield, separating process variation from design variation"
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "name": "Simulation",
+      "why": "Lets you test a design before spending a fab run on it.",
+      "objectives": [
+        {
+          "id": "S1",
+          "level": "F",
+          "status": "doing",
+          "text": "COMSOL basics: geometry, physics set-up, mesh, a working example of a UV-C laser structure",
+          "evidence": "COMSOL installed; an existing laser simulation studied"
+        },
+        {
+          "id": "S2",
+          "level": "W",
+          "status": "next",
+          "text": "Optical mode solving of the laser waveguide: confinement factor vs layer thicknesses and Al content"
+        },
+        {
+          "id": "S3",
+          "level": "W",
+          "status": "later",
+          "text": "Drift-diffusion with polarization charges: band diagram, carrier distribution, leakage"
+        },
+        {
+          "id": "S4",
+          "level": "R",
+          "status": "later",
+          "text": "Calibrate a simulation against own measurements (I-V, spreading) and use it to choose the next design"
+        }
+      ]
+    },
+    {
+      "id": "R",
+      "name": "Research practice",
+      "why": "Turns work into progress others can see and build on.",
+      "objectives": [
+        {
+          "id": "R1",
+          "level": "W",
+          "status": "done",
+          "text": "Literature workflow: search, deep-read, verify claims against sources, keep a map of the field",
+          "evidence": "Research-loop and deep-read workflow, PhD mindmap"
+        },
+        {
+          "id": "R2",
+          "level": "W",
+          "status": "doing",
+          "text": "Experiment design: one question per experiment, controls, enough repeats to see the effect"
+        },
+        {
+          "id": "R3",
+          "level": "W",
+          "status": "doing",
+          "text": "Lab records: sample labelling, run sheets, data naming that analysis tools can read",
+          "evidence": "Folder-label conventions for the analyzers"
+        },
+        {
+          "id": "R4",
+          "level": "W",
+          "status": "doing",
+          "text": "Reporting: daily updates, weekly reports, figures that answer one question each"
+        },
+        {
+          "id": "R5",
+          "level": "R",
+          "status": "later",
+          "text": "First paper: pick the result, the story and the figures; write and revise"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "coldren",
+      "text": "L. A. Coldren, S. W. Corzine, M. L. Mašanović, Diode Lasers and Photonic Integrated Circuits, 2nd ed., Wiley, 2012",
+      "tracks": [
+        "L"
+      ]
+    },
+    {
+      "id": "schubert",
+      "text": "E. F. Schubert, Light-Emitting Diodes, 2nd ed., Cambridge University Press, 2006",
+      "tracks": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "kneissl-book",
+      "text": "M. Kneissl and J. Rass (eds.), III-Nitride Ultraviolet Emitters: Technology and Applications, Springer, 2016",
+      "tracks": [
+        "P",
+        "M",
+        "F"
+      ]
+    },
+    {
+      "id": "kneissl-review",
+      "text": "M. Kneissl et al., The emergence and prospects of deep-ultraviolet light-emitting diode technologies, Nature Photonics 13, 233 (2019)",
+      "tracks": [
+        "P",
+        "M"
+      ]
+    },
+    {
+      "id": "schroder",
+      "text": "D. K. Schroder, Semiconductor Material and Device Characterization, 3rd ed., Wiley, 2006",
+      "tracks": [
+        "C"
+      ]
+    },
+    {
+      "id": "sze",
+      "text": "S. M. Sze and K. K. Ng, Physics of Semiconductor Devices, 3rd ed., Wiley, 2007",
+      "tracks": [
+        "P"
+      ]
+    },
+    {
+      "id": "piprek",
+      "text": "J. Piprek (ed.), Nitride Semiconductor Devices: Principles and Simulation, Wiley-VCH, 2007",
+      "tracks": [
+        "S",
+        "P"
+      ]
+    },
+    {
+      "id": "zhang-ld",
+      "text": "Z. Zhang et al., A 271.8 nm deep-ultraviolet laser diode for room temperature operation, Applied Physics Express 12, 124003 (2019)",
+      "tracks": [
+        "L",
+        "F"
+      ]
+    },
+    {
+      "id": "simon",
+      "text": "J. Simon et al., Polarization-induced hole doping in wide-band-gap uniaxial semiconductor heterostructures, Science 327, 60 (2010)",
+      "tracks": [
+        "P"
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "week": "Dec 7",
+      "focus": "Diode equation and series resistance in depth; check the fit windows of the long-pulse and DC runs",
+      "objectives": [
+        "P1",
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "week": "Dec 14",
+      "focus": "Self-heating and junction temperature; plan the pulse-condition test that separates heating from resistance",
+      "objectives": [
+        "P7",
+        "C3"
+      ]
+    },
+    {
+      "week": "Dec 21",
+      "focus": "Coldren ch. 2: rate equations and threshold; write the loss budget of a short UV-C laser",
+      "objectives": [
+        "L1",
+        "L3"
+      ]
+    },
+    {
+      "week": "Dec 28",
+      "focus": "Waveguide and confinement; first COMSOL mode solve of the laser stack",
+      "objectives": [
+        "L2",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "week": "Jan 4",
+      "focus": "Measure the new square-LED mask; area and perimeter scaling of leakage and resistance",
+      "objectives": [
+        "P8",
+        "F5",
+        "C6"
+      ]
+    },
+    {
+      "week": "Jan 11",
+      "focus": "Mg doping and polarization doping: read and summarise; compare with own TLM and SIMS results",
+      "objectives": [
+        "P3",
+        "P4",
+        "M3",
+        "M4"
+      ]
+    },
+    {
+      "week": "Jan 18",
+      "focus": "Efficiency chain and electron leakage; electroluminescence set-up and spectrometer check",
+      "objectives": [
+        "P6",
+        "C4"
+      ]
+    },
+    {
+      "week": "Jan 25",
+      "focus": "Growth: MOCVD of AlGaN and the layer stack; what to ask the growth side for",
+      "objectives": [
+        "M1",
+        "M2",
+        "M5"
+      ]
+    },
+    {
+      "week": "Feb 1",
+      "focus": "Contacts: n-contacts to high-Al AlGaN and p-contact anneals; design the next contact experiment",
+      "objectives": [
+        "F4",
+        "R2"
+      ]
+    },
+    {
+      "week": "Feb 8",
+      "focus": "Etching and sidewalls; facets for lasers (cleaved vs etched)",
+      "objectives": [
+        "F3",
+        "L5",
+        "F6"
+      ]
+    },
+    {
+      "week": "Feb 15",
+      "focus": "Gain in AlGaN wells and lasing evidence",
+      "objectives": [
+        "L4",
+        "L6"
+      ]
+    },
+    {
+      "week": "Feb 22",
+      "focus": "Review: pick the strongest result so far and outline the figures of a first paper",
+      "objectives": [
+        "R4",
+        "R5"
+      ]
+    }
+  ]
+}
