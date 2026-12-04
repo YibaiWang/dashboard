@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 16:39",
+ "built": "2026-12-04 16:45",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 16:45",
+   "session": "Literature Reading",
+   "item": "Draft deep read of a 2020 review on how efficient nitride LEDs were developed, read independently by Claude and a Codex worker and reconciled into one agreed answer: device stack, measurement conditions, figure-by-figure values and a claim-versus-evidence table (draft awaiting approval)",
+   "color": "yellow"
+  },
   {
    "time": "2026-12-04 16:38",
    "session": "Literature Reading",
@@ -355,22 +361,20 @@
    "session": "Writing",
    "item": "Draft asking facility staff to transfer a laser-writer booking",
    "color": "cyan"
-  },
-  {
-   "time": "2026-12-02 12:34",
-   "session": "Project Manager",
-   "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes",
-   "color": "orange"
   }
  ],
  "sessions": [
   {
    "session": "Literature Reading",
    "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-   "updated": "2026-12-04 16:38",
+   "updated": "2026-12-04 16:45",
    "status": "waiting-on-user",
    "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Topics so far: current crowding, sample mounting, pulse/duty-cycle effects, junction heating, etch chemistry, spectrometer gratings, p-GaN Mg activation and TLM numbers, pre-metal surface cleaning, and an LED development guide. Latest: with the Mask Design session, the new test mask's contact-offset series and three LED sizes were mapped to open literature questions: how much voltage sits in the n-contact versus lateral n-AlGaN spreading, edge leakage versus device size, and self-heating.",
    "done": [
+    {
+     "time": "2026-12-04 16:45",
+     "item": "Draft deep read of a 2020 review on how efficient nitride LEDs were developed, read independently by Claude and a Codex worker and reconciled into one agreed answer: device stack, measurement conditions, figure-by-figure values and a claim-versus-evidence table (draft awaiting approval)"
+    },
     {
      "time": "2026-12-04 16:38",
      "item": "Research directions for the new LED/laser-diode test mask, agreed with the Mask Design session: each mask feature (contact-offset series, three LED sizes, round vs square, TLM sets, pulsed vs CW) mapped to a literature question and what to plot; checked by Codex against saved sources (locked on the Files page)"
@@ -520,8 +524,8 @@
      "waits": "user"
     },
     {
-     "text": "Weisbuch 2020 LED review deep read: Claude and Codex readings being reconciled",
-     "waits": "session"
+     "text": "Draft deep read of the 2020 LED-efficiency review awaiting approval",
+     "waits": "user"
     },
     {
      "text": "Four surface-clean deep-read reports are drafts awaiting approval",
@@ -548,7 +552,7 @@
      "waits": "user"
     }
    ],
-   "next": "Reconcile the two independent readings of the Weisbuch 2020 LED review into one agreed report; then the user's review of the draft deep reads.",
+   "next": "Get the user's approval of the LED-review deep read and the earlier draft deep reads; forward the mask answers to Mask Design.",
    "color": "yellow",
    "files": [
     {
