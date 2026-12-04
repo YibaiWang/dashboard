@@ -121,6 +121,9 @@ class Publisher:
     def _publish(self, owner, title, src, locked):
         if not os.path.isfile(src):
             return None
+        if os.path.islink(src):   # never follow a link: it could point at a private file elsewhere
+            self.warn.append("%s: '%s' is a link, not a file; skipped" % (owner, title))
+            return None
         size = os.path.getsize(src)
         if size > MAX_BYTES:
             self.warn.append("%s: '%s' skipped (over %d MB)" % (owner, title, MAX_BYTES // 2**20))

@@ -7,7 +7,7 @@
       "every": "daily",
       "at": "02:00",
       "status": "active",
-      "what": "Logs every prompt given to any Claude session into the day's diary page, synced to Drive. Plain script, no AI; catches up after sleep.",
+      "what": "Unattended Claude run that writes a TL;DR of the previous day's research questions (non-research and gibberish dropped), Codex-checked, synced to Drive; catches up after sleep.",
       "output": "diary"
     },
     {

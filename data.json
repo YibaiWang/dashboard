@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 13:30",
+ "built": "2026-12-04 13:44",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 13:44",
+   "session": "Project Manager",
+   "item": "Dashboard: the PhD diary task now shows the daily research TL;DR (research questions and themes per day, counts only) and its locked TL;DR pages; the old question logs are off the page, at the diary session's request; Codex-checked",
+   "color": "orange"
+  },
   {
    "time": "2026-12-04 13:30",
    "session": "Project Manager",
@@ -355,22 +361,20 @@
    "session": "Literature Reading",
    "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page",
    "color": "yellow"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Literature Reading",
-   "item": "Junction self-heating formulas (typeset HTML)",
-   "color": "yellow"
   }
  ],
  "sessions": [
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 13:30",
+   "updated": "2026-12-04 13:44",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
    "done": [
+    {
+     "time": "2026-12-04 13:44",
+     "item": "Dashboard: the PhD diary task now shows the daily research TL;DR (research questions and themes per day, counts only) and its locked TL;DR pages; the old question logs are off the page, at the diary session's request; Codex-checked"
+    },
     {
      "time": "2026-12-04 13:30",
      "item": "Dashboard: the five Literature Reading mindmaps are now locked (encrypted, open with the user's passphrase); research answers stay public"
@@ -525,8 +529,8 @@
      "href": "files/mask-design/mask-preview-fastledtestv2-b02b11.png",
      "kind": "image",
      "locked": false,
-     "updated": "2026-12-04 12:52",
-     "size": 164417,
+     "updated": "2026-12-04 13:32",
+     "size": 167573,
      "group": "Mask"
     },
     {
@@ -534,8 +538,8 @@
      "href": "files/mask-design/led-spec-c2f776.csv.enc",
      "kind": "text",
      "locked": true,
-     "updated": "2026-12-04 12:52",
-     "size": 7793,
+     "updated": "2026-12-04 13:32",
+     "size": 7795,
      "group": "Specs"
     },
     {
@@ -1244,7 +1248,7 @@
    "every": "daily",
    "at": "02:00",
    "status": "active",
-   "what": "Logs every prompt given to any Claude session into the day's diary page, synced to Drive. Plain script, no AI; catches up after sleep.",
+   "what": "Unattended Claude run that writes a TL;DR of the previous day's research questions (non-research and gibberish dropped), Codex-checked, synced to Drive; catches up after sleep.",
    "output": "diary",
    "next": "2026-12-05 02:00",
    "n": 1,
@@ -1253,107 +1257,51 @@
     "state": "ok"
    },
    "latest": {
-    "summary": "2026-12-04: 18 prompts logged across 6 sessions",
+    "summary": "2026-12-03: 6 research questions TL;DR'd across 3 themes",
     "days": [
      {
-      "day": "2026-11-25",
-      "entries": 3,
+      "day": "2026-11-17",
+      "entries": 0,
+      "sessions": 0
+     },
+     {
+      "day": "2026-11-18",
+      "entries": 4,
       "sessions": 2
-     },
-     {
-      "day": "2026-11-26",
-      "entries": 8,
-      "sessions": 2
-     },
-     {
-      "day": "2026-11-30",
-      "entries": 17,
-      "sessions": 2
-     },
-     {
-      "day": "2026-12-01",
-      "entries": 66,
-      "sessions": 9
-     },
-     {
-      "day": "2026-12-02",
-      "entries": 92,
-      "sessions": 13
      },
      {
       "day": "2026-12-03",
-      "entries": 13,
+      "entries": 6,
       "sessions": 3
-     },
-     {
-      "day": "2026-12-04",
-      "entries": 18,
-      "sessions": 6
      }
     ]
    },
    "files": [
     {
-     "title": "Diary: 2026-11-25",
-     "href": "files/task-diary/diary-2026-11-25-0bee21.md.enc",
-     "kind": "text",
+     "title": "Research TL;DR: tldr-2026-11-18",
+     "href": "files/task-diary/research-tl-dr-tldr-2026-11-18-3f232d.html.enc",
+     "kind": "html",
      "locked": true,
-     "updated": "2026-12-04 12:23",
-     "size": 1514,
+     "updated": "2026-12-04 13:43",
+     "size": 6442,
      "group": ""
     },
     {
-     "title": "Diary: 2026-11-26",
-     "href": "files/task-diary/diary-2026-11-26-f8221d.md.enc",
-     "kind": "text",
+     "title": "Research TL;DR: tldr-2026-11-17",
+     "href": "files/task-diary/research-tl-dr-tldr-2026-11-17-957a97.html.enc",
+     "kind": "html",
      "locked": true,
-     "updated": "2026-12-04 12:23",
-     "size": 1797,
+     "updated": "2026-12-04 13:41",
+     "size": 3964,
      "group": ""
     },
     {
-     "title": "Diary: 2026-11-30",
-     "href": "files/task-diary/diary-2026-11-30-0b2cdc.md.enc",
-     "kind": "text",
+     "title": "Research TL;DR: tldr-2026-12-03",
+     "href": "files/task-diary/research-tl-dr-tldr-2026-12-03-af1892.html.enc",
+     "kind": "html",
      "locked": true,
-     "updated": "2026-12-04 12:23",
-     "size": 2486,
-     "group": ""
-    },
-    {
-     "title": "Diary: 2026-12-01",
-     "href": "files/task-diary/diary-2026-12-01-4e8bfb.md.enc",
-     "kind": "text",
-     "locked": true,
-     "updated": "2026-12-04 12:23",
-     "size": 10078,
-     "group": ""
-    },
-    {
-     "title": "Diary: 2026-12-02",
-     "href": "files/task-diary/diary-2026-12-02-cff35c.md.enc",
-     "kind": "text",
-     "locked": true,
-     "updated": "2026-12-04 12:23",
-     "size": 11457,
-     "group": ""
-    },
-    {
-     "title": "Diary: 2026-12-03",
-     "href": "files/task-diary/diary-2026-12-03-2b10c4.md.enc",
-     "kind": "text",
-     "locked": true,
-     "updated": "2026-12-04 12:23",
-     "size": 3086,
-     "group": ""
-    },
-    {
-     "title": "Diary: 2026-12-04",
-     "href": "files/task-diary/diary-2026-12-04-8d26c3.md.enc",
-     "kind": "text",
-     "locked": true,
-     "updated": "2026-12-04 12:23",
-     "size": 3805,
+     "updated": "2026-12-04 13:40",
+     "size": 10030,
      "group": ""
     }
    ]

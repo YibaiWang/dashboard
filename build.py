@@ -240,26 +240,43 @@ def public_lines(xs, n, width=140):
 DIARY_LINE = re.compile(r"^(\d+) entries across (\d+) sessions")
 
 
+# a card is an element whose class list contains exactly the token "qa" (quoted or not); themes are <h2> elements
+QA_RE = re.compile(r"""<[a-z][^>]*?\sclass\s*=\s*(?:"(?:[^"]*\s)?qa(?:\s[^"]*)?"|'(?:[^']*\s)?qa(?:\s[^']*)?'|qa(?=[\s/>]))""", re.I)
+H2_RE = re.compile(r"<h2(?=[\s>])", re.I)
+COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+
+
 def diary_output():
+    """Counts only from the daily research TL;DR pages (daily/tldr-YYYY-MM-DD.html): question cards and themes."""
     days = []
     if not DIARY_DIR:
         return None
+    folder = os.path.join(DIARY_DIR, "daily")
     try:
-        names = sorted(f for f in os.listdir(DIARY_DIR) if re.match(r"^\d{4}-\d{2}-\d{2}\.md$", f))[-7:]
+        names = sorted(f for f in os.listdir(folder) if re.match(r"^tldr-\d{4}-\d{2}-\d{2}\.html$", f))
     except Exception:
         return None
-    for f in names:
+    for f in reversed(names):          # newest first, keep the last 7 readable days
+        if len(days) == 7:
+            break
+        p = os.path.join(folder, f)
         try:
-            with open(os.path.join(DIARY_DIR, f), encoding="utf-8") as fh:
-                m = next((DIARY_LINE.match(l) for l in fh.read(2000).splitlines() if DIARY_LINE.match(l)), None)
-            if m:
-                days.append({"day": f[:10], "entries": int(m.group(1)), "sessions": int(m.group(2))})
+            if os.path.islink(p):
+                continue
+            with open(p, encoding="utf-8") as fh:
+                t = COMMENT_RE.sub("", fh.read())
+            days.insert(0, {"day": f[5:15], "entries": len(QA_RE.findall(t)), "sessions": len(H2_RE.findall(t))})
         except Exception:
             pass
     if not days:
         return None
     last = days[-1]
-    return {"summary": "%s: %d prompts logged across %d sessions" % (last["day"], last["entries"], last["sessions"]), "days": days}
+    if last["entries"]:
+        s = "%s: %d research question%s TL;DR'd across %d theme%s" % (last["day"], last["entries"], "" if last["entries"] == 1 else "s",
+                                                                     last["sessions"], "" if last["sessions"] == 1 else "s")
+    else:
+        s = "%s: no research questions that day" % last["day"]
+    return {"summary": s, "days": days}
 
 
 def weekly_output():
@@ -332,7 +349,7 @@ except Exception as e:   # e.g. the cryptography package is missing: the page si
     pub = None
     warn.append("SKIPPED publishing files (%s); files/ is stale, do not push it" % e.__class__.__name__)
 TASK_FILES = {
-    "diary": lambda: [{"title": "Diary", "src_glob": os.path.join(DIARY_DIR, "[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"),
+    "diary": lambda: [{"title": "Research TL;DR", "src_glob": os.path.join(DIARY_DIR, "daily", "tldr-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].html"),
                        "locked": True, "last": 7}] if DIARY_DIR else [],
     "weekly": lambda: [{"title": "Weekly report", "src_glob": os.path.join(WEEKLY_DIR, "*", "research-week-*.html"),
                         "locked": True, "last": 4}] if WEEKLY_DIR else [],
