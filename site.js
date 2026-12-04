@@ -4,7 +4,7 @@
 (function () {
   const OPT_DEF = {style: "board", theme: "auto", width: "wide", density: "comfortable", accent: "brick", scol: "on", sort: "updated", feed: "20"};
   const STYLES = [["board", "Board (default)"], ["terminal", "Terminal"], ["swiss", "Swiss poster"], ["bento", "Bento blocks"],
-                  ["blueprint", "Blueprint"], ["journal", "Journal"], ["glass", "Glass"]];
+                  ["journal", "Journal"], ["glass", "Glass"]];
   const OPT_OK = {style: STYLES.map(s => s[0]), theme: ["auto", "light", "dark"], width: ["wide", "standard", "full"],
     density: ["comfortable", "compact"], accent: ["brick", "orange", "blue", "violet", "ink"], scol: ["on", "off"],
     sort: ["updated", "waiting", "name"], feed: ["20", "10", "60"]};

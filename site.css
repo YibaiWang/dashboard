@@ -122,28 +122,6 @@ html[data-style=bento] .dmenu{border:2.5px solid var(--ink);border-radius:14px;b
 /* Session colours off: void --sc everywhere (it is set inline), so every style falls back to its neutral colour */
 html[data-scol=off] [style*="--sc"]{--sc:initial!important}
 
-/* --- Blueprint: drawing-office sheet, fine grid, condensed technical type, hard ruled boxes --- */
-html[data-style=blueprint]{--bg:light-dark(#f3f7fc,#0c2846);--panel:light-dark(#ffffff,#0f3157);--ink:light-dark(#0b2545,#e6f0fb);
-  --muted:light-dark(#46617f,#a3c1e3);--line:light-dark(#9cb8da,#3d6698);--rule:var(--ink);--you:light-dark(#c8243c,#ffb347);
-  --gh:light-dark(#1f4e89,#cfe2ff);--data:light-dark(#7090b6,#7fa4d0);--sess:light-dark(#cbdaec,#2a5284);--grid:light-dark(#e2ebf6,#13355c)}
-html[data-style=blueprint] body{font:16px/1.5 Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
-html[data-style=blueprint] h1{font-weight:600;letter-spacing:.01em;text-transform:uppercase;font-size:clamp(28px,3.6vw,44px);max-width:30ch}
-html[data-style=blueprint] h2{text-transform:uppercase;letter-spacing:.12em;font-size:14px;font-weight:600}
-html[data-style=blueprint] h2::before{content:"◇ ";color:var(--you)}
-html[data-style=blueprint] .top{border-bottom:2px solid var(--ink)}
-html[data-style=blueprint] .fg{border-left:1px solid var(--ink)}
-html[data-style=blueprint] .fg span{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
-html[data-style=blueprint] .panel,html[data-style=blueprint] .card,html[data-style=blueprint] .tcard{border:1.5px solid var(--ink);border-radius:0;box-shadow:none;
-  background:color-mix(in oklab,var(--panel) 88%,transparent)}
-html[data-style=blueprint] .cards .card{border-top:5px solid var(--sc,var(--ink))}
-html[data-style=blueprint] .row{border-top:1px dashed var(--line)}
-html[data-style=blueprint] .row:last-child{border-bottom:1px dashed var(--line)}
-html[data-style=blueprint] .seg,html[data-style=blueprint] .seg:first-child,html[data-style=blueprint] .seg:last-child,html[data-style=blueprint] .legend i{border-radius:0}
-html[data-style=blueprint] .track{height:18px}
-html[data-style=blueprint] .todo .box,html[data-style=blueprint] .sdot,html[data-style=blueprint] .tag{border-radius:0}
-html[data-style=blueprint] .dmenu{border-radius:0;border:1.5px solid var(--ink);box-shadow:none}
-
 /* --- Journal: a printed research journal; serif text, small-caps heads, double rules, no boxes --- */
 html[data-style=journal]{--bg:light-dark(#fbf8f1,#1b1916);--panel:transparent;--ink:light-dark(#1d1b18,#ece6da);--muted:light-dark(#5f584e,#b0a796);
   --line:light-dark(#d8d0c0,#3e3830);--rule:var(--ink);--you:light-dark(#9b1c1c,#e8826f);--gh:light-dark(#3a3631,#d6cfc2);

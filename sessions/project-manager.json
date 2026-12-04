@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-04 01:38",
+  "updated": "2026-12-04 01:41",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
   "done": [
+    {
+      "time": "2026-12-04 01:41",
+      "item": "Dashboard: Blueprint style removed at the user's request (six styles left; a saved Blueprint choice falls back to the default Board look)"
+    },
     {
       "time": "2026-12-04 01:38",
       "item": "Dashboard: one tab bar and Display menu on every page (board, learning map, today's questions), so the chosen style, width and tabs stay the same when switching pages; three more styles (Blueprint, Journal, Glass), seven in all; Codex-checked"
@@ -67,5 +71,5 @@
   "open": [
     "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog) (user)"
   ],
-  "next": "Keep new dashboard pages on the shared tab bar and styles (site.css, site.js)."
+  "next": "Build the next dashboard styles the user picks from the suggested list."
 }
