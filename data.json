@@ -1,51 +1,16 @@
 {
- "built": "2026-12-04 00:58",
+ "built": "2026-12-04 01:02",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 01:01",
+   "session": "读博日记 + daily update",
+   "item": "Weekly research report automated: every Sunday night an unattended run writes a Codex-verified Q&A report for the week; first report (week of 11-23) delivered"
+  },
   {
    "time": "2026-12-04 00:59",
    "session": "Project Manager",
    "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
-  },
-  {
-   "time": "2026-12-04 00:55",
-   "session": "Writing",
-   "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
-  },
-  {
-   "time": "2026-12-04 00:40",
-   "session": "Writing",
-   "item": "Daily update for 12/03 added to the same unsent reply draft"
-  },
-  {
-   "time": "2026-12-03 22:33",
-   "session": "Laser Diode + LED",
-   "item": "LED analyzer updated for the new square-LED test mask: geometry from the mask spec (square and round devices), optional current density on the p-contact area, shape-aware tables and exports, left/right die halves, old and new masks loaded side by side, and a new size/perimeter and ring-offset figure (area vs perimeter current, series resistance vs size); checked against the previous version on real data, against synthetic devices with known values, and reviewed by Codex"
-  },
-  {
-   "time": "2026-12-03 10:54",
-   "session": "Laser Diode + LED",
-   "item": "Fixed drag-and-drop of several folders at once in both TLM pages (it silently loaded nothing when the page was opened from disk); batch I-V and TLM panels now show only the largest chosen current with a valid fit; tested with real browser drops and reviewed by Codex"
-  },
-  {
-   "time": "2026-12-03 10:38",
-   "session": "Laser Diode + LED",
-   "item": "TLM batch page: values at a list of currents with selectable quantities (contact resistivity, sheet resistance, transfer length, RcW), summary and per-sample figure rows with include boxes, ZIP and slide-deck export (overview table plus two figure rows per slide), and several subfolders added at once; checked against single-current runs and reviewed by Codex"
-  },
-  {
-   "time": "2026-12-03 10:14",
-   "session": "Laser Diode + LED",
-   "item": "TLM batch page: open several folders or CSV files together (add, replace, clear), each kept apart by name"
-  },
-  {
-   "time": "2026-12-03 09:21",
-   "session": "Laser Diode + LED",
-   "item": "New TLM batch page: one folder of samples (with or without versions) → TLM values of every data set at one chosen current, same analysis as the TLM analyzer; independently re-computed and confirmed by Codex"
-  },
-  {
-   "time": "2026-12-03 09:09",
-   "session": "Writing",
-   "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
   },
   {
    "time": "2026-12-02 15:55",
@@ -101,9 +66,85 @@
    "time": "2026-12-02 14:09",
    "session": "Project Manager",
    "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
+  },
+  {
+   "time": "2026-12-02 14:06",
+   "session": "Laser Diode + LED",
+   "item": "TLM analyzer version comparison: one I-V + TLM row per version again, Fig. 1-style current cursor, two copyable tables (with / without uncertainties), two-image figure export, report-current row at the bottom of the summary tables, Methods folded"
+  },
+  {
+   "time": "2026-12-02 14:05",
+   "session": "Literature Reading",
+   "item": "p-GaN deep reads of four key papers (Kumar, Huang 2025, Duraz 2025, Jadhav 2022): Codex-checked draft HTML reports, deep-read cards and figures added to the p-GaN mind map"
+  },
+  {
+   "time": "2026-12-02 13:59",
+   "session": "Writing",
+   "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
+  },
+  {
+   "time": "2026-12-02 13:58",
+   "session": "读博日记 + daily update",
+   "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
+  },
+  {
+   "time": "2026-12-02 13:58",
+   "session": "Literature Reading",
+   "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page"
+  },
+  {
+   "time": "2026-12-02 13:57",
+   "session": "Project Manager",
+   "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
+  },
+  {
+   "time": "2026-12-02 13:20",
+   "session": "Writing",
+   "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
   }
  ],
  "sessions": [
+  {
+   "session": "读博日记 + daily update",
+   "project": "PhD diary log and daily update emails",
+   "updated": "2026-12-04 01:01",
+   "status": "active",
+   "conclusion": "A nightly job collects the prompts given to the working sessions into one dated diary page per day. Every Sunday night an automatic run turns the week into a Codex-verified research Q&A report. Daily update emails are drafted on request and left for the user to review and send.",
+   "done": [
+    {
+     "time": "2026-12-04 01:01",
+     "item": "Weekly research report automated: every Sunday night an unattended run writes a Codex-verified Q&A report for the week; first report (week of 11-23) delivered"
+    },
+    {
+     "time": "2026-12-02 13:58",
+     "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
+    },
+    {
+     "item": "Nightly diary run up to date",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Diary builder and daily scheduled task set up",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Daily-update email format set up; drafts are never sent automatically",
+     "time": "2026-12-01"
+    }
+   ],
+   "findings": [],
+   "open": [
+    {
+     "text": "First scheduled weekly run is Sunday 2026-12-06 23:00; review its To-confirm list",
+     "waits": "user"
+    }
+   ],
+   "next": "Check the first scheduled weekly report on Monday 2026-12-07."
+  },
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
@@ -171,84 +212,12 @@
    "next": "Keep the Rules and Timed tasks lists current as new rules or schedules are set."
   },
   {
-   "session": "Writing",
-   "project": "Emails, daily updates and small analyzer requests",
-   "updated": "2026-12-04 00:55",
-   "status": "active",
-   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
-   "done": [
-    {
-     "time": "2026-12-04 00:55",
-     "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
-    },
-    {
-     "time": "2026-12-04 00:40",
-     "item": "Daily update for 12/03 added to the same unsent reply draft"
-    },
-    {
-     "time": "2026-12-03 09:09",
-     "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
-    },
-    {
-     "time": "2026-12-02 15:11",
-     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
-    },
-    {
-     "time": "2026-12-02 13:59",
-     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
-    },
-    {
-     "time": "2026-12-02 13:20",
-     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
-    },
-    {
-     "time": "2026-12-02 12:50",
-     "item": "Draft asking facility staff to transfer a laser-writer booking"
-    },
-    {
-     "time": "2026-12-02 00:20",
-     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
-    },
-    {
-     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
-     "time": "2026-12-01"
-    }
-   ],
-   "findings": [],
-   "open": [],
-   "next": "Draft the next daily update or email when asked."
-  },
-  {
    "session": "Laser Diode + LED",
    "project": "1116AL LED/LD series-R study",
-   "updated": "2026-12-03 22:33",
+   "updated": "2026-12-02 15:55",
    "status": "active",
-   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis; all changes are tested headless and reviewed by Codex.",
+   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports. The LED analyzer handles pulse-width and current-limit series automatically; all changes are tested headless and reviewed by Codex.",
    "done": [
-    {
-     "time": "2026-12-03 22:33",
-     "item": "LED analyzer updated for the new square-LED test mask: geometry from the mask spec (square and round devices), optional current density on the p-contact area, shape-aware tables and exports, left/right die halves, old and new masks loaded side by side, and a new size/perimeter and ring-offset figure (area vs perimeter current, series resistance vs size); checked against the previous version on real data, against synthetic devices with known values, and reviewed by Codex"
-    },
-    {
-     "time": "2026-12-03 10:54",
-     "item": "Fixed drag-and-drop of several folders at once in both TLM pages (it silently loaded nothing when the page was opened from disk); batch I-V and TLM panels now show only the largest chosen current with a valid fit; tested with real browser drops and reviewed by Codex"
-    },
-    {
-     "time": "2026-12-03 10:38",
-     "item": "TLM batch page: values at a list of currents with selectable quantities (contact resistivity, sheet resistance, transfer length, RcW), summary and per-sample figure rows with include boxes, ZIP and slide-deck export (overview table plus two figure rows per slide), and several subfolders added at once; checked against single-current runs and reviewed by Codex"
-    },
-    {
-     "time": "2026-12-03 10:14",
-     "item": "TLM batch page: open several folders or CSV files together (add, replace, clear), each kept apart by name"
-    },
-    {
-     "time": "2026-12-03 09:21",
-     "item": "New TLM batch page: one folder of samples (with or without versions) → TLM values of every data set at one chosen current, same analysis as the TLM analyzer; independently re-computed and confirmed by Codex"
-    },
     {
      "time": "2026-12-02 15:55",
      "item": "TLM analyzer: all-I–V figure export refitted (legend outside the plot, wide image)"
@@ -299,6 +268,14 @@
     },
     {
      "item": "LED analyzer: current-limit (repeat-sweep) series with per-device drift figures and a common fit window",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "LED analyzer: detection of pulsed points clamped below the compliance limit, applied to all folders",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "LED analyzer: pulse-condition comparison (pulse-width / duty-cycle series) read automatically from folder label and CSV settings",
      "time": "2026-12-01"
     }
    ],
@@ -364,13 +341,49 @@
     {
      "text": "Duty-cycle-series folders are not yet tested with real data",
      "waits": "data"
-    },
-    {
-     "text": "Measure the new square-LED mask and load it with its spec into the LED analyzer",
-     "waits": "data"
     }
    ],
-   "next": "Run the batch page on the full sample folder at the wanted currents and review the overview slides."
+   "next": "Load the first measured v1/v2/v3 TLM sample into the updated analyzer and review the comparison at the report current."
+  },
+  {
+   "session": "Writing",
+   "project": "Emails, daily updates and small analyzer requests",
+   "updated": "2026-12-02 15:11",
+   "status": "active",
+   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
+   "done": [
+    {
+     "time": "2026-12-02 15:11",
+     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
+    },
+    {
+     "time": "2026-12-02 13:59",
+     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
+    },
+    {
+     "time": "2026-12-02 13:20",
+     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
+    },
+    {
+     "time": "2026-12-02 12:50",
+     "item": "Draft asking facility staff to transfer a laser-writer booking"
+    },
+    {
+     "time": "2026-12-02 00:20",
+     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
+    },
+    {
+     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
+     "time": "2026-12-01"
+    }
+   ],
+   "findings": [],
+   "open": [],
+   "next": "Draft the next daily update or email when asked."
   },
   {
    "session": "Literature Reading",
@@ -509,43 +522,6 @@
     }
    ],
    "next": "Get the user's review of the four p-GaN draft reports; optionally deep-read a loop-e paper."
-  },
-  {
-   "session": "读博日记 + daily update",
-   "project": "PhD diary log and daily update emails",
-   "updated": "2026-12-02 13:58",
-   "status": "active",
-   "conclusion": "A nightly job collects the prompts given to the working sessions into one dated diary page per day. Daily update emails are drafted on request and left for the user to review and send.",
-   "done": [
-    {
-     "time": "2026-12-02 13:58",
-     "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
-    },
-    {
-     "item": "Nightly diary run up to date",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Diary builder and daily scheduled task set up",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Daily-update email format set up; drafts are never sent automatically",
-     "time": "2026-12-01"
-    }
-   ],
-   "findings": [],
-   "open": [
-    {
-     "text": "Research summaries are on request only; ask for the next one when wanted",
-     "waits": "user"
-    }
-   ],
-   "next": "Keep the nightly job running; draft the next daily update when asked."
   },
   {
    "session": "Obsidian Build",

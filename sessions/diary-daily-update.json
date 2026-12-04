@@ -1,10 +1,14 @@
 {
   "session": "读博日记 + daily update",
   "project": "PhD diary log and daily update emails",
-  "updated": "2026-12-02 13:58",
+  "updated": "2026-12-04 01:01",
   "status": "active",
-  "conclusion": "A nightly job collects the prompts given to the working sessions into one dated diary page per day. Daily update emails are drafted on request and left for the user to review and send.",
+  "conclusion": "A nightly job collects the prompts given to the working sessions into one dated diary page per day. Every Sunday night an automatic run turns the week into a Codex-verified research Q&A report. Daily update emails are drafted on request and left for the user to review and send.",
   "done": [
+    {
+      "time": "2026-12-04 01:01",
+      "item": "Weekly research report automated: every Sunday night an unattended run writes a Codex-verified Q&A report for the week; first report (week of 11-23) delivered"
+    },
     {
       "time": "2026-12-02 13:58",
       "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
@@ -28,7 +32,7 @@
   ],
   "findings": [],
   "open": [
-    "Research summaries are on request only; ask for the next one when wanted (user)"
+    "First scheduled weekly run is Sunday 2026-12-06 23:00; review its To-confirm list (user)"
   ],
-  "next": "Keep the nightly job running; draft the next daily update when asked."
+  "next": "Check the first scheduled weekly report on Monday 2026-12-07."
 }
