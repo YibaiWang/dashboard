@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 14:36",
+ "built": "2026-12-04 14:39",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 14:40",
+   "session": "Literature Reading",
+   "item": "Explained a B1505A note on 2-wire high-voltage SMU measurements of TLMs (built-in series resistor, its effect on sheet resistance vs contact resistivity) and wrote a beginner's guide to UV-C LED development (efficiency chain, doping, polarization, contacts, history), Codex-verified in two rounds",
+   "color": "yellow"
+  },
   {
    "time": "2026-12-04 14:35",
    "session": "读博日记 + daily update",
@@ -355,15 +361,309 @@
    "session": "Literature Reading",
    "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff",
    "color": "yellow"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Literature Reading",
-   "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)",
-   "color": "yellow"
   }
  ],
  "sessions": [
+  {
+   "session": "Literature Reading",
+   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
+   "updated": "2026-12-04 14:40",
+   "status": "waiting-on-user",
+   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Topics so far: current crowding, sample mounting, pulse/duty-cycle effects, junction heating, etch chemistry, spectrometer gratings, p-GaN Mg activation and TLM numbers, and now pre-metal HCl/HF surface cleaning. Latest: a constant series resistor in a 2-wire SMU path leaves the TLM slope (sheet resistance) intact but inflates contact resistivity roughly with the square of the intercept error, so subtract it carefully or measure 4-wire; plus a beginner's guide to UV-C LED development.",
+   "done": [
+    {
+     "time": "2026-12-04 14:40",
+     "item": "Explained a B1505A note on 2-wire high-voltage SMU measurements of TLMs (built-in series resistor, its effect on sheet resistance vs contact resistivity) and wrote a beginner's guide to UV-C LED development (efficiency chain, doping, polarization, contacts, history), Codex-verified in two rounds"
+    },
+    {
+     "time": "2026-12-04 01:09",
+     "item": "Research loop (a-d) on HCl / HF surface cleans before ohmic metal on GaN / AlGaN, with four phd-reader deep reads (King 1998, Dill 2025, Majchrzak 2019, Hamdaoui 2024): Codex-verified answer page, new mind map, and a conclusion on whether an HF dip is needed"
+    },
+    {
+     "time": "2026-12-02 14:12",
+     "item": "p-GaN loop e: typical TLM sheet resistance and contact resistivity for p-GaN / p-AlGaN contact layers, added to the answer page and mind map (Claude-verified; Codex throttled)"
+    },
+    {
+     "time": "2026-12-02 14:05",
+     "item": "p-GaN deep reads of four key papers (Kumar, Huang 2025, Duraz 2025, Jadhav 2022): Codex-checked draft HTML reports, deep-read cards and figures added to the p-GaN mind map"
+    },
+    {
+     "time": "2026-12-02 13:58",
+     "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page"
+    },
+    {
+     "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "Session handoff written (rules, skills, finished topics, open items)",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Junction self-heating formulas (typeset HTML)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck",
+     "time": "2026-11-30"
+    }
+   ],
+   "findings": [
+    {
+     "text": "TLM with a 2-wire SMU: a constant series R adds to every point, so sheet resistance (slope) is unchanged but contact resistivity scales as (1 + Rs/2Rc)^2; Keysight documents subtracting Rs*I (B1505A connection guide)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Pre-metal clean: on high-Al n-AlGaN the same BOE + HCl clean gave Schottky lift-off contacts without an O2 descum and ohmic Ti with it (Dill 2025); BOE raised the contact resistivity of annealed Ti/Al/Ni/Au 2x in 2 min (Hwang 2015)",
+     "tag": "sourced"
+    },
+    {
+     "text": "HCl removes Ga oxide from GaN best and 10:1 BHF removes AlN oxide best, but neither removes carbon, and both leave Cl/F (King 1998); a 24 h wait before metal raised N-face GaN contact resistivity above 1e-3 Ohm cm2 (Hamdaoui 2024)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Thin p-GaN/p-InGaN contact layers in UV-C devices: sheet resistance about 12-35 kOhm/sq, contact resistivity about 1e-5 (InGaN-capped) to 1e-3 Ohm cm2; transfer length then under 1 um, so TLM needs um-scale gaps",
+     "tag": "sourced"
+    },
+    {
+     "text": "Kumar et al.: O2 in the activation anneal removes more hydrogen, but pure N2 gave the highest hole density (oxygen in-diffusion proposed)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Li et al. 2018: p-GaN buried under a regrown n+ layer activates only through mesa sidewalls, below a 10-20 um lateral size in their geometry",
+     "tag": "sourced"
+    },
+    {
+     "text": "Huang et al. 2025: in 268 nm LEDs a SiO2 cap keeps the p-contact low-resistance through the 800 C n-contact anneal",
+     "tag": "sourced"
+    },
+    {
+     "text": "Duraz et al. 2025: Ni/Au on p-GaN became more ohmic after a 450 C O2 anneal but not after the same anneal in N2",
+     "tag": "sourced"
+    },
+    {
+     "text": "Jadhav et al. 2022: the stated 330 um contact radius looks like a typo for ~300 um (the 600 um diameter matches the reported geometry factor)",
+     "tag": "derived here"
+    },
+    {
+     "text": "Guo et al. SPIE paper: one equation is misprinted (the book version is correct); saturation is mostly thermal",
+     "tag": "derived here"
+    },
+    {
+     "text": "van Deurzen et al. (arXiv:2109.10515): the quoted mirror-loss example is twice the value given by the paper's own equation",
+     "tag": "derived here"
+    },
+    {
+     "text": "Cho et al. 2020: only a pure-Cl2 slow etch finish gave an ohmic n-contact on high-Al AlGaN",
+     "tag": "sourced"
+    },
+    {
+     "text": "Ghosh et al. 2024: hot TMAH smooths m-plane AlGaN sidewalls but not a-plane",
+     "tag": "sourced"
+    },
+    {
+     "text": "Grating efficiency peaks at the blaze wavelength; second-order light from a 250-265 nm emitter lands near 500-530 nm unless an order-sorting filter blocks it",
+     "tag": "sourced"
+    },
+    {
+     "text": "Water-film mount: less water keeps the sample removable; a bake thins the film and can form a strong bond (hypothesis, untested)",
+     "tag": "open"
+    }
+   ],
+   "open": [
+    {
+     "text": "Four surface-clean deep-read reports are drafts awaiting approval",
+     "waits": "user"
+    },
+    {
+     "text": "Four p-GaN deep-read reports are drafts awaiting approval",
+     "waits": "user"
+    },
+    {
+     "text": "phd-reader skill changes are not committed yet",
+     "waits": "github"
+    },
+    {
+     "text": "Water-film mount: which carrier side (polished/unpolished) was used",
+     "waits": "user"
+    },
+    {
+     "text": "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices",
+     "waits": "user"
+    },
+    {
+     "text": "Optional deeper loops for surface clean, p-GaN, etch chemistry and spectrometer gratings",
+     "waits": "user"
+    }
+   ],
+   "next": "Get the user's review of the eight draft deep-read reports; optionally a loop e on surface cleaning.",
+   "color": "yellow",
+   "files": [
+    {
+     "title": "Mindmap: PhD mindmap (UV-C AlGaN)",
+     "href": "files/literature-reading/mindmap-phd-mindmap-uv-c-algan-4bc8e5.canvas.enc",
+     "kind": "canvas",
+     "locked": true,
+     "updated": "2026-12-04 01:37",
+     "size": 21973,
+     "group": "Mindmaps (locked)"
+    },
+    {
+     "title": "Reading report: Cho 2020, uvc ncontact twostep",
+     "href": "files/literature-reading/reading-report-cho-2020-uvc-ncontact-twostep-f845ba.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-04 01:37",
+     "size": 509542,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Reading report: Douglas 2017, alrich algan icp",
+     "href": "files/literature-reading/reading-report-douglas-2017-alrich-algan-icp-d7184b.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-04 01:37",
+     "size": 112203,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Reading report: Ghosh 2024, algan sidewall tmah",
+     "href": "files/literature-reading/reading-report-ghosh-2024-algan-sidewall-tmah-188a69.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-04 01:37",
+     "size": 1220012,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Reading report: Vandeurzen 2021, duv mirror loss",
+     "href": "files/literature-reading/reading-report-vandeurzen-2021-duv-mirror-loss-ca48d1.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-04 01:37",
+     "size": 1667148,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Answer: pre-metal surface clean (HCl/HF)",
+     "href": "files/literature-reading/answer-pre-metal-surface-clean-hcl-hf-7b08e6.html.raw",
+     "kind": "html",
+     "locked": false,
+     "updated": "2026-12-04 01:09",
+     "size": 12952,
+     "group": "Research answers"
+    },
+    {
+     "title": "Mindmap: pre-metal surface clean",
+     "href": "files/literature-reading/mindmap-pre-metal-surface-clean-58cf30.canvas.enc",
+     "kind": "canvas",
+     "locked": true,
+     "updated": "2026-12-04 01:09",
+     "size": 17475,
+     "group": "Mindmaps (locked)"
+    },
+    {
+     "title": "Answer: p-GaN activation",
+     "href": "files/literature-reading/answer-p-gan-activation-5bd27c.html.raw",
+     "kind": "html",
+     "locked": false,
+     "updated": "2026-12-02 14:12",
+     "size": 13920,
+     "group": "Research answers"
+    },
+    {
+     "title": "Mindmap: p-GaN activation",
+     "href": "files/literature-reading/mindmap-p-gan-activation-5d41ac.canvas.enc",
+     "kind": "canvas",
+     "locked": true,
+     "updated": "2026-12-02 14:12",
+     "size": 19974,
+     "group": "Mindmaps (locked)"
+    },
+    {
+     "title": "Mindmap: etch chemistry",
+     "href": "files/literature-reading/mindmap-etch-chemistry-04d53b.canvas.enc",
+     "kind": "canvas",
+     "locked": true,
+     "updated": "2026-12-02 14:08",
+     "size": 15278,
+     "group": "Mindmaps (locked)"
+    },
+    {
+     "title": "Answer: spectrometer grating and UV LED spectra",
+     "href": "files/literature-reading/answer-spectrometer-grating-and-uv-led-spectra-a2ab99.html.raw",
+     "kind": "html",
+     "locked": false,
+     "updated": "2026-12-02 12:23",
+     "size": 9410,
+     "group": "Research answers"
+    },
+    {
+     "title": "Mindmap: spectrometer grating",
+     "href": "files/literature-reading/mindmap-spectrometer-grating-30b4d5.canvas.enc",
+     "kind": "canvas",
+     "locked": true,
+     "updated": "2026-12-02 12:23",
+     "size": 9167,
+     "group": "Mindmaps (locked)"
+    },
+    {
+     "title": "Answer: etch chemistry for AlN/AlGaN/GaN",
+     "href": "files/literature-reading/answer-etch-chemistry-for-aln-algan-gan-971884.html.raw",
+     "kind": "html",
+     "locked": false,
+     "updated": "2026-12-01 02:35",
+     "size": 7289,
+     "group": "Research answers"
+    },
+    {
+     "title": "Reading report: Guo 2001, current crowding",
+     "href": "files/literature-reading/reading-report-guo-2001-current-crowding-4a7dce.pdf.enc",
+     "kind": "pdf",
+     "locked": true,
+     "updated": "2026-11-23 22:53",
+     "size": 934445,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Reading report: Zhang 2019, duv ld",
+     "href": "files/literature-reading/reading-report-zhang-2019-duv-ld-27ee1d.pdf.enc",
+     "kind": "pdf",
+     "locked": true,
+     "updated": "2026-11-23 21:26",
+     "size": 1381074,
+     "group": "Reading reports (locked: contain paper figures)"
+    }
+   ]
+  },
   {
    "session": "读博日记 + daily update",
    "project": "PhD diary log and daily update emails",
@@ -843,298 +1143,6 @@
    "next": "Run the batch page on the full sample folder at the wanted currents and review the overview slides.",
    "color": "green",
    "files": []
-  },
-  {
-   "session": "Literature Reading",
-   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-   "updated": "2026-12-04 01:09",
-   "status": "waiting-on-user",
-   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Topics so far: current crowding, sample mounting, pulse/duty-cycle effects, junction heating, etch chemistry, spectrometer gratings, p-GaN Mg activation and TLM numbers, and now pre-metal HCl/HF surface cleaning. Latest conclusion: the literature does not show that an HF dip is needed before ohmic metal; resist carbon (descum) and queue time mattered more, and BOE attacks Al-containing contacts.",
-   "done": [
-    {
-     "time": "2026-12-04 01:09",
-     "item": "Research loop (a-d) on HCl / HF surface cleans before ohmic metal on GaN / AlGaN, with four phd-reader deep reads (King 1998, Dill 2025, Majchrzak 2019, Hamdaoui 2024): Codex-verified answer page, new mind map, and a conclusion on whether an HF dip is needed"
-    },
-    {
-     "time": "2026-12-02 14:12",
-     "item": "p-GaN loop e: typical TLM sheet resistance and contact resistivity for p-GaN / p-AlGaN contact layers, added to the answer page and mind map (Claude-verified; Codex throttled)"
-    },
-    {
-     "time": "2026-12-02 14:05",
-     "item": "p-GaN deep reads of four key papers (Kumar, Huang 2025, Duraz 2025, Jadhav 2022): Codex-checked draft HTML reports, deep-read cards and figures added to the p-GaN mind map"
-    },
-    {
-     "time": "2026-12-02 13:58",
-     "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page"
-    },
-    {
-     "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "Session handoff written (rules, skills, finished topics, open items)",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Junction self-heating formulas (typeset HTML)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck",
-     "time": "2026-11-30"
-    }
-   ],
-   "findings": [
-    {
-     "text": "Pre-metal clean: on high-Al n-AlGaN the same BOE + HCl clean gave Schottky lift-off contacts without an O2 descum and ohmic Ti with it (Dill 2025); BOE raised the contact resistivity of annealed Ti/Al/Ni/Au 2x in 2 min (Hwang 2015)",
-     "tag": "sourced"
-    },
-    {
-     "text": "HCl removes Ga oxide from GaN best and 10:1 BHF removes AlN oxide best, but neither removes carbon, and both leave Cl/F (King 1998); a 24 h wait before metal raised N-face GaN contact resistivity above 1e-3 Ohm cm2 (Hamdaoui 2024)",
-     "tag": "sourced"
-    },
-    {
-     "text": "Thin p-GaN/p-InGaN contact layers in UV-C devices: sheet resistance about 12-35 kOhm/sq, contact resistivity about 1e-5 (InGaN-capped) to 1e-3 Ohm cm2; transfer length then under 1 um, so TLM needs um-scale gaps",
-     "tag": "sourced"
-    },
-    {
-     "text": "Kumar et al.: O2 in the activation anneal removes more hydrogen, but pure N2 gave the highest hole density (oxygen in-diffusion proposed)",
-     "tag": "sourced"
-    },
-    {
-     "text": "Li et al. 2018: p-GaN buried under a regrown n+ layer activates only through mesa sidewalls, below a 10-20 um lateral size in their geometry",
-     "tag": "sourced"
-    },
-    {
-     "text": "Huang et al. 2025: in 268 nm LEDs a SiO2 cap keeps the p-contact low-resistance through the 800 C n-contact anneal",
-     "tag": "sourced"
-    },
-    {
-     "text": "Duraz et al. 2025: Ni/Au on p-GaN became more ohmic after a 450 C O2 anneal but not after the same anneal in N2",
-     "tag": "sourced"
-    },
-    {
-     "text": "Jadhav et al. 2022: the stated 330 um contact radius looks like a typo for ~300 um (the 600 um diameter matches the reported geometry factor)",
-     "tag": "derived here"
-    },
-    {
-     "text": "Guo et al. SPIE paper: one equation is misprinted (the book version is correct); saturation is mostly thermal",
-     "tag": "derived here"
-    },
-    {
-     "text": "van Deurzen et al. (arXiv:2109.10515): the quoted mirror-loss example is twice the value given by the paper's own equation",
-     "tag": "derived here"
-    },
-    {
-     "text": "Cho et al. 2020: only a pure-Cl2 slow etch finish gave an ohmic n-contact on high-Al AlGaN",
-     "tag": "sourced"
-    },
-    {
-     "text": "Ghosh et al. 2024: hot TMAH smooths m-plane AlGaN sidewalls but not a-plane",
-     "tag": "sourced"
-    },
-    {
-     "text": "Grating efficiency peaks at the blaze wavelength; second-order light from a 250-265 nm emitter lands near 500-530 nm unless an order-sorting filter blocks it",
-     "tag": "sourced"
-    },
-    {
-     "text": "Water-film mount: less water keeps the sample removable; a bake thins the film and can form a strong bond (hypothesis, untested)",
-     "tag": "open"
-    }
-   ],
-   "open": [
-    {
-     "text": "Four surface-clean deep-read reports are drafts awaiting approval",
-     "waits": "user"
-    },
-    {
-     "text": "Four p-GaN deep-read reports are drafts awaiting approval",
-     "waits": "user"
-    },
-    {
-     "text": "phd-reader skill changes are not committed yet",
-     "waits": "github"
-    },
-    {
-     "text": "Water-film mount: which carrier side (polished/unpolished) was used",
-     "waits": "user"
-    },
-    {
-     "text": "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices",
-     "waits": "user"
-    },
-    {
-     "text": "Optional deeper loops for surface clean, p-GaN, etch chemistry and spectrometer gratings",
-     "waits": "user"
-    }
-   ],
-   "next": "Get the user's review of the eight draft deep-read reports; optionally a loop e on surface cleaning.",
-   "color": "yellow",
-   "files": [
-    {
-     "title": "Mindmap: PhD mindmap (UV-C AlGaN)",
-     "href": "files/literature-reading/mindmap-phd-mindmap-uv-c-algan-4bc8e5.canvas.enc",
-     "kind": "canvas",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 21973,
-     "group": "Mindmaps (locked)"
-    },
-    {
-     "title": "Reading report: Cho 2020, uvc ncontact twostep",
-     "href": "files/literature-reading/reading-report-cho-2020-uvc-ncontact-twostep-f845ba.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 509542,
-     "group": "Reading reports (locked: contain paper figures)"
-    },
-    {
-     "title": "Reading report: Douglas 2017, alrich algan icp",
-     "href": "files/literature-reading/reading-report-douglas-2017-alrich-algan-icp-d7184b.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 112203,
-     "group": "Reading reports (locked: contain paper figures)"
-    },
-    {
-     "title": "Reading report: Ghosh 2024, algan sidewall tmah",
-     "href": "files/literature-reading/reading-report-ghosh-2024-algan-sidewall-tmah-188a69.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 1220012,
-     "group": "Reading reports (locked: contain paper figures)"
-    },
-    {
-     "title": "Reading report: Vandeurzen 2021, duv mirror loss",
-     "href": "files/literature-reading/reading-report-vandeurzen-2021-duv-mirror-loss-ca48d1.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 1667148,
-     "group": "Reading reports (locked: contain paper figures)"
-    },
-    {
-     "title": "Answer: pre-metal surface clean (HCl/HF)",
-     "href": "files/literature-reading/answer-pre-metal-surface-clean-hcl-hf-7b08e6.html.raw",
-     "kind": "html",
-     "locked": false,
-     "updated": "2026-12-04 01:09",
-     "size": 12952,
-     "group": "Research answers"
-    },
-    {
-     "title": "Mindmap: pre-metal surface clean",
-     "href": "files/literature-reading/mindmap-pre-metal-surface-clean-58cf30.canvas.enc",
-     "kind": "canvas",
-     "locked": true,
-     "updated": "2026-12-04 01:09",
-     "size": 17475,
-     "group": "Mindmaps (locked)"
-    },
-    {
-     "title": "Answer: p-GaN activation",
-     "href": "files/literature-reading/answer-p-gan-activation-5bd27c.html.raw",
-     "kind": "html",
-     "locked": false,
-     "updated": "2026-12-02 14:12",
-     "size": 13920,
-     "group": "Research answers"
-    },
-    {
-     "title": "Mindmap: p-GaN activation",
-     "href": "files/literature-reading/mindmap-p-gan-activation-5d41ac.canvas.enc",
-     "kind": "canvas",
-     "locked": true,
-     "updated": "2026-12-02 14:12",
-     "size": 19974,
-     "group": "Mindmaps (locked)"
-    },
-    {
-     "title": "Mindmap: etch chemistry",
-     "href": "files/literature-reading/mindmap-etch-chemistry-04d53b.canvas.enc",
-     "kind": "canvas",
-     "locked": true,
-     "updated": "2026-12-02 14:08",
-     "size": 15278,
-     "group": "Mindmaps (locked)"
-    },
-    {
-     "title": "Answer: spectrometer grating and UV LED spectra",
-     "href": "files/literature-reading/answer-spectrometer-grating-and-uv-led-spectra-a2ab99.html.raw",
-     "kind": "html",
-     "locked": false,
-     "updated": "2026-12-02 12:23",
-     "size": 9410,
-     "group": "Research answers"
-    },
-    {
-     "title": "Mindmap: spectrometer grating",
-     "href": "files/literature-reading/mindmap-spectrometer-grating-30b4d5.canvas.enc",
-     "kind": "canvas",
-     "locked": true,
-     "updated": "2026-12-02 12:23",
-     "size": 9167,
-     "group": "Mindmaps (locked)"
-    },
-    {
-     "title": "Answer: etch chemistry for AlN/AlGaN/GaN",
-     "href": "files/literature-reading/answer-etch-chemistry-for-aln-algan-gan-971884.html.raw",
-     "kind": "html",
-     "locked": false,
-     "updated": "2026-12-01 02:35",
-     "size": 7289,
-     "group": "Research answers"
-    },
-    {
-     "title": "Reading report: Guo 2001, current crowding",
-     "href": "files/literature-reading/reading-report-guo-2001-current-crowding-4a7dce.pdf.enc",
-     "kind": "pdf",
-     "locked": true,
-     "updated": "2026-11-23 22:53",
-     "size": 934445,
-     "group": "Reading reports (locked: contain paper figures)"
-    },
-    {
-     "title": "Reading report: Zhang 2019, duv ld",
-     "href": "files/literature-reading/reading-report-zhang-2019-duv-ld-27ee1d.pdf.enc",
-     "kind": "pdf",
-     "locked": true,
-     "updated": "2026-11-23 21:26",
-     "size": 1381074,
-     "group": "Reading reports (locked: contain paper figures)"
-    }
-   ]
   },
   {
    "session": "Writing",
