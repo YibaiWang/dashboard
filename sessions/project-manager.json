@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-04 00:59",
+  "updated": "2026-12-04 01:13",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
   "done": [
+    {
+      "time": "2026-12-04 01:13",
+      "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
+    },
     {
       "time": "2026-12-04 00:59",
       "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
@@ -42,7 +46,7 @@
       "time": "2026-11-21"
     },
     {
-      "item": "Workspace rule added: git and GitHub only through the Github Manager session",
+      "item": "Workspace rule added: git and GitHub writes only through the Github Manager session",
       "time": "2026-11-21"
     }
   ],
@@ -54,7 +58,7 @@
   ],
   "open": [
     "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog) (user)",
-    "Keep the Rules and Timed tasks lists current when a new rule or schedule is set (session)"
+    "Obsidian topics in the learning map: handed to the Laser Diode + LED session, which owns that page (session)"
   ],
-  "next": "Keep the Rules and Timed tasks lists current as new rules or schedules are set."
+  "next": "Confirm the learning map shows the Obsidian topics once Laser Diode + LED adds them."
 }

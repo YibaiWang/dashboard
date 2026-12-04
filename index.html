@@ -18,13 +18,18 @@
 --bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141210,#eeeae4);
 --muted:light-dark(#5d5853,#a59f97);--line:light-dark(#d4cfc8,#36312c);--rule:light-dark(#141210,#eeeae4);
 --you:light-dark(#c8371e,#f0644a);--gh:light-dark(#3d3935,#c9c3bb);--data:light-dark(#8f8983,#8a847d);--sess:light-dark(#c4beb6,#55504a);
+--maxw:1720px;
+/* Claude Code session colours (the colour each session has in Claude Code) */
+--c-red:light-dark(#d6453d,#ff6b66);--c-orange:light-dark(#d9631e,#ff9a4d);--c-yellow:light-dark(#b88a00,#f2cc4d);
+--c-green:light-dark(#2f9e44,#5fd07a);--c-cyan:light-dark(#0b8f9c,#4fd6e3);--c-blue:light-dark(#2d6cdf,#74a7ff);
+--c-purple:light-dark(#8250df,#b597ff);--c-pink:light-dark(#cf3f8a,#f58cc4);
 --ok:light-dark(#2f6f45,#6cc08a);--wait:light-dark(#c8371e,#f0644a);--idle:light-dark(#6b665f,#a59f97)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,52px) max(4vw,16px) 56px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(24px,4vw,52px) max(4vw,16px) 56px}
 h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:0 0 10px;max-width:22ch}
 h1 em{font-style:normal;color:var(--you)}
 .sub{color:var(--muted);margin:0;font-size:15px}
@@ -50,19 +55,72 @@ h2{font-size:20px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px;font-wei
 .seg:hover{outline:2px solid var(--ink);outline-offset:1px}
 .rn{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:26px}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;margin-top:26px;align-items:stretch}
+.panels .wide{grid-column:1/-1}
+.panel{display:flex;flex-direction:column}
+.panel>.fill{flex:1 1 0;min-height:220px;overflow:auto}
+#rules .serial{columns:3 360px;column-gap:32px}
+.view-intro{color:var(--muted);margin:0 0 18px;max-width:80ch}
+.vpanel{margin-top:26px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px;list-style:none;margin:0;padding:0}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.tcard .big{font-size:30px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.tcard .big small{font-size:15px;font-weight:600;color:var(--muted);margin-left:6px}
+.tcard h3{font-size:19px;margin:0}
+.tcard .m{font-size:13px;color:var(--muted)}
+.tcard .nx{font-weight:600}
+.tcard.planned{opacity:.75}
+.nav a.tab[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:currentColor}
+#rules .serial>li{break-inside:avoid}
+/* session colour marks */
+.sdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sc,var(--sess));margin-right:7px;vertical-align:1px;flex:none}
+.cards .card{border-top:4px solid var(--sc,var(--line))}
+.rname{border-left:4px solid var(--sc,transparent);padding-left:9px}
+html[data-scol=off] .sdot{display:none}
+html[data-scol=off] .cards .card{border-top-color:var(--line)}
+html[data-scol=off] .rname{border-left-color:transparent}
+/* display menu */
+[hidden]{display:none!important}
+.top{position:relative}
+.nav{padding-right:6.5em}
+.nav .disp{position:absolute;right:0;top:0;margin:0}
+.nav .disp summary{list-style:none;cursor:pointer;color:var(--muted);font-size:14px;padding:0;border-bottom:1px solid transparent}
+.nav .disp summary::-webkit-details-marker{display:none}
+.nav .disp summary:hover,.nav .disp[open] summary{color:var(--ink);border-bottom-color:currentColor}
+.dmenu{position:absolute;right:0;top:1.9em;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;
+  box-shadow:0 8px 24px rgb(0 0 0 / .14);display:grid;grid-template-columns:max-content minmax(10em,1fr);gap:8px 12px;align-items:center;font-size:14px;width:max-content;max-width:calc(100vw - 32px)}
+.dmenu label{color:var(--muted)}
+.dmenu select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+.dmenu button{grid-column:1/-1;font:inherit;font-size:13px;color:var(--muted);background:none;border:0;text-align:left;padding:2px 0;cursor:pointer;text-decoration:underline}
+/* density */
+html[data-density=compact] body{font-size:14.5px;line-height:1.45}
+html[data-density=compact] .panel,html[data-density=compact] .card{padding:12px 14px}
+html[data-density=compact] .todo li,html[data-density=compact] .feed li,html[data-density=compact] .serial li{padding:5px 0}
+html[data-density=compact] .row{padding:4px 0}
+html[data-density=compact] .panels,html[data-density=compact] .cards{gap:12px}
+html[data-density=compact] .board{padding-top:16px}
+html[data-density=compact] h1{font-size:clamp(26px,3.2vw,38px)}
+/* accent for "waiting on you" */
+html[data-accent=orange]{--you:light-dark(#c15f3c,#e5865e)}
+html[data-accent=blue]{--you:light-dark(#2d5fd0,#6f9dff)}
+html[data-accent=violet]{--you:light-dark(#7a3fd1,#b393ff)}
+html[data-accent=ink]{--you:light-dark(#141210,#eeeae4)}
+/* width */
+html[data-width=standard]{--maxw:1240px}
+html[data-width=full]{--maxw:none}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
 .todo{list-style:none;margin:0;padding:0}
 .todo li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line)}
 .todo li:first-child{border-top:0}
 .todo .box{width:14px;height:14px;border:2px solid var(--you);border-radius:3px;margin-top:4px}
 .todo .who{display:block;font-size:13px;color:var(--muted)}
-.feed{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+.feed{list-style:none;margin:0;padding:0;overflow:auto}
 .feed li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 .feed li:first-child{border-top:0}
 .t{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;font-size:14px}
 .t small{display:block;font-weight:400;color:var(--muted);font-size:13px}
 .feed b{font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:34px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;margin-top:34px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column}
 .card h3{font-size:19px;line-height:1.2;margin:0;font-weight:700}
 .ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
@@ -97,7 +155,11 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 .serial .when{font-weight:600}
 .serial .planned .no,.serial .planned .when{color:var(--idle)}
 .serial .st{margin-left:6px;font-size:12px}
-@media(max-width:860px){.top{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+.serial .parts{list-style:none;margin:4px 0 0;padding:0}
+.serial .parts li{display:block;border:0;padding:2px 0 2px 14px;position:relative;font-size:14.5px}
+.serial .parts li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:2px;background:var(--sess)}
+@media(max-width:520px){.dmenu{grid-template-columns:1fr}.dmenu label{margin-top:4px}}
+@media(max-width:860px){.top{grid-template-columns:1fr}.two{grid-template-columns:1fr}.panels{grid-template-columns:1fr}.panel>.fill{flex:none;max-height:520px}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.row{grid-template-columns:minmax(0,1fr) 2.5em;gap:4px 10px}.rname{grid-column:1/-1}.fg{padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){#tip{transition:none}}
 </style>
@@ -106,44 +168,57 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 <div class="wrap">
   <header class="top">
     <div>
-      <nav class="nav" aria-label="Pages"><a href="index.html" aria-current="page">Board</a><a href="#rules">Rules</a><a href="#tasks">Timed tasks</a><a href="learning.html" data-optional hidden>Learning map</a><a href="questions.html" data-optional hidden>Today's questions</a></nav>
+      <nav class="nav" aria-label="Pages"><a class="tab" href="#board" data-tab="board" aria-current="page">Board</a><a class="tab" href="#rules" data-tab="rules">Rules</a><a class="tab" href="#tasks" data-tab="tasks">Timed tasks</a><a href="learning.html" data-optional hidden>Learning map</a><a href="questions.html" data-optional hidden>Today's questions</a>
+        <details class="disp"><summary>Display ▾</summary>
+          <div class="dmenu" role="group" aria-label="Display options">
+            <label for="o-theme">Theme</label><select id="o-theme" data-opt="theme"><option value="auto">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select>
+            <label for="o-width">Width</label><select id="o-width" data-opt="width"><option value="wide">Wide</option><option value="standard">Standard</option><option value="full">Full screen</option></select>
+            <label for="o-density">Density</label><select id="o-density" data-opt="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
+            <label for="o-accent">"You" colour</label><select id="o-accent" data-opt="accent"><option value="brick">Brick red</option><option value="orange">Claude orange</option><option value="blue">Blue</option><option value="violet">Violet</option><option value="ink">Ink</option></select>
+            <label for="o-scol">Session colours</label><select id="o-scol" data-opt="scol"><option value="on">On (as in Claude Code)</option><option value="off">Off</option></select>
+            <label for="o-sort">Card order</label><select id="o-sort" data-opt="sort"><option value="updated">Recently updated</option><option value="waiting">Most waiting on you</option><option value="name">A to Z</option></select>
+            <label for="o-feed">Updates shown</label><select id="o-feed" data-opt="feed"><option value="20">20</option><option value="10">10</option><option value="60">All kept (up to 60)</option></select>
+            <button type="button" id="o-reset">Reset to defaults</button>
+          </div>
+        </details></nav>
       <h1 id="head">Working sessions</h1>
       <p class="sub" id="sub">Loading the latest data…</p>
     </div>
-    <div class="figs" id="figs"></div>
+    <div class="figs" id="figs" data-v="board"></div>
   </header>
 
-  <section class="board" aria-labelledby="bh">
+  <section class="board" aria-labelledby="bh" data-v="board">
     <h2 id="bh">Open items by session, and who they wait on</h2>
     <div class="legend" id="legend"></div>
     <div id="rows"></div>
   </section>
 
-  <div class="two">
+  <div class="panels" data-v="board">
     <section class="panel" aria-labelledby="th">
       <h2 id="th">Waiting on you</h2>
       <ul class="todo" id="todo"></ul>
     </section>
     <section class="panel" aria-labelledby="fh">
       <h2 id="fh">Recent updates</h2>
-      <ol class="feed" id="feed"></ol>
+      <ol class="feed fill" id="feed"></ol>
     </section>
   </div>
 
-  <div class="two">
-    <section class="panel" id="rules" aria-labelledby="rh">
-      <h2 id="rh">Rules in force</h2>
-      <ol class="serial" id="rulelist"></ol>
-    </section>
-    <section class="panel" id="tasks" aria-labelledby="sh">
-      <h2 id="sh">Timed tasks</h2>
-      <ol class="serial" id="tasklist"></ol>
-    </section>
-  </div>
+  <section class="cards" id="cards" aria-label="Sessions" data-v="board"></section>
 
-  <section class="cards" id="cards" aria-label="Sessions"></section>
+  <section class="panel vpanel" id="rules" aria-labelledby="rh" data-v="rules" hidden>
+    <h2 id="rh">Rules in force</h2>
+    <p class="view-intro">Your standing rules for all Claude sessions, combined by theme. Each number is one theme, in the order it was first set; the points under it are its parts.</p>
+    <ol class="serial" id="rulelist"></ol>
+  </section>
 
-  <footer>Rules and timed tasks are numbered in the order they were set. Times are local Central time (CT). Each session updates its own card when it finishes a job; the commit message carries the same time.</footer>
+  <section class="vpanel" id="tasks" aria-labelledby="sh" data-v="tasks" hidden>
+    <h2 id="sh">Timed tasks</h2>
+    <p class="view-intro">Jobs that run on their own on this PC, numbered in the order they were set up. Times are Central time; the next run is worked out live.</p>
+    <ol class="tgrid" id="tasklist"></ol>
+  </section>
+
+  <footer>Session colours match each session's colour in Claude Code. Display options are saved in this browser. Rules are combined by theme and, like timed tasks, numbered in the order they were first set. Times are local Central time (CT). Each session updates its own card when it finishes a job; the commit message carries the same time.</footer>
 </div>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -169,6 +244,45 @@ const norm = o => {
   return {text, waits};
 };
 
+// Display options: saved in this browser only (localStorage), applied as attributes on <html>.
+const OPT_DEF = {theme: "auto", width: "wide", density: "comfortable", accent: "brick", scol: "on", sort: "updated", feed: "20"};
+let OPT = {...OPT_DEF};
+const OPT_OK = {theme: ["auto","light","dark"], width: ["wide","standard","full"], density: ["comfortable","compact"],
+  accent: ["brick","orange","blue","violet","ink"], scol: ["on","off"], sort: ["updated","waiting","name"], feed: ["20","10","60"]};
+try { const saved = JSON.parse(localStorage.getItem("dash-opts") || "{}");
+  if (saved && typeof saved === "object") for (const k of Object.keys(OPT_DEF)) if (OPT_OK[k].includes(saved[k])) OPT[k] = saved[k]; } catch (e) {}
+const applyOpts = () => {
+  const h = document.documentElement;
+  if (OPT.theme === "auto") h.removeAttribute("data-theme"); else h.dataset.theme = OPT.theme;
+  h.dataset.width = OPT.width; h.dataset.density = OPT.density; h.dataset.accent = OPT.accent; h.dataset.scol = OPT.scol;
+  document.querySelectorAll("[data-opt]").forEach(el => { el.value = OPT[el.dataset.opt]; });
+};
+let rerender = () => {};
+document.querySelectorAll("[data-opt]").forEach(el => el.addEventListener("change", () => {
+  if (!OPT_OK[el.dataset.opt].includes(el.value)) return;
+  OPT[el.dataset.opt] = el.value;
+  try { localStorage.setItem("dash-opts", JSON.stringify(OPT)); } catch (e) {}
+  applyOpts(); rerender();
+}));
+document.getElementById("o-reset").addEventListener("click", () => {
+  OPT = {...OPT_DEF}; try { localStorage.removeItem("dash-opts"); } catch (e) {} applyOpts(); rerender(); });
+document.addEventListener("click", e => { const m = document.querySelector(".disp"); if (m.open && !m.contains(e.target)) m.open = false; });
+applyOpts();
+const COLS = ["red","orange","yellow","green","cyan","blue","purple","pink"];
+const sc = c => COLS.includes(c) ? `--sc:var(--c-${c})` : "";
+const dot = c => `<span class="sdot" style="${sc(c)}" aria-hidden="true"></span>`;
+
+// Views: Board / Rules / Timed tasks by URL hash; HEADS is filled in once data.json has loaded.
+let HEADS = {};
+const showView = () => {
+  const v = ({"#rules": "rules", "#tasks": "tasks"})[location.hash] || "board";
+  document.querySelectorAll("[data-v]").forEach(el => { el.hidden = el.dataset.v !== v; });
+  document.querySelectorAll("a.tab").forEach(a => { if (a.dataset.tab === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (HEADS[v]) document.getElementById("head").innerHTML = HEADS[v];
+};
+addEventListener("hashchange", showView);
+showView();
+
 // Pages other sessions are still building: show their nav links only once the page exists.
 document.querySelectorAll("a[data-optional]").forEach(a =>
   fetch(a.getAttribute("href"), {method: "HEAD", cache: "no-store"}).then(r => { if (r.ok) a.hidden = false; }).catch(() => {}));
@@ -177,14 +291,14 @@ fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r
   const S = (d.sessions || []).map(s => ({...s,
     open: (Array.isArray(s.open) ? s.open : []).map(norm),
     done: Array.isArray(s.done) ? s.done : [], findings: Array.isArray(s.findings) ? s.findings : []}));
-  const all = S.flatMap(s => s.open.map(o => ({...o, session: s.session})));
+  const all = S.flatMap(s => s.open.map(o => ({...o, session: s.session, color: s.color})));
   const you = all.filter(o => o.waits === "user");
   const bySess = S.map(s => ({s, n: s.open.filter(o => o.waits === "user").length})).sort((a, b) => b.n - a.n);
   const doneN = S.reduce((n, s) => n + s.done.length, 0);
 
   const top = bySess.filter(x => x.n && x.n === bySess[0].n).map(x => esc(x.s.session));
   const where = top.length > 2 ? `${top.length} sessions` : top.join(" and ");
-  document.getElementById("head").innerHTML = you.length
+  const boardHead = you.length
     ? `<em>${you.length}</em> of ${all.length} open items wait on you, most in ${where}`
     : `Nothing is waiting on you`;
   document.title = "Working sessions";
@@ -199,25 +313,26 @@ fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r
   const rows = [...S].sort((a, b) => b.open.filter(o => o.waits === "user").length - a.open.filter(o => o.waits === "user").length || b.open.length - a.open.length);
   document.getElementById("rows").innerHTML = rows.map(s => {
     const segs = WAITS.map(w => ({w, items: s.open.filter(o => o.waits === w.k)})).filter(x => x.items.length);
-    return `<div class="row"><div class="rname">${esc(s.session)}<small>${esc(s.status)}</small></div>
+    return `<div class="row"><div class="rname" style="${sc(s.color)}">${esc(s.session)}<small>${esc(s.status)}</small></div>
       <div class="track" style="width:${(s.open.length / max * 100).toFixed(1)}%">${segs.map(x =>
         `<div class="seg" tabindex="0" style="flex:${x.items.length};background:${x.w.c}" data-tip="${esc(x.w.name)}: ${x.items.length}&#10;${esc(x.items.map(i => "· " + i.text).join("\n"))}"></div>`).join("")}</div>
       <div class="rn">${s.open.length}</div></div>`;
   }).join("");
 
   document.getElementById("todo").innerHTML = you.length ? you.map(o =>
-    `<li><span class="box" aria-hidden="true"></span><span>${esc(o.text)}<span class="who">${esc(o.session)}</span></span></li>`).join("")
+    `<li><span class="box" aria-hidden="true"></span><span>${esc(o.text)}<span class="who">${dot(o.color)}${esc(o.session)}</span></span></li>`).join("")
     : `<li><span></span><span>Nothing needs you right now.</span></li>`;
 
   const R = Array.isArray(d.recent) ? d.recent : [];
-  document.getElementById("feed").innerHTML = R.map(r => { const t = nice(r.time);
-    return `<li><span class="t">${esc(t.hm || "—")}<small>${esc(t.day)}</small></span><span><b>${esc(r.session)}</b> · ${esc(r.item)}</span></li>`; }).join("");
+  const colorOf = Object.fromEntries(S.map(s => [s.session, s.color]));
+  const renderFeed = () => { document.getElementById("feed").innerHTML = R.slice(0, +OPT.feed || 20).map(r => { const t = nice(r.time);
+    return `<li><span class="t">${esc(t.hm || "—")}<small>${esc(t.day)}</small></span><span>${dot(r.color || colorOf[r.session])}<b>${esc(r.session)}</b> · ${esc(r.item)}</span></li>`; }).join(""); };
 
   // Rules and timed tasks: numbered in the order they were set (build.py adds n, and next for active tasks)
   const RU = Array.isArray(d.rules) ? d.rules : [], TK = Array.isArray(d.schedules) ? d.schedules : [];
   const day = s => { const t = nice(s); return t.day; };
   document.getElementById("rulelist").innerHTML = RU.length ? RU.map((r, i) =>
-    `<li><span class="no">${r.n || i + 1}</span><span>${esc(r.rule)}<span class="m">${esc(r.scope)} · since ${esc(day(r.since))}</span></span></li>`).join("")
+    `<li><span class="no">${esc(r.n || i + 1)}</span><span><b>${esc(r.rule)}</b>${Array.isArray(r.parts) && r.parts.length ? `<ul class="parts">${r.parts.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}<span class="m">${esc(r.scope)} · since ${esc(day(r.since))}</span></span></li>`).join("")
     : `<li><span></span><span>No rules recorded.</span></li>`;
   // Next run, computed live on Central-time wall clock so it never shows a time already past.
   const nextRun = t => { try {
@@ -233,14 +348,30 @@ fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r
     return new Date(c).toISOString().slice(0, 16).replace("T", " ");
   } catch (e) { return ""; } };
   const cadence = t => t.every === "weekly" ? `Every ${esc(t.day)} ${esc(t.at)}` : `Daily ${esc(t.at)}`;
-  document.getElementById("tasklist").innerHTML = TK.length ? TK.map((t, i) => {
-    const nx = t.status === "active" ? nice(nextRun(t) || t.next) : null;
-    return `<li class="${cls(t.status)}"><span class="no">${t.n || i + 1}</span><span><span class="when">${cadence(t)} ${esc(d.tz || "CT")}</span> · <b>${esc(t.name)}</b><span class="st ${cls(t.status)}">${esc(t.status)}</span><br>${esc(t.what)}<span class="m">since ${esc(day(t.since))}${nx ? ` · next run ${esc(nx.day)} ${esc(nx.hm)}` : ""}</span></span></li>`; }).join("")
-    : `<li><span></span><span>No timed tasks.</span></li>`;
+  const TN = TK.map(t => ({t, nx: t.status === "active" ? (nextRun(t) || t.next || "") : ""}));
+  document.getElementById("tasklist").innerHTML = TN.length ? TN.map(({t, nx}, i) => { const n = nx ? nice(nx) : null;
+    return `<li class="tcard ${cls(t.status)}"><div class="big">${esc(t.at)}<small>${t.every === "weekly" ? `every ${esc(t.day)}` : "daily"} · ${esc(d.tz || "CT")}</small></div>
+      <h3>${esc(t.n || i + 1)}. ${esc(t.name)} <span class="st ${cls(t.status)}">${esc(t.status)}</span></h3>
+      <div>${esc(t.what)}</div>
+      <div class="m">since ${esc(day(t.since))}${n ? ` · <span class="nx">next run ${esc(n.day)} ${esc(n.hm)}</span>` : ""}</div></li>`; }).join("")
+    : `<li class="tcard">No timed tasks.</li>`;
+  const soon = TN.filter(x => x.nx).sort((a, b) => a.nx.localeCompare(b.nx))[0];
 
-  document.getElementById("cards").innerHTML = S.map(s => `
-    <article class="card">
-      <div class="ch"><h3>${esc(s.session)}</h3><span class="st ${cls(s.status)}">${esc(s.status.replace(/-/g, " "))}</span></div>
+  // Views: Board / Rules / Timed tasks, switched by the URL hash (#board, #rules, #tasks)
+  HEADS = {
+    board: boardHead,
+    rules: `<em>${RU.length}</em> rules in force, combined by theme`,
+    tasks: `<em>${TK.length}</em> timed tasks${soon ? `, next: ${esc(soon.t.name)} at ${esc(nice(soon.nx).hm)} ${esc(nice(soon.nx).day)}` : ""}`
+  };
+  showView();
+
+  const youN = s => s.open.filter(o => o.waits === "user").length;
+  const ORDER = {updated: (a, b) => String(b.updated).localeCompare(String(a.updated)),
+                 waiting: (a, b) => youN(b) - youN(a) || b.open.length - a.open.length,
+                 name: (a, b) => a.session.localeCompare(b.session)};
+  const renderCards = () => { document.getElementById("cards").innerHTML = [...S].sort(ORDER[OPT.sort] || ORDER.updated).map(s => `
+    <article class="card" style="${sc(s.color)}">
+      <div class="ch"><h3>${dot(s.color)}${esc(s.session)}</h3><span class="st ${cls(s.status)}">${esc(s.status.replace(/-/g, " "))}</span></div>
       <div class="meta">${esc(s.project)} · updated ${esc(s.updated)}</div>
       <p>${esc(s.conclusion)}</p>
       ${s.open.length ? `<h4>Open</h4><ul>${s.open.map(o => `<li style="--c:${W[o.waits].c}">${esc(o.text)} <span class="tag">${W[o.waits].name}</span></li>`).join("")}</ul>` : ""}
@@ -249,7 +380,9 @@ fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r
         `<li><span class="t">${esc(x.time || x.date)}</span><span>${esc(x.item)}</span></li>`).join("")}</ul></details>` : ""}
       ${s.findings.length ? `<details><summary>Findings (${s.findings.length})</summary><ul>${s.findings.map(f =>
         `<li>${esc(f.text)}${f.tag ? `<span class="tag">${esc(f.tag)}</span>` : ""}</li>`).join("")}</ul></details>` : ""}
-    </article>`).join("");
+    </article>`).join(""); };
+  rerender = () => { renderFeed(); renderCards(); };
+  rerender();
 
   // Tooltip on bar segments (hover and keyboard focus)
   const tip = document.getElementById("tip");

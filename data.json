@@ -1,106 +1,366 @@
 {
- "built": "2026-12-04 01:09",
+ "built": "2026-12-04 01:17",
  "tz": "CT",
  "recent": [
   {
    "time": "2026-12-04 01:25",
    "session": "Laser Diode + LED",
-   "item": "Learning map (tracks of objectives with status and a twelve-week plan) and a daily question batch page for this dashboard, with a nightly 00:00 job that writes the next day's researcher questions from all sessions; first batch and the nightly run checked by Codex"
+   "item": "Learning map (tracks of objectives with status and a twelve-week plan) and a daily question batch page for this dashboard, with a nightly 00:00 job that writes the next day's researcher questions from all sessions; first batch and the nightly run checked by Codex",
+   "color": "green"
+  },
+  {
+   "time": "2026-12-04 01:13",
+   "session": "Project Manager",
+   "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked",
+   "color": "orange"
   },
   {
    "time": "2026-12-04 01:09",
    "session": "Literature Reading",
-   "item": "Research loop (a-d) on HCl / HF surface cleans before ohmic metal on GaN / AlGaN, with four phd-reader deep reads (King 1998, Dill 2025, Majchrzak 2019, Hamdaoui 2024): Codex-verified answer page, new mind map, and a conclusion on whether an HF dip is needed"
+   "item": "Research loop (a-d) on HCl / HF surface cleans before ohmic metal on GaN / AlGaN, with four phd-reader deep reads (King 1998, Dill 2025, Majchrzak 2019, Hamdaoui 2024): Codex-verified answer page, new mind map, and a conclusion on whether an HF dip is needed",
+   "color": "yellow"
   },
   {
    "time": "2026-12-04 01:01",
    "session": "读博日记 + daily update",
-   "item": "Weekly research report automated: every Sunday night an unattended run writes a Codex-verified Q&A report for the week; first report (week of 11-23) delivered"
+   "item": "Weekly research report automated: every Sunday night an unattended run writes a Codex-verified Q&A report for the week; first report (week of 11-23) delivered",
+   "color": "pink"
   },
   {
    "time": "2026-12-04 00:59",
    "session": "Project Manager",
-   "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
+   "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked",
+   "color": "orange"
   },
   {
    "time": "2026-12-03 22:33",
    "session": "Laser Diode + LED",
-   "item": "LED analyzer updated for the new square-LED test mask: geometry from the mask spec (square and round devices), optional current density on the p-contact area, shape-aware tables and exports, left/right die halves, old and new masks loaded side by side, and a new size/perimeter and ring-offset figure (area vs perimeter current, series resistance vs size); checked against the previous version on real data, against synthetic devices with known values, and reviewed by Codex"
+   "item": "LED analyzer updated for the new square-LED test mask: geometry from the mask spec (square and round devices), optional current density on the p-contact area, shape-aware tables and exports, left/right die halves, old and new masks loaded side by side, and a new size/perimeter and ring-offset figure (area vs perimeter current, series resistance vs size); checked against the previous version on real data, against synthetic devices with known values, and reviewed by Codex",
+   "color": "green"
   },
   {
    "time": "2026-12-03 10:54",
    "session": "Laser Diode + LED",
-   "item": "Fixed drag-and-drop of several folders at once in both TLM pages (it silently loaded nothing when the page was opened from disk); batch I-V and TLM panels now show only the largest chosen current with a valid fit; tested with real browser drops and reviewed by Codex"
+   "item": "Fixed drag-and-drop of several folders at once in both TLM pages (it silently loaded nothing when the page was opened from disk); batch I-V and TLM panels now show only the largest chosen current with a valid fit; tested with real browser drops and reviewed by Codex",
+   "color": "green"
   },
   {
    "time": "2026-12-03 10:38",
    "session": "Laser Diode + LED",
-   "item": "TLM batch page: values at a list of currents with selectable quantities (contact resistivity, sheet resistance, transfer length, RcW), summary and per-sample figure rows with include boxes, ZIP and slide-deck export (overview table plus two figure rows per slide), and several subfolders added at once; checked against single-current runs and reviewed by Codex"
+   "item": "TLM batch page: values at a list of currents with selectable quantities (contact resistivity, sheet resistance, transfer length, RcW), summary and per-sample figure rows with include boxes, ZIP and slide-deck export (overview table plus two figure rows per slide), and several subfolders added at once; checked against single-current runs and reviewed by Codex",
+   "color": "green"
   },
   {
    "time": "2026-12-03 10:14",
    "session": "Laser Diode + LED",
-   "item": "TLM batch page: open several folders or CSV files together (add, replace, clear), each kept apart by name"
+   "item": "TLM batch page: open several folders or CSV files together (add, replace, clear), each kept apart by name",
+   "color": "green"
   },
   {
    "time": "2026-12-03 09:21",
    "session": "Laser Diode + LED",
-   "item": "New TLM batch page: one folder of samples (with or without versions) → TLM values of every data set at one chosen current, same analysis as the TLM analyzer; independently re-computed and confirmed by Codex"
+   "item": "New TLM batch page: one folder of samples (with or without versions) → TLM values of every data set at one chosen current, same analysis as the TLM analyzer; independently re-computed and confirmed by Codex",
+   "color": "green"
   },
   {
    "time": "2026-12-02 15:55",
    "session": "Laser Diode + LED",
-   "item": "TLM analyzer: all-I–V figure export refitted (legend outside the plot, wide image)"
+   "item": "TLM analyzer: all-I–V figure export refitted (legend outside the plot, wide image)",
+   "color": "green"
   },
   {
    "time": "2026-12-02 15:52",
    "session": "Laser Diode + LED",
-   "item": "TLM analyzer: new bottom figure overlaying the I–V curves of every loaded data set, one distinct colour per data set"
+   "item": "TLM analyzer: new bottom figure overlaying the I–V curves of every loaded data set, one distinct colour per data set",
+   "color": "green"
   },
   {
    "time": "2026-12-02 15:28",
    "session": "Project Manager",
-   "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
+   "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog",
+   "color": "orange"
   },
   {
    "time": "2026-12-02 15:12",
    "session": "Laser Diode + LED",
-   "item": "TLM slide deck: summary table shows values only (no uncertainties)"
+   "item": "TLM slide deck: summary table shows values only (no uncertainties)",
+   "color": "green"
   },
   {
    "time": "2026-12-02 15:11",
    "session": "Writing",
-   "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
+   "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)",
+   "color": "cyan"
   },
   {
    "time": "2026-12-02 15:07",
    "session": "Laser Diode + LED",
-   "item": "TLM slide deck: summary slide titled only with the report current"
+   "item": "TLM slide deck: summary slide titled only with the report current",
+   "color": "green"
   },
   {
    "time": "2026-12-02 14:54",
    "session": "Laser Diode + LED",
-   "item": "TLM analyzer: slide deck export per sample folder (one slide per version plus a summary slide with both comparison figures and the concluding table); figure export split into two buttons so both images download"
+   "item": "TLM analyzer: slide deck export per sample folder (one slide per version plus a summary slide with both comparison figures and the concluding table); figure export split into two buttons so both images download",
+   "color": "green"
   },
   {
    "time": "2026-12-02 14:43",
    "session": "Laser Diode + LED",
-   "item": "TLM analyzer: one-click slide export in the user's deck style (template, figure, native table), copy-table design matching the slides, main figure opens at the report current"
+   "item": "TLM analyzer: one-click slide export in the user's deck style (template, figure, native table), copy-table design matching the slides, main figure opens at the report current",
+   "color": "green"
   },
   {
    "time": "2026-12-02 14:14",
    "session": "Laser Diode + LED",
-   "item": "TLM analyzer: current sliders moved just beneath their figures (stay in view while scrolling); version comparison shows all versions' TLM fits in one gray-scale panel next to per-version I-V plots"
+   "item": "TLM analyzer: current sliders moved just beneath their figures (stay in view while scrolling); version comparison shows all versions' TLM fits in one gray-scale panel next to per-version I-V plots",
+   "color": "green"
   },
   {
    "time": "2026-12-02 14:12",
    "session": "Literature Reading",
-   "item": "p-GaN loop e: typical TLM sheet resistance and contact resistivity for p-GaN / p-AlGaN contact layers, added to the answer page and mind map (Claude-verified; Codex throttled)"
+   "item": "p-GaN loop e: typical TLM sheet resistance and contact resistivity for p-GaN / p-AlGaN contact layers, added to the answer page and mind map (Claude-verified; Codex throttled)",
+   "color": "yellow"
   },
   {
    "time": "2026-12-02 14:09",
    "session": "Project Manager",
-   "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
+   "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed",
+   "color": "orange"
+  },
+  {
+   "time": "2026-12-02 14:06",
+   "session": "Laser Diode + LED",
+   "item": "TLM analyzer version comparison: one I-V + TLM row per version again, Fig. 1-style current cursor, two copyable tables (with / without uncertainties), two-image figure export, report-current row at the bottom of the summary tables, Methods folded",
+   "color": "green"
+  },
+  {
+   "time": "2026-12-02 14:05",
+   "session": "Literature Reading",
+   "item": "p-GaN deep reads of four key papers (Kumar, Huang 2025, Duraz 2025, Jadhav 2022): Codex-checked draft HTML reports, deep-read cards and figures added to the p-GaN mind map",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-02 13:59",
+   "session": "Writing",
+   "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)",
+   "color": "cyan"
+  },
+  {
+   "time": "2026-12-02 13:58",
+   "session": "读博日记 + daily update",
+   "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK",
+   "color": "pink"
+  },
+  {
+   "time": "2026-12-02 13:58",
+   "session": "Literature Reading",
+   "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-02 13:57",
+   "session": "Project Manager",
+   "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job",
+   "color": "orange"
+  },
+  {
+   "time": "2026-12-02 13:20",
+   "session": "Writing",
+   "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for",
+   "color": "cyan"
+  },
+  {
+   "time": "2026-12-02 13:04",
+   "session": "Project Manager",
+   "item": "Dashboard made public on GitHub Pages and checked live",
+   "color": "orange"
+  },
+  {
+   "time": "2026-12-02 12:50",
+   "session": "Writing",
+   "item": "Draft asking facility staff to transfer a laser-writer booking",
+   "color": "cyan"
+  },
+  {
+   "time": "2026-12-02 12:34",
+   "session": "Project Manager",
+   "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes",
+   "color": "orange"
+  },
+  {
+   "time": "2026-12-02 00:20",
+   "session": "Writing",
+   "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft",
+   "color": "cyan"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "读博日记 + daily update",
+   "item": "Nightly diary run up to date",
+   "color": "pink"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "Laser Diode + LED",
+   "item": "TLM analyzer: separate current slider for the version comparison, kept in sync with dragging and the report-current box",
+   "color": "green"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "Literature Reading",
+   "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "Literature Reading",
+   "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "Literature Reading",
+   "item": "Session handoff written (rules, skills, finished topics, open items)",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "Project Manager",
+   "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted",
+   "color": "orange"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "读博日记 + daily update",
+   "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified",
+   "color": "pink"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "读博日记 + daily update",
+   "item": "Diary builder and daily scheduled task set up",
+   "color": "pink"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "读博日记 + daily update",
+   "item": "Daily-update email format set up; drafts are never sent automatically",
+   "color": "pink"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Literature Reading",
+   "item": "Explained why a short hotplate bake made a water-film-mounted sample stick while excess water let it slide (labelled hypotheses)",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Literature Reading",
+   "item": "Etch chemistry mind map v2: phd-reader deep reads of four key papers merged into the research loop, with a v1-to-v2 diff",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Literature Reading",
+   "item": "Created the reusable research-loop skill (keyword -> verified papers -> 3 loops -> mind map + HTML answer)",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Literature Reading",
+   "item": "Etch chemistry (AlN/AlGaN/GaN) research loops a-d: Cl-based ICP, damage, contacts, sidewall treatment; mind map and answer page",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Literature Reading",
+   "item": "Junction self-heating formulas (typeset HTML)",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Literature Reading",
+   "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Literature Reading",
+   "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Obsidian Build",
+   "item": "Converted all card formulas to LaTeX (inline and display); 38 expressions render in KaTeX with no errors; Codex confirmed the math is unchanged",
+   "color": "purple"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Obsidian Build",
+   "item": "Added Fabrication → Water Bonding with two papers (Masteika et al. 2014 hydrophilic wafer bonding review; Plößl 1999 wafer direct bonding)",
+   "color": "purple"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Obsidian Build",
+   "item": "Removed experiment-plan cards at the user's request; the map now holds only paper-backed topics and paper cards",
+   "color": "purple"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Obsidian Build",
+   "item": "Added Pulsed I–V Measurements papers: Reed et al. 2008 (deep-UV LED self-heating vs pulse width / duty cycle) and Xi et al. 2005 (junction temperature in deep-UV LEDs)",
+   "color": "purple"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Obsidian Build",
+   "item": "Synced the Guo & Schubert current-crowding card from the literature-review slides (keywords, L_s model, conclusions) and marked it read with ✅; citation corrected to the SPIE version",
+   "color": "purple"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Obsidian Build",
+   "item": "Deleted a duplicate TLM paper card",
+   "color": "purple"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Writing",
+   "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
+   "color": "cyan"
+  },
+  {
+   "time": "2026-12-01",
+   "session": "Writing",
+   "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
+   "color": "cyan"
+  },
+  {
+   "time": "2026-11-30",
+   "session": "Literature Reading",
+   "item": "Current-crowding paper (Guo, Schubert, Jahns) read, approved and exported, with a current-spreading-length derivation slide deck",
+   "color": "yellow"
+  },
+  {
+   "time": "2026-11-26",
+   "session": "Obsidian Build",
+   "item": "Added citations and DOIs to the current-spreading cards (Kim et al. 2002; Guo & Schubert 2001) and restored a card lost to a sync overwrite",
+   "color": "purple"
+  },
+  {
+   "time": "2026-11-23",
+   "session": "Obsidian Build",
+   "item": "Added TLM (Berger 1972) and the Lambert-W exact diode solution (Banwell & Jayakumar 2000) under Characterization",
+   "color": "purple"
+  },
+  {
+   "time": "2026-11-23",
+   "session": "Obsidian Build",
+   "item": "Added Nagoya University under Fabrication, worded for AlGaN UV-C devices",
+   "color": "purple"
   }
  ],
  "sessions": [
@@ -244,7 +504,79 @@
      "waits": "user"
     }
    ],
-   "next": "Run the batch page on the full sample folder at the wanted currents and review the overview slides."
+   "next": "Run the batch page on the full sample folder at the wanted currents and review the overview slides.",
+   "color": "green"
+  },
+  {
+   "session": "Project Manager",
+   "project": "Workspace management and the Codex-workers kit",
+   "updated": "2026-12-04 01:13",
+   "status": "active",
+   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
+   "done": [
+    {
+     "time": "2026-12-04 01:13",
+     "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 00:59",
+     "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
+    },
+    {
+     "time": "2026-12-02 15:28",
+     "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
+    },
+    {
+     "time": "2026-12-02 14:09",
+     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
+    },
+    {
+     "time": "2026-12-02 13:57",
+     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
+    },
+    {
+     "time": "2026-12-02",
+     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
+    },
+    {
+     "time": "2026-12-02 13:04",
+     "item": "Dashboard made public on GitHub Pages and checked live"
+    },
+    {
+     "time": "2026-12-02 12:34",
+     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
+    },
+    {
+     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Workspace rule added: git and GitHub writes only through the Github Manager session",
+     "time": "2026-11-21"
+    }
+   ],
+   "findings": [
+    {
+     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
+     "tag": "my data"
+    }
+   ],
+   "open": [
+    {
+     "text": "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog)",
+     "waits": "user"
+    },
+    {
+     "text": "Obsidian topics in the learning map: handed to the Laser Diode + LED session, which owns that page",
+     "waits": "session"
+    }
+   ],
+   "next": "Confirm the learning map shows the Obsidian topics once Laser Diode + LED adds them.",
+   "color": "orange"
   },
   {
    "session": "Literature Reading",
@@ -398,7 +730,8 @@
      "waits": "user"
     }
    ],
-   "next": "Get the user's review of the eight draft deep-read reports; optionally a loop e on surface cleaning."
+   "next": "Get the user's review of the eight draft deep-read reports; optionally a loop e on surface cleaning.",
+   "color": "yellow"
   },
   {
    "session": "读博日记 + daily update",
@@ -439,73 +772,8 @@
      "waits": "user"
     }
    ],
-   "next": "Check the first scheduled weekly report on Monday 2026-12-07."
-  },
-  {
-   "session": "Project Manager",
-   "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 00:59",
-   "status": "active",
-   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
-   "done": [
-    {
-     "time": "2026-12-04 00:59",
-     "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
-    },
-    {
-     "time": "2026-12-02 15:28",
-     "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
-    },
-    {
-     "time": "2026-12-02 14:09",
-     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
-    },
-    {
-     "time": "2026-12-02 13:57",
-     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
-    },
-    {
-     "time": "2026-12-02",
-     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
-    },
-    {
-     "time": "2026-12-02 13:04",
-     "item": "Dashboard made public on GitHub Pages and checked live"
-    },
-    {
-     "time": "2026-12-02 12:34",
-     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
-    },
-    {
-     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Workspace rule added: git and GitHub only through the Github Manager session",
-     "time": "2026-11-21"
-    }
-   ],
-   "findings": [
-    {
-     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
-     "tag": "my data"
-    }
-   ],
-   "open": [
-    {
-     "text": "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog)",
-     "waits": "user"
-    },
-    {
-     "text": "Keep the Rules and Timed tasks lists current when a new rule or schedule is set",
-     "waits": "session"
-    }
-   ],
-   "next": "Keep the Rules and Timed tasks lists current as new rules or schedules are set."
+   "next": "Check the first scheduled weekly report on Monday 2026-12-07.",
+   "color": "pink"
   },
   {
    "session": "Writing",
@@ -545,7 +813,8 @@
    ],
    "findings": [],
    "open": [],
-   "next": "Draft the next daily update or email when asked."
+   "next": "Draft the next daily update or email when asked.",
+   "color": "cyan"
   },
   {
    "session": "Obsidian Build",
@@ -631,75 +900,74 @@
      "waits": "user"
     }
    ],
-   "next": "Ask the user whether to add the UV-C laser-diode papers branch, then mark papers ✅ as they appear in the literature-review slides."
+   "next": "Ask the user whether to add the UV-C laser-diode papers branch, then mark papers ✅ as they appear in the literature-review slides.",
+   "color": "purple"
   }
  ],
  "rules": [
   {
    "since": "2026-11-21",
    "scope": "All sessions",
-   "rule": "Git and GitHub writes (commit, merge, push, branches, PRs, comments) go only through the Github Manager session; other sessions use read-only git.",
+   "rule": "Git and GitHub writes go only through Github Manager.",
+   "parts": [
+    "Commits, merges, pushes, branches, PRs and comments are made only by the Github Manager session.",
+    "Other sessions use read-only git only."
+   ],
    "n": 1
   },
   {
    "since": "2026-11-23",
    "scope": "Literature Reading",
-   "rule": "Each paper review delivers one key-point PDF report, with no slide deck. Papers come only from legal open-access copies or files the user supplies, and export needs the user's approval.",
+   "rule": "Reading a paper: legal copies, one report, approval first.",
+   "parts": [
+    "Papers come only from legal open-access copies or files the user supplies.",
+    "Each review delivers one key-point PDF report, with no slide deck, exported only after the user approves.",
+    "After every review, close out and compact the chat: keep the workflow and the user's remarks, drop the paper content (it is saved on disk)."
+   ],
    "n": 2
   },
   {
-   "since": "2026-12-01",
-   "scope": "All sessions",
-   "rule": "Every deliverable is checked by a Codex worker before it is reported, and the report says who verified it. When Codex is throttled, Claude does the check alone and labels it Claude-verified.",
+   "since": "2026-11-23",
+   "scope": "Research topics + PhD Mindmap (any session)",
+   "rule": "Research topics and the mindmap: one combined rule.",
+   "parts": [
+    "When asked to research, find papers on or loop on a keyword, short sentence or question (or with /research-loop), run a research loop: give a short plan first, find papers, have Codex check every claim against the saved texts, and go three self-directed loops deep, each with its own Codex-verified note. Ask before going deeper.",
+    "Each question ends in a NEW mindmap canvas, in the mindmap card format, plus a short answer page. Existing canvases belong to the Obsidian Build session.",
+    "Mindmap cards hold only questions that lead to papers, plus the paper cards under them. Never the user's own experiments, procedures, plans or to-dos.",
+    "Everything is framed for AlGaN UV-C devices (no blue-LED wording). Codex checks each card edit against saved sources."
+   ],
    "n": 3
   },
   {
    "since": "2026-12-01",
    "scope": "All sessions",
-   "rule": "Answers that contain formulas come as a typeset HTML page; a PDF only when it is not much larger, or when asked.",
+   "rule": "Verified, readable answers.",
+   "parts": [
+    "Every deliverable is checked by a Codex worker before it is reported, and the report says who verified it. When Codex is throttled, Claude checks alone and labels it Claude-verified.",
+    "Answers with formulas come as a typeset HTML page; a PDF only when it is not much larger, or when asked."
+   ],
    "n": 4
   },
   {
    "since": "2026-12-01",
-   "scope": "PhD Mindmap",
-   "rule": "The mindmap holds only questions that lead to papers, and the paper cards under them; never the user's own experiments, plans or to-dos.",
+   "scope": "Diary + daily update",
+   "rule": "Diary and daily updates: drafts and on-request summaries.",
+   "parts": [
+    "Daily-update emails are saved as unsent drafts in the user's mailbox, in that month's update thread, for the user to review and send; never sent automatically.",
+    "Research summaries are made only on request: a Q&A digest of research and finished work, with evidence tags, checked by Codex against the session records."
+   ],
    "n": 5
   },
   {
-   "since": "2026-12-01",
-   "scope": "Any session, for a keyword or research question",
-   "rule": "Run it as a research loop: give a short plan first, find verified papers, then go three self-directed loops deep, each with its own Codex-verified note, ending in a new mindmap canvas and a short answer page. Ask before going deeper.",
+   "since": "2026-12-02",
+   "scope": "All sessions",
+   "rule": "Workspace and this dashboard.",
+   "parts": [
+    "All work stays in the local workspace, because Codex cannot work on cloud-drive paths. Only the diary and paper-reader outputs are copied to Drive.",
+    "Each finished job is logged here with its finish time (CT), pushed through Github Manager, and that time is given in the report to the user.",
+    "The page is public: no paths, emails, private names, finance or household items, or raw unpublished data."
+   ],
    "n": 6
-  },
-  {
-   "since": "2026-12-01",
-   "scope": "Diary + daily update",
-   "rule": "Research summaries are made only on request: a Q&A digest of research and finished work, with evidence tags, checked by Codex against the session records.",
-   "n": 7
-  },
-  {
-   "since": "2026-12-02",
-   "scope": "Diary + daily update",
-   "rule": "Daily-update emails are saved as unsent drafts in the user's mailbox, in that month's update thread, for the user to review and send; never sent automatically.",
-   "n": 8
-  },
-  {
-   "since": "2026-12-02",
-   "scope": "All sessions",
-   "rule": "All work stays in the local workspace, because Codex cannot work on cloud-drive paths. Only the diary and the paper-reader outputs are copied to Drive.",
-   "n": 9
-  },
-  {
-   "since": "2026-12-02",
-   "scope": "Literature Reading",
-   "rule": "After every paper review, close out and compact the chat: keep the workflow and the user's remarks, drop the paper content, which is saved on disk.",
-   "n": 10
-  },
-  {
-   "since": "2026-12-02",
-   "scope": "All sessions",
-   "rule": "Each finished job is logged on this dashboard with its finish time (CT), pushed through Github Manager, and the report to the user gives that time. The page is public: no paths, emails, private names, finance or household items, or raw unpublished data.",
-   "n": 11
   }
  ],
  "schedules": [
