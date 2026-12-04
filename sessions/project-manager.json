@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-02 15:28",
+  "updated": "2026-12-04 00:59",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
   "done": [
+    {
+      "time": "2026-12-04 00:59",
+      "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
+    },
     {
       "time": "2026-12-02 15:28",
       "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
@@ -50,7 +54,7 @@
   ],
   "open": [
     "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog) (user)",
-    "Sessions tag each open item with who it waits on: user, Github Manager, data or session (session)"
+    "Keep the Rules and Timed tasks lists current when a new rule or schedule is set (session)"
   ],
-  "next": "Codex-workers: start a new session or /reload-plugins to load plugin 0.3.1; Google/Kaggle setup only when asked."
+  "next": "Keep the Rules and Timed tasks lists current as new rules or schedules are set."
 }

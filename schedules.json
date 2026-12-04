@@ -1,0 +1,30 @@
+{
+  "note": "Timed tasks the user has set up, in the order they were created. Times are Central time (CT). 'every' is daily or weekly; build.py computes the next run.",
+  "tasks": [
+    {
+      "name": "PhD diary",
+      "since": "2026-12-01",
+      "every": "daily",
+      "at": "02:00",
+      "status": "active",
+      "what": "Logs every prompt given to any Claude session into the day's diary page, synced to Drive. Plain script, no AI; catches up after sleep."
+    },
+    {
+      "name": "Weekly research report",
+      "since": "2026-12-04",
+      "every": "weekly",
+      "day": "Sun",
+      "at": "23:00",
+      "status": "active",
+      "what": "Unattended Claude run that writes the Codex-verified research report for the week (Mon-Sun) and copies it to the diary's weekly folder."
+    },
+    {
+      "name": "Daily question batch",
+      "since": "2026-12-04",
+      "every": "daily",
+      "at": "00:00",
+      "status": "active",
+      "what": "Unattended Claude run that writes the day's study questions across all sessions for the dashboard's questions page, checked against the public-page rules; catches up after sleep. Pushed on the next Github Manager pass."
+    }
+  ]
+}

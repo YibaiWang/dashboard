@@ -68,7 +68,7 @@ h2{font-size:20px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px;font-wei
 .ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .st{font-size:13px;font-weight:600;white-space:nowrap}
 .st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
-.st.active{color:var(--ok)}.st.waiting-on-user{color:var(--wait)}.st.paused,.st.done{color:var(--idle)}
+.st.active{color:var(--ok)}.st.waiting-on-user{color:var(--wait)}.st.paused,.st.done,.st.planned{color:var(--idle)}
 .meta{font-size:13px;color:var(--muted);margin:2px 0 10px}
 .card p{margin:0 0 12px;font-size:15px}
 .card h4{font-size:13px;color:var(--muted);font-weight:600;margin:10px 0 4px}
@@ -85,6 +85,18 @@ summary:hover{color:var(--ink)}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .err{color:var(--you)}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;max-width:300px;opacity:0;transition:opacity .1s;z-index:5}
+.nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:0 0 14px}
+.nav a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);border-bottom-color:currentColor}
+.nav a[aria-current]{color:var(--ink);font-weight:600}
+.serial{list-style:none;margin:0;padding:0}
+.serial li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.serial li:first-child{border-top:0}
+.serial .no{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);text-align:right}
+.serial .m{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.serial .when{font-weight:600}
+.serial .planned .no,.serial .planned .when{color:var(--idle)}
+.serial .st{margin-left:6px;font-size:12px}
 @media(max-width:860px){.top{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.row{grid-template-columns:minmax(0,1fr) 2.5em;gap:4px 10px}.rname{grid-column:1/-1}.fg{padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){#tip{transition:none}}
@@ -94,6 +106,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 <div class="wrap">
   <header class="top">
     <div>
+      <nav class="nav" aria-label="Pages"><a href="index.html" aria-current="page">Board</a><a href="#rules">Rules</a><a href="#tasks">Timed tasks</a><a href="learning.html" data-optional hidden>Learning map</a><a href="questions.html" data-optional hidden>Today's questions</a></nav>
       <h1 id="head">Working sessions</h1>
       <p class="sub" id="sub">Loading the latest data…</p>
     </div>
@@ -117,9 +130,20 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
     </section>
   </div>
 
+  <div class="two">
+    <section class="panel" id="rules" aria-labelledby="rh">
+      <h2 id="rh">Rules in force</h2>
+      <ol class="serial" id="rulelist"></ol>
+    </section>
+    <section class="panel" id="tasks" aria-labelledby="sh">
+      <h2 id="sh">Timed tasks</h2>
+      <ol class="serial" id="tasklist"></ol>
+    </section>
+  </div>
+
   <section class="cards" id="cards" aria-label="Sessions"></section>
 
-  <footer>Times are local Central time (CT). Each session updates its own card when it finishes a job; the commit message carries the same time.</footer>
+  <footer>Rules and timed tasks are numbered in the order they were set. Times are local Central time (CT). Each session updates its own card when it finishes a job; the commit message carries the same time.</footer>
 </div>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -144,6 +168,10 @@ const norm = o => {
   const waits = /\buser\b|\byou\b/.test(tag) ? "user" : /github/.test(tag) ? "github" : /\bdata\b|measure/.test(tag) ? "data" : "session";
   return {text, waits};
 };
+
+// Pages other sessions are still building: show their nav links only once the page exists.
+document.querySelectorAll("a[data-optional]").forEach(a =>
+  fetch(a.getAttribute("href"), {method: "HEAD", cache: "no-store"}).then(r => { if (r.ok) a.hidden = false; }).catch(() => {}));
 
 fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   const S = (d.sessions || []).map(s => ({...s,
@@ -184,6 +212,31 @@ fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r
   const R = Array.isArray(d.recent) ? d.recent : [];
   document.getElementById("feed").innerHTML = R.map(r => { const t = nice(r.time);
     return `<li><span class="t">${esc(t.hm || "—")}<small>${esc(t.day)}</small></span><span><b>${esc(r.session)}</b> · ${esc(r.item)}</span></li>`; }).join("");
+
+  // Rules and timed tasks: numbered in the order they were set (build.py adds n, and next for active tasks)
+  const RU = Array.isArray(d.rules) ? d.rules : [], TK = Array.isArray(d.schedules) ? d.schedules : [];
+  const day = s => { const t = nice(s); return t.day; };
+  document.getElementById("rulelist").innerHTML = RU.length ? RU.map((r, i) =>
+    `<li><span class="no">${r.n || i + 1}</span><span>${esc(r.rule)}<span class="m">${esc(r.scope)} · since ${esc(day(r.since))}</span></span></li>`).join("")
+    : `<li><span></span><span>No rules recorded.</span></li>`;
+  // Next run, computed live on Central-time wall clock so it never shows a time already past.
+  const nextRun = t => { try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone: "America/Chicago", hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", weekday: "short"})
+      .formatToParts(new Date()).map(x => [x.type, x.value]));
+    const [h, m] = String(t.at).split(":").map(Number);
+    const now = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+    let c = Date.UTC(+p.year, +p.month - 1, +p.day, h, m);
+    const DW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    if (t.every === "weekly") { c += ((DW.indexOf(t.day) - DW.indexOf(p.weekday) + 7) % 7) * 864e5; if (c <= now) c += 7 * 864e5; }
+    else if (c <= now) c += 864e5;
+    return new Date(c).toISOString().slice(0, 16).replace("T", " ");
+  } catch (e) { return ""; } };
+  const cadence = t => t.every === "weekly" ? `Every ${esc(t.day)} ${esc(t.at)}` : `Daily ${esc(t.at)}`;
+  document.getElementById("tasklist").innerHTML = TK.length ? TK.map((t, i) => {
+    const nx = t.status === "active" ? nice(nextRun(t) || t.next) : null;
+    return `<li class="${cls(t.status)}"><span class="no">${t.n || i + 1}</span><span><span class="when">${cadence(t)} ${esc(d.tz || "CT")}</span> · <b>${esc(t.name)}</b><span class="st ${cls(t.status)}">${esc(t.status)}</span><br>${esc(t.what)}<span class="m">since ${esc(day(t.since))}${nx ? ` · next run ${esc(nx.day)} ${esc(nx.hm)}` : ""}</span></span></li>`; }).join("")
+    : `<li><span></span><span>No timed tasks.</span></li>`;
 
   document.getElementById("cards").innerHTML = S.map(s => `
     <article class="card">
