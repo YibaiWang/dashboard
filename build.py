@@ -182,6 +182,146 @@ for r in recent:
 rules = load_list("rules.json", "rules", check_rule)
 tasks = load_list("schedules.json", "tasks", check_task)
 
+
+# ---- Timed tasks: last run and what the latest output contains (public-safe: counts and titles only) ----
+# Folders and Windows task names live in local-paths.json (git-ignored), so no local path is ever published.
+# Without it (e.g. a build on another PC) the timed-task cards simply show no last run / latest output.
+try:
+    LOCAL = json.load(open(os.path.join(here, "local-paths.json"), encoding="utf-8"))
+    LOCAL = LOCAL if isinstance(LOCAL, dict) else {}
+except Exception:
+    LOCAL = {}
+DIARY_DIR = os.environ.get("DIARY_DIR") or LOCAL.get("diary_dir") or ""
+WEEKLY_DIR = os.environ.get("WEEKLY_DIR") or LOCAL.get("weekly_dir") or ""
+TASK_NAMES = LOCAL.get("tasks") if isinstance(LOCAL.get("tasks"), dict) else {}
+if not LOCAL:
+    warn.append("local-paths.json missing: timed tasks shown without last run / latest output")
+
+
+def task_info(names):
+    """Windows Task Scheduler: last run time and result per task name (empty dict where unavailable).
+    Lists every task named "Claude*" and matches names here, so names with brackets or Chinese need no quoting."""
+    import subprocess
+    ps = ("[Console]::OutputEncoding = [Text.Encoding]::UTF8; $o = @{}; "
+          "Get-ScheduledTask -TaskName 'Claude*' -ErrorAction SilentlyContinue | ForEach-Object { $i = $_ | Get-ScheduledTaskInfo; "
+          "$o[$_.TaskName] = @{last = $i.LastRunTime.ToString('yyyy-MM-dd HH:mm'); code = $i.LastTaskResult} }; "
+          "$o | ConvertTo-Json -Compress")
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, timeout=60)
+        allinfo = json.loads(r.stdout.decode("utf-8", "replace").strip() or "{}") or {}
+    except Exception as e:
+        warn.append("task scheduler not readable (%s)" % e.__class__.__name__)
+        return {}
+    if not isinstance(allinfo, dict):
+        return {}
+    return {n: allinfo[n] for n in names if isinstance(allinfo.get(n), dict)}
+
+
+# Text copied from a private output onto the public page: short topic lines only. Anything that looks like a path,
+# address, link, e-mail or long number (raw data) is dropped rather than published.
+NOT_PUBLIC = re.compile(r"[A-Za-z]:[\\/]|\\\\|/(?:Users|home|mnt|c|g)/|https?://|www\.|@|\b\d{5,}\b|\b\d+(?:\.\d+)?\s*(?:mA|uA|µA|Ω|ohm|V|mV|nm|cm|mm)\b", re.I)
+
+
+def public_lines(xs, n, width=140):
+    out = []
+    for x in xs:
+        if isinstance(x, str):
+            x = " ".join(x.split())
+            if x and len(x) <= width and not NOT_PUBLIC.search(x):
+                out.append(x)
+        if len(out) >= n:
+            break
+    return out
+
+
+DIARY_LINE = re.compile(r"^(\d+) entries across (\d+) sessions")
+
+
+def diary_output():
+    days = []
+    if not DIARY_DIR:
+        return None
+    try:
+        names = sorted(f for f in os.listdir(DIARY_DIR) if re.match(r"^\d{4}-\d{2}-\d{2}\.md$", f))[-7:]
+    except Exception:
+        return None
+    for f in names:
+        try:
+            with open(os.path.join(DIARY_DIR, f), encoding="utf-8") as fh:
+                m = next((DIARY_LINE.match(l) for l in fh.read(2000).splitlines() if DIARY_LINE.match(l)), None)
+            if m:
+                days.append({"day": f[:10], "entries": int(m.group(1)), "sessions": int(m.group(2))})
+        except Exception:
+            pass
+    if not days:
+        return None
+    last = days[-1]
+    return {"summary": "%s: %d prompts logged across %d sessions" % (last["day"], last["entries"], last["sessions"]), "days": days}
+
+
+def weekly_output():
+    import html as H
+    if not WEEKLY_DIR:
+        return None
+    try:
+        weeks = sorted(d for d in os.listdir(WEEKLY_DIR) if re.match(r"^\d{4}-\d{2}-\d{2}$", d))
+    except Exception:
+        return None
+    if not weeks:
+        return None
+    wk = weeks[-1]
+    page = os.path.join(WEEKLY_DIR, wk, "research-week-%s.html" % wk)
+    try:
+        src = open(page, encoding="utf-8").read()
+    except Exception:
+        return None
+    titles = [re.sub(r"^\d+\.\s*", "", H.unescape(re.sub(r"<[^>]+>", "", t))).strip()
+              for t in re.findall(r"<h2[^>]*>(.*?)</h2>", src, re.S)]
+    titles = [t for t in titles if t and t.lower() not in ("suggested next steps", "to confirm")]
+    qa = len(re.findall(r'class="qa', src))
+    # The report is private: publish counts only, never its titles or text.
+    return {"summary": "Week of %s: %d themes, %d questions answered (the report itself stays in the private diary)" % (wk, len(titles), qa)}
+
+
+def questions_output():
+    try:
+        idx = json.load(open(os.path.join(here, "questions", "index.json"), encoding="utf-8"))
+        day = sorted(d for d in idx.get("dates", []) if isinstance(d, str) and DATE.match(d))[-1]
+        q = json.load(open(os.path.join(here, "questions", day + ".json"), encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(q, dict) or not DATE.match(str(day)):
+        return None
+    ranked = q.get("questions") if isinstance(q.get("questions"), list) else []
+    more = q.get("more") if isinstance(q.get("more"), list) else []
+    # these questions are already published on questions.html; still filtered like any copied text
+    return {"summary": "%s: %d ranked questions, %d more" % (day, len(ranked), len(more)),
+            "items": public_lines([x.get("q") for x in ranked if isinstance(x, dict)], 3, 260), "link": "questions.html"}
+
+
+OUTPUTS = {"diary": diary_output, "weekly": weekly_output, "questions": questions_output}
+for t in tasks:
+    t["task"] = TASK_NAMES.get(t.get("output"), "")
+info = task_info([t["task"] for t in tasks if t.get("task")])
+for t in tasks:
+    run = info.get(t.get("task")) if t.get("task") else None
+    run = run if isinstance(run, dict) else {}
+    code = run.get("code") if isinstance(run.get("code"), int) else None
+    if not (isinstance(run.get("last"), str) and STAMP.match(run.get("last", ""))):
+        run["last"] = ""
+    t["last"] = ({"time": run.get("last", ""), "state": "ok" if code == 0 else "not run on schedule yet" if code == 267011 else
+                  "running" if code == 267009 else "failed (code %s)" % code} if run and code is not None else {})
+    if t["last"].get("state") == "not run on schedule yet":
+        t["last"]["time"] = ""
+    fn = OUTPUTS.get(t.get("output"))
+    try:
+        t["latest"] = (fn() if fn else None) or {}
+    except Exception as e:      # a damaged output never stops the build
+        warn.append("%s: latest output not readable (%s)" % (t["name"], e.__class__.__name__))
+        t["latest"] = {}
+    t.pop("task", None)          # the Windows task name stays local
+
+
 out.sort(key=lambda d: d["updated"], reverse=True)
 recent.sort(key=lambda r: r["time"], reverse=True)
 write_json(os.path.join(here, "data.json"), {"built": now.strftime("%Y-%m-%d %H:%M"), "tz": "CT",

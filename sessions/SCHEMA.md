@@ -15,7 +15,7 @@ Get it with: `date "+%Y-%m-%d %H:%M"` (Git Bash) or `Get-Date -Format "yyyy-MM-d
   "next":     "the single next step"
 }
 
-## When you finish a job (workspace rule, see C:\claude\CLAUDE.md)
+## When you finish a job (workspace rule, see the workspace CLAUDE.md)
 1. Add a "done" entry at the TOP with the finish time, set "updated" to now, and refresh conclusion/open/next.
 2. `python build.py` in this folder (it must print no SKIPPED line).
 3. Ask Github Manager to commit and push: files `sessions/<slug>.json` and `data.json`,

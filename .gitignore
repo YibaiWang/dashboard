@@ -1,0 +1,5 @@
+# local-only settings: folders and Windows task names used by build.py (never published)
+local-paths.json
+*.tmp
+_pv*.html
+_pos.html

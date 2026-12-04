@@ -1,5 +1,5 @@
 {
-  "note": "Timed tasks the user has set up, in the order they were created. Times are Central time (CT). 'every' is daily or weekly; build.py computes the next run.",
+  "note": "Timed tasks the user has set up, in the order they were created. Times are Central time (CT). 'every' is daily or weekly; build.py computes the next run. 'output' says which output build.py summarises (counts only).",
   "tasks": [
     {
       "name": "PhD diary",
@@ -7,7 +7,8 @@
       "every": "daily",
       "at": "02:00",
       "status": "active",
-      "what": "Logs every prompt given to any Claude session into the day's diary page, synced to Drive. Plain script, no AI; catches up after sleep."
+      "what": "Logs every prompt given to any Claude session into the day's diary page, synced to Drive. Plain script, no AI; catches up after sleep.",
+      "output": "diary"
     },
     {
       "name": "Weekly research report",
@@ -16,7 +17,8 @@
       "day": "Sun",
       "at": "23:00",
       "status": "active",
-      "what": "Unattended Claude run that writes the Codex-verified research report for the week (Mon-Sun) and copies it to the diary's weekly folder."
+      "what": "Unattended Claude run that writes the Codex-verified research report for the week (Mon-Sun) and copies it to the diary's weekly folder.",
+      "output": "weekly"
     },
     {
       "name": "Daily question batch",
@@ -24,7 +26,8 @@
       "every": "daily",
       "at": "00:00",
       "status": "active",
-      "what": "Unattended Claude run that writes the day's study questions across all sessions for the dashboard's questions page, checked against the public-page rules; catches up after sleep. Pushed on the next Github Manager pass."
+      "what": "Unattended Claude run that writes the day's study questions across all sessions for the dashboard's questions page, checked against the public-page rules; catches up after sleep. Pushed on the next Github Manager pass.",
+      "output": "questions"
     }
   ]
 }

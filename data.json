@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 12:48",
+ "built": "2026-12-04 12:58",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 12:57",
+   "session": "Project Manager",
+   "item": "Timed tasks tab now shows each task's last run (ok / failed / not run yet) and its latest output: prompts logged per day over the last week, the weekly report's theme and question counts, and the day's top questions; only counts and already-public questions are shown; Codex-checked",
+   "color": "orange"
+  },
   {
    "time": "2026-12-04 12:43",
    "session": "Mask Design",
@@ -355,81 +361,20 @@
    "session": "Literature Reading",
    "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure",
    "color": "yellow"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Obsidian Build",
-   "item": "Converted all card formulas to LaTeX (inline and display); 38 expressions render in KaTeX with no errors; Codex confirmed the math is unchanged",
-   "color": "purple"
   }
  ],
  "sessions": [
   {
-   "session": "Mask Design",
-   "project": "fastLEDtestv2 photomask: square / round LED and short laser-diode test structures",
-   "updated": "2026-12-04 12:45",
-   "status": "waiting-on-user",
-   "conclusion": "Designed the fastLEDtestv2 6 x 6 mm photomask with the Laser Diode + LED session and generated the two device spec files its analyzers read (LED spec for LED.html, laser-diode spec for iv.html). The mask holds square LEDs of side 100, 200 and 300 um with r2n and r2p series plus round twins of equal emission area, a full r2n x r2p grid of 10 um-ridge, 300 um-cavity laser diodes, TLM sets, verniers and a star centre mark. LED.html was updated by the Laser Diode + LED session for square LEDs and size / perimeter / ring-offset analysis and checked against the final spec. The mask is final and waits only on being committed.",
-   "done": [
-    {
-     "time": "2026-12-04 12:43",
-     "item": "Final rebuild: folder trimmed to the mask, its preview and the two spec CSVs; LED spec confirmed in LED.html by the Laser Diode + LED session (98 LEDs, no warnings)"
-    },
-    {
-     "time": "2026-12-04 12:40",
-     "item": "Round LEDs resized to the emission area of the 200 um square (same r2n, r2p) to compare round vs square current injection; square LEDs now carry only their side in the spec"
-    },
-    {
-     "time": "2026-12-04 12:32",
-     "item": "All laser diodes set to 10 um ridge with a 5 x 6 grid of n-metal and p-metal offsets (r2n x r2p) plus baseline repeats"
-    },
-    {
-     "time": "2026-12-04 12:28",
-     "item": "LEDs limited to 100 / 200 / 300 um squares (smallest p-pad 100 um), each with a fixed baseline, an r2p series and an r2n series; circular TLM and two-n-pad laser diodes removed; star mark at the die centre"
-    },
-    {
-     "time": "2026-12-03 22:33",
-     "item": "Change request to the Laser Diode + LED session delivered and done: LED.html now handles square LEDs, p-contact current density and size / perimeter / ring-offset analysis"
-    },
-    {
-     "time": "2026-12-03 21:30",
-     "item": "First fastLEDtestv2 layout built; mask builder extended with a larger n probe pad, LED ids on the mask, per-LED r2p series and an LED spec file for the analyzer (older masks rebuild unchanged)"
-    }
-   ],
-   "findings": [
-    {
-     "text": "Square LEDs of side 2r and round LEDs of radius r have the same perimeter-to-area ratio, so such pairs isolate corner effects; equal-area pairs isolate the current-path shape",
-     "tag": "derived here"
-    },
-    {
-     "text": "On large squares the r2p series barely changes the contact area, so a trend there is an edge effect rather than a contact-area effect",
-     "tag": "derived here"
-    },
-    {
-     "text": "With only 100-300 um squares the LED perimeter-to-area range is narrow; the laser-diode stripes carry most of the leverage for perimeter terms",
-     "tag": "derived here"
-    }
-   ],
-   "open": [
-    {
-     "text": "Commit the new mask, its builder changes and spec files to the mask repository",
-     "waits": "user"
-    },
-    {
-     "text": "Optional: paired round-vs-square table in LED.html and an r2n x r2p grid view in iv.html, offered by the Laser Diode + LED session",
-     "waits": "user"
-    }
-   ],
-   "next": "Commit the mask once the user approves, then hand the GDS to the mask shop",
-   "color": "blue"
-  },
-  {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 01:49",
+   "updated": "2026-12-04 12:57",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
    "done": [
+    {
+     "time": "2026-12-04 12:57",
+     "item": "Timed tasks tab now shows each task's last run (ok / failed / not run yet) and its latest output: prompts logged per day over the last week, the weekly report's theme and question counts, and the day's top questions; only counts and already-public questions are shown; Codex-checked"
+    },
     {
      "time": "2026-12-04 01:49",
      "item": "Dashboard: tab bar and heading now sit at exactly the same height on every page (the board's own card-menu styling was pushing them down); twelve more styles (Paper notebook, E-ink, Nordic minimal, Risograph print, Memphis, Magazine cover, Oscilloscope, Lab notebook, Data terminal, Neumorphic, Pastel cards, Aurora), eighteen in all, each in light and dark; checked by screenshots (Codex unavailable, skipped at the user's request)"
@@ -503,8 +448,67 @@
      "waits": "user"
     }
    ],
-   "next": "Prune or tune the dashboard styles once the user has tried them.",
+   "next": "Decide with the user on a per-session daily TL;DR for the board.",
    "color": "orange"
+  },
+  {
+   "session": "Mask Design",
+   "project": "fastLEDtestv2 photomask: square / round LED and short laser-diode test structures",
+   "updated": "2026-12-04 12:45",
+   "status": "waiting-on-user",
+   "conclusion": "Designed the fastLEDtestv2 6 x 6 mm photomask with the Laser Diode + LED session and generated the two device spec files its analyzers read (LED spec for LED.html, laser-diode spec for iv.html). The mask holds square LEDs of side 100, 200 and 300 um with r2n and r2p series plus round twins of equal emission area, a full r2n x r2p grid of 10 um-ridge, 300 um-cavity laser diodes, TLM sets, verniers and a star centre mark. LED.html was updated by the Laser Diode + LED session for square LEDs and size / perimeter / ring-offset analysis and checked against the final spec. The mask is final and waits only on being committed.",
+   "done": [
+    {
+     "time": "2026-12-04 12:43",
+     "item": "Final rebuild: folder trimmed to the mask, its preview and the two spec CSVs; LED spec confirmed in LED.html by the Laser Diode + LED session (98 LEDs, no warnings)"
+    },
+    {
+     "time": "2026-12-04 12:40",
+     "item": "Round LEDs resized to the emission area of the 200 um square (same r2n, r2p) to compare round vs square current injection; square LEDs now carry only their side in the spec"
+    },
+    {
+     "time": "2026-12-04 12:32",
+     "item": "All laser diodes set to 10 um ridge with a 5 x 6 grid of n-metal and p-metal offsets (r2n x r2p) plus baseline repeats"
+    },
+    {
+     "time": "2026-12-04 12:28",
+     "item": "LEDs limited to 100 / 200 / 300 um squares (smallest p-pad 100 um), each with a fixed baseline, an r2p series and an r2n series; circular TLM and two-n-pad laser diodes removed; star mark at the die centre"
+    },
+    {
+     "time": "2026-12-03 22:33",
+     "item": "Change request to the Laser Diode + LED session delivered and done: LED.html now handles square LEDs, p-contact current density and size / perimeter / ring-offset analysis"
+    },
+    {
+     "time": "2026-12-03 21:30",
+     "item": "First fastLEDtestv2 layout built; mask builder extended with a larger n probe pad, LED ids on the mask, per-LED r2p series and an LED spec file for the analyzer (older masks rebuild unchanged)"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Square LEDs of side 2r and round LEDs of radius r have the same perimeter-to-area ratio, so such pairs isolate corner effects; equal-area pairs isolate the current-path shape",
+     "tag": "derived here"
+    },
+    {
+     "text": "On large squares the r2p series barely changes the contact area, so a trend there is an edge effect rather than a contact-area effect",
+     "tag": "derived here"
+    },
+    {
+     "text": "With only 100-300 um squares the LED perimeter-to-area range is narrow; the laser-diode stripes carry most of the leverage for perimeter terms",
+     "tag": "derived here"
+    }
+   ],
+   "open": [
+    {
+     "text": "Commit the new mask, its builder changes and spec files to the mask repository",
+     "waits": "user"
+    },
+    {
+     "text": "Optional: paired round-vs-square table in LED.html and an r2n x r2p grid view in iv.html, offered by the Laser Diode + LED session",
+     "waits": "user"
+    }
+   ],
+   "next": "Commit the mask once the user approves, then hand the GDS to the mask shop",
+   "color": "blue"
   },
   {
    "session": "Obsidian Build",
@@ -1061,8 +1065,53 @@
    "at": "02:00",
    "status": "active",
    "what": "Logs every prompt given to any Claude session into the day's diary page, synced to Drive. Plain script, no AI; catches up after sleep.",
+   "output": "diary",
    "next": "2026-12-05 02:00",
-   "n": 1
+   "n": 1,
+   "last": {
+    "time": "2026-12-04 12:23",
+    "state": "ok"
+   },
+   "latest": {
+    "summary": "2026-12-04: 18 prompts logged across 6 sessions",
+    "days": [
+     {
+      "day": "2026-11-25",
+      "entries": 3,
+      "sessions": 2
+     },
+     {
+      "day": "2026-11-26",
+      "entries": 8,
+      "sessions": 2
+     },
+     {
+      "day": "2026-11-30",
+      "entries": 17,
+      "sessions": 2
+     },
+     {
+      "day": "2026-12-01",
+      "entries": 66,
+      "sessions": 9
+     },
+     {
+      "day": "2026-12-02",
+      "entries": 92,
+      "sessions": 13
+     },
+     {
+      "day": "2026-12-03",
+      "entries": 13,
+      "sessions": 3
+     },
+     {
+      "day": "2026-12-04",
+      "entries": 18,
+      "sessions": 6
+     }
+    ]
+   }
   },
   {
    "name": "Weekly research report",
@@ -1072,8 +1121,16 @@
    "at": "23:00",
    "status": "active",
    "what": "Unattended Claude run that writes the Codex-verified research report for the week (Mon-Sun) and copies it to the diary's weekly folder.",
+   "output": "weekly",
    "next": "2026-12-06 23:00",
-   "n": 2
+   "n": 2,
+   "last": {
+    "time": "",
+    "state": "not run on schedule yet"
+   },
+   "latest": {
+    "summary": "Week of 2026-11-23: 6 themes, 25 questions answered (the report itself stays in the private diary)"
+   }
   },
   {
    "name": "Daily question batch",
@@ -1082,8 +1139,22 @@
    "at": "00:00",
    "status": "active",
    "what": "Unattended Claude run that writes the day's study questions across all sessions for the dashboard's questions page, checked against the public-page rules; catches up after sleep. Pushed on the next Github Manager pass.",
+   "output": "questions",
    "next": "2026-12-05 00:00",
-   "n": 3
+   "n": 3,
+   "last": {
+    "time": "",
+    "state": "not run on schedule yet"
+   },
+   "latest": {
+    "summary": "2026-12-04: 6 ranked questions, 8 more",
+    "items": [
+     "The long-pulse and DC fit values still look odd after clamp detection: is it self-heating, the fit-window choice, or a real change in the device?",
+     "With the batch TLM page ready, is there any current range in which p-TLM values on this wafer can be reported, given the leaky junction under the pads?",
+     "If a visible peak shows up in UV-C spectra, is it real emission or second-order diffraction from the grating, and what quick test settles it?"
+    ],
+    "link": "questions.html"
+   }
   }
  ]
 }
