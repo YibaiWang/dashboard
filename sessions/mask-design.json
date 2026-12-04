@@ -1,21 +1,60 @@
 {
   "session": "Mask Design",
   "project": "fastLEDtestv2 photomask: square / round LED and short laser-diode test structures",
-  "updated": "2026-12-04 12:45",
+  "updated": "2026-12-04 22:10",
   "status": "waiting-on-user",
-  "conclusion": "Designed the fastLEDtestv2 6 x 6 mm photomask with the Laser Diode + LED session and generated the two device spec files its analyzers read (LED spec for LED.html, laser-diode spec for iv.html). The mask holds square LEDs of side 100, 200 and 300 um with r2n and r2p series plus round twins of equal emission area, a full r2n x r2p grid of 10 um-ridge, 300 um-cavity laser diodes, TLM sets, verniers and a star centre mark. LED.html was updated by the Laser Diode + LED session for square LEDs and size / perimeter / ring-offset analysis and checked against the final spec. The mask is final and waits only on being committed.",
+  "conclusion": "Designed the fastLEDtestv2 6 x 6 mm photomask with the Laser Diode + LED session and generated the two device spec files its analyzers read (LED spec for LED.html, laser-diode spec for iv.html). The mask holds square LEDs of side 100, 200 and 300 um with r2n and r2p series plus round twins of equal emission area, a full r2n x r2p grid of 10 um-ridge, 300 um-cavity laser diodes, three TLM sets (top left, top right, bottom centre), verniers and a star centre mark. LED.html was updated by the Laser Diode + LED session for square LEDs and size / perimeter / ring-offset analysis and checked against the final spec. The mask is final and waits only on being committed.",
   "done": [
-    {"time": "2026-12-04 12:43", "item": "Final rebuild: folder trimmed to the mask, its preview and the two spec CSVs; LED spec confirmed in LED.html by the Laser Diode + LED session (98 LEDs, no warnings)"},
-    {"time": "2026-12-04 12:40", "item": "Round LEDs resized to the emission area of the 200 um square (same r2n, r2p) to compare round vs square current injection; square LEDs now carry only their side in the spec"},
-    {"time": "2026-12-04 12:32", "item": "All laser diodes set to 10 um ridge with a 5 x 6 grid of n-metal and p-metal offsets (r2n x r2p) plus baseline repeats"},
-    {"time": "2026-12-04 12:28", "item": "LEDs limited to 100 / 200 / 300 um squares (smallest p-pad 100 um), each with a fixed baseline, an r2p series and an r2n series; circular TLM and two-n-pad laser diodes removed; star mark at the die centre"},
-    {"time": "2026-12-03 22:33", "item": "Change request to the Laser Diode + LED session delivered and done: LED.html now handles square LEDs, p-contact current density and size / perimeter / ring-offset analysis"},
-    {"time": "2026-12-03 21:30", "item": "First fastLEDtestv2 layout built; mask builder extended with a larger n probe pad, LED ids on the mask, per-LED r2p series and an LED spec file for the analyzer (older masks rebuild unchanged)"}
+    {
+      "time": "2026-12-04 22:08",
+      "item": "Rebuilt with the final laser-diode grid: r2n 2-7 um (integer series) x r2p 1, 1.5, 2, 2.5, 3 um plus four baseline repeats (34 laser diodes); both spec files current"
+    },
+    {
+      "time": "2026-12-04 21:55",
+      "item": "Mask README on GitHub with the device tables and a list of what the mask can tell you (r2p / r2n, round vs square at equal area, area vs perimeter, scatter, die uniformity, contacts, Kelvin probing, LD vs LED, alignment yield, self-heating)"
+    },
+    {
+      "time": "2026-12-04 21:30",
+      "item": "Third TLM set added at the die centre of the bottom LED band; the round and 300 um LEDs beside it moved outward, ids unchanged"
+    },
+    {
+      "time": "2026-12-04 12:43",
+      "item": "Final rebuild: folder trimmed to the mask, its preview and the two spec CSVs; LED spec confirmed in LED.html by the Laser Diode + LED session (98 LEDs, no warnings)"
+    },
+    {
+      "time": "2026-12-04 12:40",
+      "item": "Round LEDs resized to the emission area of the 200 um square (same r2n, r2p) to compare round vs square current injection; square LEDs now carry only their side in the spec"
+    },
+    {
+      "time": "2026-12-04 12:32",
+      "item": "All laser diodes set to 10 um ridge with a 5 x 6 grid of n-metal and p-metal offsets (r2n x r2p) plus baseline repeats"
+    },
+    {
+      "time": "2026-12-04 12:28",
+      "item": "LEDs limited to 100 / 200 / 300 um squares (smallest p-pad 100 um), each with a fixed baseline, an r2p series and an r2n series; circular TLM and two-n-pad laser diodes removed; star mark at the die centre"
+    },
+    {
+      "time": "2026-12-03 22:33",
+      "item": "Change request to the Laser Diode + LED session delivered and done: LED.html now handles square LEDs, p-contact current density and size / perimeter / ring-offset analysis"
+    },
+    {
+      "time": "2026-12-03 21:30",
+      "item": "First fastLEDtestv2 layout built; mask builder extended with a larger n probe pad, LED ids on the mask, per-LED r2p series and an LED spec file for the analyzer (older masks rebuild unchanged)"
+    }
   ],
   "findings": [
-    {"text": "Square LEDs of side 2r and round LEDs of radius r have the same perimeter-to-area ratio, so such pairs isolate corner effects; equal-area pairs isolate the current-path shape", "tag": "derived here"},
-    {"text": "On large squares the r2p series barely changes the contact area, so a trend there is an edge effect rather than a contact-area effect", "tag": "derived here"},
-    {"text": "With only 100-300 um squares the LED perimeter-to-area range is narrow; the laser-diode stripes carry most of the leverage for perimeter terms", "tag": "derived here"}
+    {
+      "text": "Square LEDs of side 2r and round LEDs of radius r have the same perimeter-to-area ratio, so such pairs isolate corner effects; equal-area pairs isolate the current-path shape",
+      "tag": "derived here"
+    },
+    {
+      "text": "On large squares the r2p series barely changes the contact area, so a trend there is an edge effect rather than a contact-area effect",
+      "tag": "derived here"
+    },
+    {
+      "text": "With only 100-300 um squares the LED perimeter-to-area range is narrow; the laser-diode stripes carry most of the leverage for perimeter terms",
+      "tag": "derived here"
+    }
   ],
   "open": [
     "Commit the new mask, its builder changes and spec files to the mask repository (user)",
