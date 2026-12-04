@@ -1,10 +1,26 @@
 {
   "session": "Writing",
   "project": "Emails, daily updates and small analyzer requests",
-  "updated": "2026-12-02 15:11",
+  "updated": "2026-12-04 16:48",
   "status": "active",
   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
   "done": [
+    {
+      "time": "2026-12-04 16:48",
+      "item": "Draft asking a lab mate to shift a Saturday tool reservation (unsent draft)"
+    },
+    {
+      "time": "2026-12-04 00:55",
+      "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
+    },
+    {
+      "time": "2026-12-04 00:40",
+      "item": "Daily update for 12/03 added to the same unsent reply draft"
+    },
+    {
+      "time": "2026-12-03 09:09",
+      "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
+    },
     {
       "time": "2026-12-02 15:11",
       "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"

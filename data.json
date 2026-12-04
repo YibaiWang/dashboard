@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 16:45",
+ "built": "2026-12-04 16:49",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 16:48",
+   "session": "Writing",
+   "item": "Draft asking a lab mate to shift a Saturday tool reservation (unsent draft)",
+   "color": "cyan"
+  },
   {
    "time": "2026-12-04 16:45",
    "session": "Literature Reading",
@@ -201,6 +207,18 @@
    "color": "orange"
   },
   {
+   "time": "2026-12-04 00:55",
+   "session": "Writing",
+   "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)",
+   "color": "cyan"
+  },
+  {
+   "time": "2026-12-04 00:40",
+   "session": "Writing",
+   "item": "Daily update for 12/03 added to the same unsent reply draft",
+   "color": "cyan"
+  },
+  {
    "time": "2026-12-03 22:33",
    "session": "Laser Diode + LED",
    "item": "LED analyzer updated for the new square-LED test mask: geometry from the mask spec (square and round devices), optional current density on the p-contact area, shape-aware tables and exports, left/right die halves, old and new masks loaded side by side, and a new size/perimeter and ring-offset figure (area vs perimeter current, series resistance vs size); checked against the previous version on real data, against synthetic devices with known values, and reviewed by Codex",
@@ -241,6 +259,12 @@
    "session": "Laser Diode + LED",
    "item": "New TLM batch page: one folder of samples (with or without versions) → TLM values of every data set at one chosen current, same analysis as the TLM analyzer; independently re-computed and confirmed by Codex",
    "color": "green"
+  },
+  {
+   "time": "2026-12-03 09:09",
+   "session": "Writing",
+   "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread",
+   "color": "cyan"
   },
   {
    "time": "2026-12-02 15:55",
@@ -337,33 +361,67 @@
    "session": "Literature Reading",
    "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page",
    "color": "yellow"
-  },
-  {
-   "time": "2026-12-02 13:57",
-   "session": "Project Manager",
-   "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job",
-   "color": "orange"
-  },
-  {
-   "time": "2026-12-02 13:20",
-   "session": "Writing",
-   "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for",
-   "color": "cyan"
-  },
-  {
-   "time": "2026-12-02 13:04",
-   "session": "Project Manager",
-   "item": "Dashboard made public on GitHub Pages and checked live",
-   "color": "orange"
-  },
-  {
-   "time": "2026-12-02 12:50",
-   "session": "Writing",
-   "item": "Draft asking facility staff to transfer a laser-writer booking",
-   "color": "cyan"
   }
  ],
  "sessions": [
+  {
+   "session": "Writing",
+   "project": "Emails, daily updates and small analyzer requests",
+   "updated": "2026-12-04 16:48",
+   "status": "active",
+   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
+   "done": [
+    {
+     "time": "2026-12-04 16:48",
+     "item": "Draft asking a lab mate to shift a Saturday tool reservation (unsent draft)"
+    },
+    {
+     "time": "2026-12-04 00:55",
+     "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
+    },
+    {
+     "time": "2026-12-04 00:40",
+     "item": "Daily update for 12/03 added to the same unsent reply draft"
+    },
+    {
+     "time": "2026-12-03 09:09",
+     "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
+    },
+    {
+     "time": "2026-12-02 15:11",
+     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
+    },
+    {
+     "time": "2026-12-02 13:59",
+     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
+    },
+    {
+     "time": "2026-12-02 13:20",
+     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
+    },
+    {
+     "time": "2026-12-02 12:50",
+     "item": "Draft asking facility staff to transfer a laser-writer booking"
+    },
+    {
+     "time": "2026-12-02 00:20",
+     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
+    },
+    {
+     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
+     "time": "2026-12-01"
+    }
+   ],
+   "findings": [],
+   "open": [],
+   "next": "Draft the next daily update or email when asked.",
+   "color": "cyan",
+   "files": []
+  },
   {
    "session": "Literature Reading",
    "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
@@ -1259,48 +1317,6 @@
      "group": "Analyzers"
     }
    ]
-  },
-  {
-   "session": "Writing",
-   "project": "Emails, daily updates and small analyzer requests",
-   "updated": "2026-12-02 15:11",
-   "status": "active",
-   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
-   "done": [
-    {
-     "time": "2026-12-02 15:11",
-     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
-    },
-    {
-     "time": "2026-12-02 13:59",
-     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
-    },
-    {
-     "time": "2026-12-02 13:20",
-     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
-    },
-    {
-     "time": "2026-12-02 12:50",
-     "item": "Draft asking facility staff to transfer a laser-writer booking"
-    },
-    {
-     "time": "2026-12-02 00:20",
-     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
-    },
-    {
-     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
-     "time": "2026-12-01"
-    }
-   ],
-   "findings": [],
-   "open": [],
-   "next": "Draft the next daily update or email when asked.",
-   "color": "cyan",
-   "files": []
   }
  ],
  "rules": [
