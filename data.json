@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04 16:02",
+ "built": "2026-12-04 16:03",
  "tz": "CT",
  "recent": [
   {
@@ -177,18 +177,6 @@
    "color": "orange"
   },
   {
-   "time": "2026-12-04 00:55",
-   "session": "Writing",
-   "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)",
-   "color": "cyan"
-  },
-  {
-   "time": "2026-12-04 00:40",
-   "session": "Writing",
-   "item": "Daily update for 12/03 added to the same unsent reply draft",
-   "color": "cyan"
-  },
-  {
    "time": "2026-12-03 22:33",
    "session": "Laser Diode + LED",
    "item": "LED analyzer updated for the new square-LED test mask: geometry from the mask spec (square and round devices), optional current density on the p-contact area, shape-aware tables and exports, left/right die halves, old and new masks loaded side by side, and a new size/perimeter and ring-offset figure (area vs perimeter current, series resistance vs size); checked against the previous version on real data, against synthetic devices with known values, and reviewed by Codex",
@@ -229,12 +217,6 @@
    "session": "Laser Diode + LED",
    "item": "New TLM batch page: one folder of samples (with or without versions) → TLM values of every data set at one chosen current, same analysis as the TLM analyzer; independently re-computed and confirmed by Codex",
    "color": "green"
-  },
-  {
-   "time": "2026-12-03 09:09",
-   "session": "Writing",
-   "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread",
-   "color": "cyan"
   },
   {
    "time": "2026-12-02 15:55",
@@ -361,6 +343,24 @@
    "session": "Project Manager",
    "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes",
    "color": "orange"
+  },
+  {
+   "time": "2026-12-02 00:20",
+   "session": "Writing",
+   "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft",
+   "color": "cyan"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "读博日记 + daily update",
+   "item": "Nightly diary run up to date",
+   "color": "pink"
+  },
+  {
+   "time": "2026-12-02",
+   "session": "Literature Reading",
+   "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML",
+   "color": "yellow"
   }
  ],
  "sessions": [
@@ -1193,22 +1193,10 @@
   {
    "session": "Writing",
    "project": "Emails, daily updates and small analyzer requests",
-   "updated": "2026-12-04 00:55",
+   "updated": "2026-12-02 15:11",
    "status": "active",
    "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
    "done": [
-    {
-     "time": "2026-12-04 00:55",
-     "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
-    },
-    {
-     "time": "2026-12-04 00:40",
-     "item": "Daily update for 12/03 added to the same unsent reply draft"
-    },
-    {
-     "time": "2026-12-03 09:09",
-     "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
-    },
     {
      "time": "2026-12-02 15:11",
      "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"

@@ -1,20 +1,24 @@
 {
   "session": "Mask Design",
   "project": "fastLEDtestv2 photomask: square / round LED and short laser-diode test structures",
-  "updated": "2026-12-04 22:10",
+  "updated": "2026-12-04 16:05",
   "status": "waiting-on-user",
-  "conclusion": "Designed the fastLEDtestv2 6 x 6 mm photomask with the Laser Diode + LED session and generated the two device spec files its analyzers read (LED spec for LED.html, laser-diode spec for iv.html). The mask holds square LEDs of side 100, 200 and 300 um with r2n and r2p series plus round twins of equal emission area, a full r2n x r2p grid of 10 um-ridge, 300 um-cavity laser diodes, three TLM sets (top left, top right, bottom centre), verniers and a star centre mark. LED.html was updated by the Laser Diode + LED session for square LEDs and size / perimeter / ring-offset analysis and checked against the final spec. The mask is final and waits only on being committed.",
+  "conclusion": "Designed the fastLEDtestv2 6 x 6 mm photomask with the Laser Diode + LED session and generated the two device spec files its analyzers read (LED spec for LED.html, laser-diode spec for iv.html). The mask holds square LEDs of side 100, 200 and 300 um with r2n and r2p series plus round twins of equal emission area, a full r2n x r2p grid of 10 um-ridge, 300 um-cavity laser diodes, three TLM sets (top left, top right, bottom centre), verniers and a star centre mark. LED.html was updated by the Laser Diode + LED session for square LEDs and size / perimeter / ring-offset analysis and checked against the final spec. The mask is final and committed.",
   "done": [
     {
-      "time": "2026-12-04 22:08",
+      "time": "2026-12-04 16:02",
+      "item": "Mask committed to the mask repository: GDS, preview, both spec files, layout script and the builder changes it needs"
+    },
+    {
+      "time": "2026-12-04 15:59",
       "item": "Rebuilt with the final laser-diode grid: r2n 2-7 um (integer series) x r2p 1, 1.5, 2, 2.5, 3 um plus four baseline repeats (34 laser diodes); both spec files current"
     },
     {
-      "time": "2026-12-04 21:55",
+      "time": "2026-12-04 15:44",
       "item": "Mask README on GitHub with the device tables and a list of what the mask can tell you (r2p / r2n, round vs square at equal area, area vs perimeter, scatter, die uniformity, contacts, Kelvin probing, LD vs LED, alignment yield, self-heating)"
     },
     {
-      "time": "2026-12-04 21:30",
+      "time": "2026-12-04 13:32",
       "item": "Third TLM set added at the die centre of the bottom LED band; the round and 300 um LEDs beside it moved outward, ids unchanged"
     },
     {
@@ -57,8 +61,7 @@
     }
   ],
   "open": [
-    "Commit the new mask, its builder changes and spec files to the mask repository (user)",
     "Optional: paired round-vs-square table in LED.html and an r2n x r2p grid view in iv.html, offered by the Laser Diode + LED session (user)"
   ],
-  "next": "Commit the mask once the user approves, then hand the GDS to the mask shop"
+  "next": "Hand the GDS to the mask shop"
 }
