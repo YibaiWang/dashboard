@@ -1,23 +1,23 @@
 {
- "built": "2026-12-04 15:59",
+ "built": "2026-12-04 16:02",
  "tz": "CT",
  "recent": [
   {
-   "time": "2026-12-04 22:08",
+   "time": "2026-12-04 16:02",
+   "session": "Mask Design",
+   "item": "Mask committed to the mask repository: GDS, preview, both spec files, layout script and the builder changes it needs",
+   "color": "blue"
+  },
+  {
+   "time": "2026-12-04 16:01",
+   "session": "Project Manager",
+   "item": "Dashboard: file publishing now re-checks each published copy against its own record, so a rebuild in a fresh copy can no longer keep an outdated locked file (found while checking Mask Design's new laser-diode spec, which is live and correct); Codex-checked",
+   "color": "orange"
+  },
+  {
+   "time": "2026-12-04 15:59",
    "session": "Mask Design",
    "item": "Rebuilt with the final laser-diode grid: r2n 2-7 um (integer series) x r2p 1, 1.5, 2, 2.5, 3 um plus four baseline repeats (34 laser diodes); both spec files current",
-   "color": "blue"
-  },
-  {
-   "time": "2026-12-04 21:55",
-   "session": "Mask Design",
-   "item": "Mask README on GitHub with the device tables and a list of what the mask can tell you (r2p / r2n, round vs square at equal area, area vs perimeter, scatter, die uniformity, contacts, Kelvin probing, LD vs LED, alignment yield, self-heating)",
-   "color": "blue"
-  },
-  {
-   "time": "2026-12-04 21:30",
-   "session": "Mask Design",
-   "item": "Third TLM set added at the die centre of the bottom LED band; the round and 300 um LEDs beside it moved outward, ids unchanged",
    "color": "blue"
   },
   {
@@ -39,6 +39,12 @@
    "color": "yellow"
   },
   {
+   "time": "2026-12-04 15:44",
+   "session": "Mask Design",
+   "item": "Mask README on GitHub with the device tables and a list of what the mask can tell you (r2p / r2n, round vs square at equal area, area vs perimeter, scatter, die uniformity, contacts, Kelvin probing, LD vs LED, alignment yield, self-heating)",
+   "color": "blue"
+  },
+  {
    "time": "2026-12-04 14:40",
    "session": "Literature Reading",
    "item": "Explained a B1505A note on 2-wire high-voltage SMU measurements of TLMs (built-in series resistor, its effect on sheet resistance vs contact resistivity) and wrote a beginner's guide to UV-C LED development (efficiency chain, doping, polarization, contacts, history), Codex-verified in two rounds",
@@ -55,6 +61,12 @@
    "session": "Project Manager",
    "item": "Dashboard: the PhD diary task now shows the daily research TL;DR (research questions and themes per day, counts only) and its locked TL;DR pages; the old question logs are off the page, at the diary session's request; Codex-checked",
    "color": "orange"
+  },
+  {
+   "time": "2026-12-04 13:32",
+   "session": "Mask Design",
+   "item": "Third TLM set added at the die centre of the bottom LED band; the round and 300 um LEDs beside it moved outward, ids unchanged",
+   "color": "blue"
   },
   {
    "time": "2026-12-04 13:30",
@@ -165,6 +177,18 @@
    "color": "orange"
   },
   {
+   "time": "2026-12-04 00:55",
+   "session": "Writing",
+   "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)",
+   "color": "cyan"
+  },
+  {
+   "time": "2026-12-04 00:40",
+   "session": "Writing",
+   "item": "Daily update for 12/03 added to the same unsent reply draft",
+   "color": "cyan"
+  },
+  {
    "time": "2026-12-03 22:33",
    "session": "Laser Diode + LED",
    "item": "LED analyzer updated for the new square-LED test mask: geometry from the mask spec (square and round devices), optional current density on the p-contact area, shape-aware tables and exports, left/right die halves, old and new masks loaded side by side, and a new size/perimeter and ring-offset figure (area vs perimeter current, series resistance vs size); checked against the previous version on real data, against synthetic devices with known values, and reviewed by Codex",
@@ -205,6 +229,12 @@
    "session": "Laser Diode + LED",
    "item": "New TLM batch page: one folder of samples (with or without versions) → TLM values of every data set at one chosen current, same analysis as the TLM analyzer; independently re-computed and confirmed by Codex",
    "color": "green"
+  },
+  {
+   "time": "2026-12-03 09:09",
+   "session": "Writing",
+   "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread",
+   "color": "cyan"
   },
   {
    "time": "2026-12-02 15:55",
@@ -331,56 +361,30 @@
    "session": "Project Manager",
    "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes",
    "color": "orange"
-  },
-  {
-   "time": "2026-12-02 00:20",
-   "session": "Writing",
-   "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft",
-   "color": "cyan"
-  },
-  {
-   "time": "2026-12-02",
-   "session": "读博日记 + daily update",
-   "item": "Nightly diary run up to date",
-   "color": "pink"
-  },
-  {
-   "time": "2026-12-02",
-   "session": "Literature Reading",
-   "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML",
-   "color": "yellow"
-  },
-  {
-   "time": "2026-12-02",
-   "session": "Literature Reading",
-   "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map",
-   "color": "yellow"
-  },
-  {
-   "time": "2026-12-02",
-   "session": "Literature Reading",
-   "item": "Session handoff written (rules, skills, finished topics, open items)",
-   "color": "yellow"
   }
  ],
  "sessions": [
   {
    "session": "Mask Design",
    "project": "fastLEDtestv2 photomask: square / round LED and short laser-diode test structures",
-   "updated": "2026-12-04 22:10",
+   "updated": "2026-12-04 16:05",
    "status": "waiting-on-user",
-   "conclusion": "Designed the fastLEDtestv2 6 x 6 mm photomask with the Laser Diode + LED session and generated the two device spec files its analyzers read (LED spec for LED.html, laser-diode spec for iv.html). The mask holds square LEDs of side 100, 200 and 300 um with r2n and r2p series plus round twins of equal emission area, a full r2n x r2p grid of 10 um-ridge, 300 um-cavity laser diodes, three TLM sets (top left, top right, bottom centre), verniers and a star centre mark. LED.html was updated by the Laser Diode + LED session for square LEDs and size / perimeter / ring-offset analysis and checked against the final spec. The mask is final and waits only on being committed.",
+   "conclusion": "Designed the fastLEDtestv2 6 x 6 mm photomask with the Laser Diode + LED session and generated the two device spec files its analyzers read (LED spec for LED.html, laser-diode spec for iv.html). The mask holds square LEDs of side 100, 200 and 300 um with r2n and r2p series plus round twins of equal emission area, a full r2n x r2p grid of 10 um-ridge, 300 um-cavity laser diodes, three TLM sets (top left, top right, bottom centre), verniers and a star centre mark. LED.html was updated by the Laser Diode + LED session for square LEDs and size / perimeter / ring-offset analysis and checked against the final spec. The mask is final and committed.",
    "done": [
     {
-     "time": "2026-12-04 22:08",
+     "time": "2026-12-04 16:02",
+     "item": "Mask committed to the mask repository: GDS, preview, both spec files, layout script and the builder changes it needs"
+    },
+    {
+     "time": "2026-12-04 15:59",
      "item": "Rebuilt with the final laser-diode grid: r2n 2-7 um (integer series) x r2p 1, 1.5, 2, 2.5, 3 um plus four baseline repeats (34 laser diodes); both spec files current"
     },
     {
-     "time": "2026-12-04 21:55",
+     "time": "2026-12-04 15:44",
      "item": "Mask README on GitHub with the device tables and a list of what the mask can tell you (r2p / r2n, round vs square at equal area, area vs perimeter, scatter, die uniformity, contacts, Kelvin probing, LD vs LED, alignment yield, self-heating)"
     },
     {
-     "time": "2026-12-04 21:30",
+     "time": "2026-12-04 13:32",
      "item": "Third TLM set added at the die centre of the bottom LED band; the round and 300 um LEDs beside it moved outward, ids unchanged"
     },
     {
@@ -424,15 +428,11 @@
    ],
    "open": [
     {
-     "text": "Commit the new mask, its builder changes and spec files to the mask repository",
-     "waits": "user"
-    },
-    {
      "text": "Optional: paired round-vs-square table in LED.html and an r2n x r2p grid view in iv.html, offered by the Laser Diode + LED session",
      "waits": "user"
     }
    ],
-   "next": "Commit the mask once the user approves, then hand the GDS to the mask shop",
+   "next": "Hand the GDS to the mask shop",
    "color": "blue",
    "files": [
     {
@@ -463,6 +463,111 @@
      "group": "Specs"
     }
    ]
+  },
+  {
+   "session": "Project Manager",
+   "project": "Workspace management and the Codex-workers kit",
+   "updated": "2026-12-04 16:01",
+   "status": "active",
+   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
+   "done": [
+    {
+     "time": "2026-12-04 16:01",
+     "item": "Dashboard: file publishing now re-checks each published copy against its own record, so a rebuild in a fresh copy can no longer keep an outdated locked file (found while checking Mask Design's new laser-diode spec, which is live and correct); Codex-checked"
+    },
+    {
+     "time": "2026-12-04 13:44",
+     "item": "Dashboard: the PhD diary task now shows the daily research TL;DR (research questions and themes per day, counts only) and its locked TL;DR pages; the old question logs are off the page, at the diary session's request; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 13:30",
+     "item": "Dashboard: the five Literature Reading mindmaps are now locked (encrypted, open with the user's passphrase); research answers stay public"
+    },
+    {
+     "time": "2026-12-04 13:17",
+     "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice"
+    },
+    {
+     "time": "2026-12-04 12:57",
+     "item": "Timed tasks tab now shows each task's last run (ok / failed / not run yet) and its latest output: prompts logged per day over the last week, the weekly report's theme and question counts, and the day's top questions; only counts and already-public questions are shown; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:49",
+     "item": "Dashboard: tab bar and heading now sit at exactly the same height on every page (the board's own card-menu styling was pushing them down); twelve more styles (Paper notebook, E-ink, Nordic minimal, Risograph print, Memphis, Magazine cover, Oscilloscope, Lab notebook, Data terminal, Neumorphic, Pastel cards, Aurora), eighteen in all, each in light and dark; checked by screenshots (Codex unavailable, skipped at the user's request)"
+    },
+    {
+     "time": "2026-12-04 01:41",
+     "item": "Dashboard: Blueprint style removed at the user's request (six styles left; a saved Blueprint choice falls back to the default Board look)"
+    },
+    {
+     "time": "2026-12-04 01:38",
+     "item": "Dashboard: one tab bar and Display menu on every page (board, learning map, today's questions), so the chosen style, width and tabs stay the same when switching pages; three more styles (Blueprint, Journal, Glass), seven in all; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:25",
+     "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:13",
+     "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 00:59",
+     "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
+    },
+    {
+     "time": "2026-12-02 15:28",
+     "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
+    },
+    {
+     "time": "2026-12-02 14:09",
+     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
+    },
+    {
+     "time": "2026-12-02 13:57",
+     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
+    },
+    {
+     "time": "2026-12-02",
+     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
+    },
+    {
+     "time": "2026-12-02 13:04",
+     "item": "Dashboard made public on GitHub Pages and checked live"
+    },
+    {
+     "time": "2026-12-02 12:34",
+     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
+    },
+    {
+     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Workspace rule added: git and GitHub writes only through the Github Manager session",
+     "time": "2026-11-21"
+    }
+   ],
+   "findings": [
+    {
+     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
+     "tag": "my data"
+    }
+   ],
+   "open": [
+    {
+     "text": "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog)",
+     "waits": "user"
+    }
+   ],
+   "next": "Other sessions can list their own output files for their cards (public or locked).",
+   "today": "Built the Today tab, 24 h TL;DR strips and readable output files (public + passphrase-locked).",
+   "color": "orange",
+   "files": []
   },
   {
    "session": "Literature Reading",
@@ -842,107 +947,6 @@
    "files": []
   },
   {
-   "session": "Project Manager",
-   "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 13:44",
-   "status": "active",
-   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
-   "done": [
-    {
-     "time": "2026-12-04 13:44",
-     "item": "Dashboard: the PhD diary task now shows the daily research TL;DR (research questions and themes per day, counts only) and its locked TL;DR pages; the old question logs are off the page, at the diary session's request; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 13:30",
-     "item": "Dashboard: the five Literature Reading mindmaps are now locked (encrypted, open with the user's passphrase); research answers stay public"
-    },
-    {
-     "time": "2026-12-04 13:17",
-     "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice"
-    },
-    {
-     "time": "2026-12-04 12:57",
-     "item": "Timed tasks tab now shows each task's last run (ok / failed / not run yet) and its latest output: prompts logged per day over the last week, the weekly report's theme and question counts, and the day's top questions; only counts and already-public questions are shown; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 01:49",
-     "item": "Dashboard: tab bar and heading now sit at exactly the same height on every page (the board's own card-menu styling was pushing them down); twelve more styles (Paper notebook, E-ink, Nordic minimal, Risograph print, Memphis, Magazine cover, Oscilloscope, Lab notebook, Data terminal, Neumorphic, Pastel cards, Aurora), eighteen in all, each in light and dark; checked by screenshots (Codex unavailable, skipped at the user's request)"
-    },
-    {
-     "time": "2026-12-04 01:41",
-     "item": "Dashboard: Blueprint style removed at the user's request (six styles left; a saved Blueprint choice falls back to the default Board look)"
-    },
-    {
-     "time": "2026-12-04 01:38",
-     "item": "Dashboard: one tab bar and Display menu on every page (board, learning map, today's questions), so the chosen style, width and tabs stay the same when switching pages; three more styles (Blueprint, Journal, Glass), seven in all; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 01:25",
-     "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 01:13",
-     "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 00:59",
-     "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
-    },
-    {
-     "time": "2026-12-02 15:28",
-     "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
-    },
-    {
-     "time": "2026-12-02 14:09",
-     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
-    },
-    {
-     "time": "2026-12-02 13:57",
-     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
-    },
-    {
-     "time": "2026-12-02",
-     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
-    },
-    {
-     "time": "2026-12-02 13:04",
-     "item": "Dashboard made public on GitHub Pages and checked live"
-    },
-    {
-     "time": "2026-12-02 12:34",
-     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
-    },
-    {
-     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Workspace rule added: git and GitHub writes only through the Github Manager session",
-     "time": "2026-11-21"
-    }
-   ],
-   "findings": [
-    {
-     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
-     "tag": "my data"
-    }
-   ],
-   "open": [
-    {
-     "text": "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog)",
-     "waits": "user"
-    }
-   ],
-   "next": "Other sessions can list their own output files for their cards (public or locked).",
-   "today": "Built the Today tab, 24 h TL;DR strips and readable output files (public + passphrase-locked).",
-   "color": "orange",
-   "files": []
-  },
-  {
    "session": "Obsidian Build",
    "project": "PhD Mindmap (Obsidian canvas, AlGaN UV-C LED / laser diode literature)",
    "updated": "2026-12-04 01:37",
@@ -1189,10 +1193,22 @@
   {
    "session": "Writing",
    "project": "Emails, daily updates and small analyzer requests",
-   "updated": "2026-12-02 15:11",
+   "updated": "2026-12-04 00:55",
    "status": "active",
    "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
    "done": [
+    {
+     "time": "2026-12-04 00:55",
+     "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
+    },
+    {
+     "time": "2026-12-04 00:40",
+     "item": "Daily update for 12/03 added to the same unsent reply draft"
+    },
+    {
+     "time": "2026-12-03 09:09",
+     "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
+    },
     {
      "time": "2026-12-02 15:11",
      "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"

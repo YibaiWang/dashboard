@@ -73,6 +73,7 @@ class Publisher:
         if isinstance(pw, str) and len(pw) >= 12:
             self.key = self._key(pw)
         self.written = set()
+        self.srcs = {}
         # exact private strings that must never appear in a public file (Windows task names, folders, passphrase)
         self.private = [v for v in ([pw] + list((local.get("tasks") or {}).values()) +
                                     [local.get("diary_dir"), local.get("weekly_dir")]) if isinstance(v, str) and len(v) >= 6]
@@ -150,13 +151,26 @@ class Publisher:
                 self.warn.append("%s: '%s' still names a local folder after scrubbing; skipped" % (owner, title))
                 return None
         sig = hashlib.sha256(data).hexdigest() + (":L" + self.kid if locked else ":P")
-        if self.cache.get(rel) != sig or not os.path.exists(out):
+        # The cache entry holds the source signature AND the hash of the published copy, so a files/ folder taken from
+        # another checkout (e.g. a temp copy of HEAD) is never trusted unless its copy is the one this cache wrote.
+        if self.srcs.get(rel, src) != src:   # two exports would share one published name
+            self.warn.append("%s: two files map to the same name ('%s'); give them different titles; skipped" % (owner, title))
+            return None
+        self.srcs[rel] = src
+        cached = self.cache.get(rel)
+        cached = cached if isinstance(cached, str) else ""
+        ok = False
+        if cached.startswith(sig + "|") and os.path.exists(out):
+            with open(out, "rb") as fh:
+                ok = hashlib.sha256(fh.read()).hexdigest() == cached.split("|", 1)[1]
+        if not ok:
             os.makedirs(os.path.dirname(out), exist_ok=True)
+            blob = self._encrypt(data) if locked else data
             tmp = out + ".tmp"
             with open(tmp, "wb") as fh:
-                fh.write(self._encrypt(data) if locked else data)
+                fh.write(blob)
             os.replace(tmp, out)
-            self.cache[rel] = sig
+            self.cache[rel] = sig + "|" + hashlib.sha256(blob).hexdigest()
         self.written.add(rel)
         return {"title": title, "href": rel, "kind": kind, "locked": bool(locked),
                 "updated": _ct(os.path.getmtime(src)), "size": size}
