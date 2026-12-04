@@ -1,7 +1,31 @@
 {
- "built": "2026-12-04 01:49",
+ "built": "2026-12-04 12:48",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 12:43",
+   "session": "Mask Design",
+   "item": "Final rebuild: folder trimmed to the mask, its preview and the two spec CSVs; LED spec confirmed in LED.html by the Laser Diode + LED session (98 LEDs, no warnings)",
+   "color": "blue"
+  },
+  {
+   "time": "2026-12-04 12:40",
+   "session": "Mask Design",
+   "item": "Round LEDs resized to the emission area of the 200 um square (same r2n, r2p) to compare round vs square current injection; square LEDs now carry only their side in the spec",
+   "color": "blue"
+  },
+  {
+   "time": "2026-12-04 12:32",
+   "session": "Mask Design",
+   "item": "All laser diodes set to 10 um ridge with a 5 x 6 grid of n-metal and p-metal offsets (r2n x r2p) plus baseline repeats",
+   "color": "blue"
+  },
+  {
+   "time": "2026-12-04 12:28",
+   "session": "Mask Design",
+   "item": "LEDs limited to 100 / 200 / 300 um squares (smallest p-pad 100 um), each with a fixed baseline, an r2p series and an r2n series; circular TLM and two-n-pad laser diodes removed; star mark at the die centre",
+   "color": "blue"
+  },
   {
    "time": "2026-12-04 01:49",
    "session": "Project Manager",
@@ -73,6 +97,18 @@
    "session": "Laser Diode + LED",
    "item": "LED analyzer updated for the new square-LED test mask: geometry from the mask spec (square and round devices), optional current density on the p-contact area, shape-aware tables and exports, left/right die halves, old and new masks loaded side by side, and a new size/perimeter and ring-offset figure (area vs perimeter current, series resistance vs size); checked against the previous version on real data, against synthetic devices with known values, and reviewed by Codex",
    "color": "green"
+  },
+  {
+   "time": "2026-12-03 22:33",
+   "session": "Mask Design",
+   "item": "Change request to the Laser Diode + LED session delivered and done: LED.html now handles square LEDs, p-contact current density and size / perimeter / ring-offset analysis",
+   "color": "blue"
+  },
+  {
+   "time": "2026-12-03 21:30",
+   "session": "Mask Design",
+   "item": "First fastLEDtestv2 layout built; mask builder extended with a larger n probe pad, LED ids on the mask, per-LED r2p series and an LED spec file for the analyzer (older masks rebuild unchanged)",
+   "color": "blue"
   },
   {
    "time": "2026-12-03 10:54",
@@ -325,45 +361,68 @@
    "session": "Obsidian Build",
    "item": "Converted all card formulas to LaTeX (inline and display); 38 expressions render in KaTeX with no errors; Codex confirmed the math is unchanged",
    "color": "purple"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Obsidian Build",
-   "item": "Added Fabrication → Water Bonding with two papers (Masteika et al. 2014 hydrophilic wafer bonding review; Plößl 1999 wafer direct bonding)",
-   "color": "purple"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Obsidian Build",
-   "item": "Removed experiment-plan cards at the user's request; the map now holds only paper-backed topics and paper cards",
-   "color": "purple"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Obsidian Build",
-   "item": "Added Pulsed I–V Measurements papers: Reed et al. 2008 (deep-UV LED self-heating vs pulse width / duty cycle) and Xi et al. 2005 (junction temperature in deep-UV LEDs)",
-   "color": "purple"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Obsidian Build",
-   "item": "Synced the Guo & Schubert current-crowding card from the literature-review slides (keywords, L_s model, conclusions) and marked it read with ✅; citation corrected to the SPIE version",
-   "color": "purple"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Obsidian Build",
-   "item": "Deleted a duplicate TLM paper card",
-   "color": "purple"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Writing",
-   "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
-   "color": "cyan"
   }
  ],
  "sessions": [
+  {
+   "session": "Mask Design",
+   "project": "fastLEDtestv2 photomask: square / round LED and short laser-diode test structures",
+   "updated": "2026-12-04 12:45",
+   "status": "waiting-on-user",
+   "conclusion": "Designed the fastLEDtestv2 6 x 6 mm photomask with the Laser Diode + LED session and generated the two device spec files its analyzers read (LED spec for LED.html, laser-diode spec for iv.html). The mask holds square LEDs of side 100, 200 and 300 um with r2n and r2p series plus round twins of equal emission area, a full r2n x r2p grid of 10 um-ridge, 300 um-cavity laser diodes, TLM sets, verniers and a star centre mark. LED.html was updated by the Laser Diode + LED session for square LEDs and size / perimeter / ring-offset analysis and checked against the final spec. The mask is final and waits only on being committed.",
+   "done": [
+    {
+     "time": "2026-12-04 12:43",
+     "item": "Final rebuild: folder trimmed to the mask, its preview and the two spec CSVs; LED spec confirmed in LED.html by the Laser Diode + LED session (98 LEDs, no warnings)"
+    },
+    {
+     "time": "2026-12-04 12:40",
+     "item": "Round LEDs resized to the emission area of the 200 um square (same r2n, r2p) to compare round vs square current injection; square LEDs now carry only their side in the spec"
+    },
+    {
+     "time": "2026-12-04 12:32",
+     "item": "All laser diodes set to 10 um ridge with a 5 x 6 grid of n-metal and p-metal offsets (r2n x r2p) plus baseline repeats"
+    },
+    {
+     "time": "2026-12-04 12:28",
+     "item": "LEDs limited to 100 / 200 / 300 um squares (smallest p-pad 100 um), each with a fixed baseline, an r2p series and an r2n series; circular TLM and two-n-pad laser diodes removed; star mark at the die centre"
+    },
+    {
+     "time": "2026-12-03 22:33",
+     "item": "Change request to the Laser Diode + LED session delivered and done: LED.html now handles square LEDs, p-contact current density and size / perimeter / ring-offset analysis"
+    },
+    {
+     "time": "2026-12-03 21:30",
+     "item": "First fastLEDtestv2 layout built; mask builder extended with a larger n probe pad, LED ids on the mask, per-LED r2p series and an LED spec file for the analyzer (older masks rebuild unchanged)"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Square LEDs of side 2r and round LEDs of radius r have the same perimeter-to-area ratio, so such pairs isolate corner effects; equal-area pairs isolate the current-path shape",
+     "tag": "derived here"
+    },
+    {
+     "text": "On large squares the r2p series barely changes the contact area, so a trend there is an edge effect rather than a contact-area effect",
+     "tag": "derived here"
+    },
+    {
+     "text": "With only 100-300 um squares the LED perimeter-to-area range is narrow; the laser-diode stripes carry most of the leverage for perimeter terms",
+     "tag": "derived here"
+    }
+   ],
+   "open": [
+    {
+     "text": "Commit the new mask, its builder changes and spec files to the mask repository",
+     "waits": "user"
+    },
+    {
+     "text": "Optional: paired round-vs-square table in LED.html and an r2n x r2p grid view in iv.html, offered by the Laser Diode + LED session",
+     "waits": "user"
+    }
+   ],
+   "next": "Commit the mask once the user approves, then hand the GDS to the mask shop",
+   "color": "blue"
+  },
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
@@ -1002,7 +1061,7 @@
    "at": "02:00",
    "status": "active",
    "what": "Logs every prompt given to any Claude session into the day's diary page, synced to Drive. Plain script, no AI; catches up after sleep.",
-   "next": "2026-12-04 02:00",
+   "next": "2026-12-05 02:00",
    "n": 1
   },
   {
