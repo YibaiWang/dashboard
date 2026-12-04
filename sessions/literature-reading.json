@@ -1,10 +1,14 @@
 {
  "session": "Literature Reading",
  "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
- "updated": "2026-12-04 15:58",
+ "updated": "2026-12-04 16:38",
  "status": "waiting-on-user",
- "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Topics so far: current crowding, sample mounting, pulse/duty-cycle effects, junction heating, etch chemistry, spectrometer gratings, p-GaN Mg activation and TLM numbers, and now pre-metal HCl/HF surface cleaning. Latest: a constant series resistor in a 2-wire SMU path leaves the TLM slope (sheet resistance) intact but inflates contact resistivity roughly with the square of the intercept error, so subtract it carefully or measure 4-wire; plus a beginner's guide to UV-C LED development.",
+ "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Topics so far: current crowding, sample mounting, pulse/duty-cycle effects, junction heating, etch chemistry, spectrometer gratings, p-GaN Mg activation and TLM numbers, pre-metal surface cleaning, and an LED development guide. Latest: with the Mask Design session, the new test mask's contact-offset series and three LED sizes were mapped to open literature questions: how much voltage sits in the n-contact versus lateral n-AlGaN spreading, edge leakage versus device size, and self-heating.",
  "done": [
+  {
+   "time": "2026-12-04 16:38",
+   "item": "Research directions for the new LED/laser-diode test mask, agreed with the Mask Design session: each mask feature (contact-offset series, three LED sizes, round vs square, TLM sets, pulsed vs CW) mapped to a literature question and what to plot; checked by Codex against saved sources (locked on the Files page)"
+  },
   {
    "time": "2026-12-04 15:58",
    "item": "All formulas in the HVSMU answer and the LED guide are now typeset as LaTeX (KaTeX), including the diagram labels, fit values and scientific notation"
@@ -145,6 +149,8 @@
   }
  ],
  "open": [
+  "Which mask measurement comes first, and does light leave through the substrate or the top (user)",
+  "Weisbuch 2020 LED review deep read: Claude and Codex readings being reconciled (in progress)",
   "Four surface-clean deep-read reports are drafts awaiting approval (user)",
   "Four p-GaN deep-read reports are drafts awaiting approval (user)",
   "phd-reader skill changes are not committed yet (Github Manager)",
@@ -152,5 +158,5 @@
   "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices (user)",
   "Optional deeper loops for surface clean, p-GaN, etch chemistry and spectrometer gratings (user decision)"
  ],
- "next": "Get the user's review of the eight draft deep-read reports; optionally a loop e on surface cleaning."
+ "next": "Reconcile the two independent readings of the Weisbuch 2020 LED review into one agreed report; then the user's review of the draft deep reads."
 }
