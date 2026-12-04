@@ -40,7 +40,7 @@ You can also write an object: {"text": "...", "waits": "user|github|data|session
 - `"today"`: one line (max 300 characters) summarising your last 24 hours. It replaces the automatic "Last 24 h" strip
   on your card, and only while your `updated` time is within the last 24 hours.
 - Output files: list them in `local-exports/<your-card-slug>.json` (git-ignored, never published):
-  `{"files": [{"title": "...", "src": "<local file>", "locked": true, "group": "..."}]}` (or `"src_glob"` + `"last": N`).
+  `{"files": [{"title": "...", "src": "<local file>", "locked": true, "group": "..."}]}` (or `"src_glob"` + `"last": N`, newest by file time, or by file name with `"order": "name"`).
   The Files page (files.html) lists every file from all cards and timed tasks by category = `group` (a trailing
   "(locked: …)" note is dropped), so give each file a clear, shared group name (e.g. "Research answers", "Reading reports",
   "Mindmaps", "Guides and explainers", "Specs").

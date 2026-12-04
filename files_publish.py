@@ -194,7 +194,7 @@ class Publisher:
                 if isinstance(e.get("src"), str):
                     srcs = [e["src"]]
                 elif isinstance(e.get("src_glob"), str):
-                    srcs = sorted((f for f in glob.glob(e["src_glob"]) if os.path.isfile(f)), key=os.path.getmtime)[-last:]
+                    srcs = sorted((f for f in glob.glob(e["src_glob"]) if os.path.isfile(f)), key=(os.path.basename if e.get("order") == "name" else os.path.getmtime))[-last:]
             except Exception:
                 self.warn.append("%s: a file list entry could not be read" % owner)
                 srcs = []

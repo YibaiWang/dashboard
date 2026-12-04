@@ -1,5 +1,6 @@
 """Merge sessions/*.json into data.json for the dashboard. Run: python build.py
 Times are local Central time, "YYYY-MM-DD HH:MM"; older entries with only a date are accepted."""
+from html.parser import HTMLParser
 import json, glob, os, re, sys, datetime
 
 here = os.path.dirname(os.path.abspath(__file__))
@@ -241,13 +242,46 @@ DIARY_LINE = re.compile(r"^(\d+) entries across (\d+) sessions")
 
 
 # a card is an element whose class list contains exactly the token "qa" (quoted or not); themes are <h2> elements
-QA_RE = re.compile(r"""<[a-z][^>]*?\sclass\s*=\s*(?:"(?:[^"]*\s)?qa(?:\s[^"]*)?"|'(?:[^']*\s)?qa(?:\s[^']*)?'|qa(?=[\s/>]))""", re.I)
-H2_RE = re.compile(r"<h2(?=[\s>])", re.I)
-COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
+NOT_THEMES = {"built or changed", "open threads"}
+
+
+class _DayCounter(HTMLParser):
+    """Counts findings (<li class="fact">), earlier-format question cards (class "qa") and themes (<h2> headings,
+    except the two fixed end sections) with a real HTML parser: script/style text, comments, entities and odd
+    attribute values cannot inflate the counts."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.facts = self.qa = 0
+        self.heads, self._h2 = [], None
+
+    def handle_starttag(self, tag, attrs):
+        cls = next((v for k, v in attrs if k == "class" and v), "").split()
+        if tag == "li" and "fact" in cls:
+            self.facts += 1
+        if "qa" in cls:
+            self.qa += 1
+        if tag == "h2":
+            self._h2 = []
+
+    def handle_endtag(self, tag):
+        if tag == "h2" and self._h2 is not None:
+            self.heads.append(re.sub(r"\s+", " ", "".join(self._h2)).strip().lower())
+            self._h2 = None
+
+    def handle_data(self, data):
+        if self._h2 is not None:
+            self._h2.append(data)
+
+
+def _count_day(text):
+    c = _DayCounter()
+    c.feed(text)
+    c.close()
+    return (c.facts or c.qa), sum(1 for h in c.heads if h and h not in NOT_THEMES)
 
 
 def diary_output():
-    """Counts only from the daily research TL;DR pages (daily/tldr-YYYY-MM-DD.html): question cards and themes."""
+    """Counts only, from the daily summary pages (daily/tldr-YYYY-MM-DD.html): findings and themes per day."""
     days = []
     if not DIARY_DIR:
         return None
@@ -264,18 +298,18 @@ def diary_output():
             if os.path.islink(p):
                 continue
             with open(p, encoding="utf-8") as fh:
-                t = COMMENT_RE.sub("", fh.read())
-            days.insert(0, {"day": f[5:15], "entries": len(QA_RE.findall(t)), "sessions": len(H2_RE.findall(t))})
+                n, themes = _count_day(fh.read())
+            days.insert(0, {"day": f[5:15], "entries": n, "sessions": themes})
         except Exception:
             pass
     if not days:
         return None
     last = days[-1]
     if last["entries"]:
-        s = "%s: %d research question%s TL;DR'd across %d theme%s" % (last["day"], last["entries"], "" if last["entries"] == 1 else "s",
-                                                                     last["sessions"], "" if last["sessions"] == 1 else "s")
+        s = "%s: %d finding%s across %d theme%s" % (last["day"], last["entries"], "" if last["entries"] == 1 else "s",
+                                                   last["sessions"], "" if last["sessions"] == 1 else "s")
     else:
-        s = "%s: no research questions that day" % last["day"]
+        s = "%s: no research that day" % last["day"]
     return {"summary": s, "days": days}
 
 
@@ -350,9 +384,9 @@ except Exception as e:   # e.g. the cryptography package is missing: the page si
     warn.append("SKIPPED publishing files (%s); files/ is stale, do not push it" % e.__class__.__name__)
 TASK_FILES = {
     "diary": lambda: [{"title": "Research TL;DR", "src_glob": os.path.join(DIARY_DIR, "daily", "tldr-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].html"),
-                       "locked": True, "last": 7}] if DIARY_DIR else [],
+                       "locked": True, "order": "name", "last": 7}] if DIARY_DIR else [],
     "weekly": lambda: [{"title": "Weekly report", "src_glob": os.path.join(WEEKLY_DIR, "*", "research-week-*.html"),
-                        "locked": True, "last": 4}] if WEEKLY_DIR else [],
+                        "locked": True, "order": "name", "last": 4}] if WEEKLY_DIR else [],
 }
 for d in out:
     d["files"] = pub.session_files(d["_slug"]) if pub else []

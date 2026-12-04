@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 16:06",
+ "built": "2026-12-04 16:11",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 16:10",
+   "session": "Project Manager",
+   "item": "Dashboard: the PhD diary card follows the new daily-summary format (findings and themes per day, counts only, read with a proper HTML parser; older pages still counted), at the diary session's request; Codex-checked",
+   "color": "orange"
+  },
   {
    "time": "2026-12-04 16:06",
    "session": "Project Manager",
@@ -355,22 +361,20 @@
    "session": "Writing",
    "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft",
    "color": "cyan"
-  },
-  {
-   "time": "2026-12-02",
-   "session": "读博日记 + daily update",
-   "item": "Nightly diary run up to date",
-   "color": "pink"
   }
  ],
  "sessions": [
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 16:06",
+   "updated": "2026-12-04 16:10",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
    "done": [
+    {
+     "time": "2026-12-04 16:10",
+     "item": "Dashboard: the PhD diary card follows the new daily-summary format (findings and themes per day, counts only, read with a proper HTML parser; older pages still counted), at the diary session's request; Codex-checked"
+    },
     {
      "time": "2026-12-04 16:06",
      "item": "Dashboard: the four lab analyzers (LED, TLM, TLM batch, laser-diode IV) are on the Laser Diode + LED card, locked; after the passphrase each opens as a full working page (folder picking, saved settings, downloads); refreshed from the deployed copies on every build; Codex-checked"
@@ -1356,7 +1360,7 @@
     "state": "ok"
    },
    "latest": {
-    "summary": "2026-12-03: 6 research questions TL;DR'd across 3 themes",
+    "summary": "2026-12-03: 6 findings across 3 themes",
     "days": [
      {
       "day": "2026-11-24",
@@ -1385,8 +1389,8 @@
      },
      {
       "day": "2026-12-02",
-      "entries": 0,
-      "sessions": 5
+      "entries": 12,
+      "sessions": 3
      },
      {
       "day": "2026-12-03",
