@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>HCl / HF clean before ohmic metal on GaN and AlGaN</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; font-size: 11pt; line-height: 1.5; color:#1a1a1a; background:#fff; }
+h1 { font-size: 18pt; margin-bottom: 2px; } .sub { color:#666; font-size: 9.5pt; }
+h2 { font-size: 13pt; border-bottom: 1px solid #ddd; padding-bottom: 2px; margin-top: 18px; }
+.brief { background:#f6f8fa; border:1px solid #d0d7de; border-radius:5px; padding: 8px 12px; }
+.verdict { background:#f4effb; border:1px solid #b9a5dc; border-radius:5px; padding: 8px 12px; }
+.inf { color:#5a3e8e; } li { margin: 3px 0; } .src { font-size: 9pt; color:#555; }
+</style></head><body>
+<h1>HCl and HF cleans before ohmic metal on GaN / AlGaN</h1>
+<div class="sub">Research loops a → d, built from the loop notes, each verified by a Codex worker against saved sources. This summary was then checked against those notes (three Codex rounds). <span class="inf">Purple = our inference.</span></div>
+
+<h2>In brief</h2>
+<div class="brief">In King et al.'s comparison (GaN and AlN after a UV/O<sub>3</sub> test oxide; Table II AES ratios for GaN), all the acids removed the test oxide; 1:1 HCl:DI gave the lowest O/N ratio on GaN, 10:1 BHF removed the oxide on AlN best, and 10:1 HF gave the lowest C/N ratio on GaN among the wet cleans. Residual O and C remained after every tested wet clean. HCl left Cl on GaN and BHF left F on AlN, a halogen termination King et al. propose slows reoxidation [King 1998]. A 36 % HCl, 20 s dip removed Ga oxide from GaN while the XPS C 1s area stayed nearly unchanged [Shalish 2001]. <span class="inf">On high-Al n-AlGaN, the reports found suggest the acid pre-clean alone was not sufficient (Dill's no-descum lift-off controls; Douglas's planar contacts after HCl stayed non-ohmic).</span> With the acid pre-clean held fixed, lift-off contacts were Schottky without an O<sub>2</sub> descum and Ti lift-off became ohmic with it (V only leaky-Schottky); the authors attribute this to resist carbon [Dill 2025]. With the HCl dip held fixed, an RIE surface treatment lowered both ρ<sub>c</sub> and the measured surface barrier [Sarkar 2017]. BOE raised the ρ<sub>c</sub> of annealed Ti/Al/Ni/Au HEMT contacts from 1×10<sup>−4</sup> to 2×10<sup>−4</sup> Ω·cm² in 2 min [Hwang 2015]. On untreated N-face n<sup>+</sup>-GaN, a 24 h delay between the buffer etch and metal deposition gave ρ<sub>c</sub> above 10<sup>−3</sup> Ω·cm² [Hamdaoui 2024]. <span class="inf">Our reading (inference): the sources do not show that an HF dip is needed. A proposed baseline is descum + dilute HCl with prompt loading, with a short BOE/HF dip tested as one TLM split arm (n-AlGaN as the first priority; a p-GaN arm exploratory), and no HF/BOE dip while comparable Al-containing contacts are exposed.</span></div>
+
+<h2>Do we need an HF clean before ohmic metal? (inference)</h2>
+<div class="verdict inf">
+<ul>
+<li><b>n-contact on high-Al n-AlGaN (Ti/Al- or V/Al-based):</b> reasonable to try, not shown to be necessary. BHF was the best oxide remover on AlN [King 1998], and BOE or dilute HF is used next to HCl before n-AlGaN and HEMT contacts [Dill 2025; Chen 2020]. In the two fixed-acid comparisons, though [Dill 2025; Sarkar 2017], the acid was not the variable: the descum split separated ohmic from Schottky Ti lift-off [Dill 2025], and RIE gave a four-order drop in low-bias ρ<sub>c</sub> with a lower XPS surface barrier [Sarkar 2017]. One unverified preprint (Banner/Mohney, SSRN; abstract seen only in a search snippet) reports that omitting the extra surface treatments gave the lowest ρ<sub>c</sub> and HF-based treatments a higher one on AlN-rich AlGaN. So test it as a split arm rather than adopting it.</li>
+<li><b>p-contact on p-GaN / p-InGaN cap (Ni/Au):</b> no evidence here that HF is needed. The p-GaN reports used HCl:DI and BOE [Huang 2025], aqua regia [Park], or an extra (NH<sub>4</sub>)<sub>2</sub>S dip [Levchenko 2024]; none compares HF with HCl directly. A BHF dip on p-GaN cut the XPS O 1s intensity by 60 % but gave only a slight improvement in Ni/GaN current injection (Ishikawa, reviewed in [King 1998]), and HCl did not remove carbon from p-GaN [Majchrzak 2019]. In Huang's matched clean, the low ρ<sub>c</sub> came with the p-InGaN cap.</li>
+<li><b>Order on the wafer:</b> BOE damaged an annealed Ti/Al/Ni/Au contact [Hwang 2015]. By extension, avoid an HF/BOE dip while comparable Al-containing metal is exposed (e.g. a p-side clean after the n-metal is already on), and check any other exposed metal or stack for compatibility first.</li>
+<li><b>Other variables worth controlling:</b> a defined O<sub>2</sub> descum of the resist openings (carbon: [Dill 2025] on AlGaN; [Pieczulewski 2025] on β-Ga<sub>2</sub>O<sub>3</sub>), a fixed short queue time from rinse to pump-down (a test condition: no source sets a limit), and dip time/temperature (37 % HCl at 70 °C for 5 min degraded N-face GaN contacts [Hamdaoui 2024]).</li>
+</ul></div>
+
+<h2>a · What HCl and HF remove</h2>
+<ul>
+<li>GaN after a UV/O<sub>3</sub> test oxide, AES O/N; C/N: 1:1 HCl:DI 0.12; 0.23 · 10:1 HF 0.15; 0.10 · 10:1 BHF 0.23; 0.20 (as received 0.15; 0.21). HCl:DI gave the lowest O/N but significant Cl; F was not detected on GaN after the tested 10:1 HF or BHF [King 1998].</li>
+<li>On AlN, 10:1 BHF removed the UV/O<sub>3</sub> oxide best and left F (Al–F, tentatively N–F). Complete Cl desorption from GaN is given as 700–800 °C in the discussion and 600 °C in the summary; F on AlN went fully only at ~950 °C. O and C on wet-cleaned GaN were not fully removed even at 800 °C. The wet cleans (except H<sub>3</sub>PO<sub>4</sub>) did not roughen GaN beyond the initial ~10 Å rms [King 1998].</li>
+<li>36 % HCl, 20 s: surface O 25 → 8 % (AES), Ga-oxide O 1s removed; the XPS C 1s area was nearly unchanged (AES C 12 → 14 at.%, and a C–Cl component appeared): "HCl efficiently etches Ga oxide, but has only minor effect on carbon contamination species" [Shalish 2001].</li>
+<li>After RTA oxidation and a DI-only rinse, AlGaN (23 % Al, on GaN) carried almost twice the O of GaN. HCl, NaCl and NaOH/NaCl all etched the AlGaN oxide [Khir 2014]. On air-exposed, O<sub>2</sub>-plasma-initialised n-type GaN, 32 % HCl for 10 min (boiling ethyl acetate rinse) left C, O and Cl, and a ≥ 20 min 400–500 °C N<sub>2</sub> anneal removed the Cl [Auzelle 2019]. 2 % HF for 2 min lowered O and C on n-GaN, but "complete removal was not possible" [Sivasubramani 2012].</li>
+</ul>
+
+<h2>b · Effect on contacts</h2>
+<ul>
+<li>n<sup>+</sup>Al<sub>0.71</sub>Ga<sub>0.29</sub>N on AlN, every sample pre-cleaned in 10:1 BOE and HCl (1 min each):
+<ul>
+<li>lift-off contacts without descum were Schottky, which the authors attribute to resist carbon at the interface;</li>
+<li>lift-off Ti with a 2 min O<sub>2</sub> asher descum was ohmic, $\rho_c = (4.2\pm1.1)\times10^{-4}\ \Omega\,$cm²;</li>
+<li>metal-first Ti was ohmic without descum, $(7.9\pm2.0)\times10^{-4}\ \Omega\,$cm² [Dill 2025].</li>
+</ul></li>
+<li>n-Al<sub>0.7</sub>Ga<sub>0.3</sub>N on single-crystal AlN, V/Al/Ni/Au annealed 850 °C 60 s in N<sub>2</sub>, both pieces dipped in hot 1:1 HCl:H<sub>2</sub>O: a 15 nm SiCl<sub>4</sub>/Cl<sub>2</sub> RIE lowered ρ<sub>c</sub> by four orders of magnitude at low bias, and the XPS barrier fell from 1.8 to 1.3 eV [Sarkar 2017].</li>
+<li>Planar Ti/Al/Ni/Au (850 °C) on an Al<sub>0.85</sub>Ga<sub>0.15</sub>N/Al<sub>0.66</sub>Ga<sub>0.34</sub>N heterostructure: a 3 min 1:1 HCl:H<sub>2</sub>O dip gave ~10× more current at +2 V than a 10 s dip, but the contact stayed non-ohmic [Douglas, SAND2017-9872J].</li>
+<li>TLM test structures on n-Al<sub>0.65</sub>Ga<sub>0.35</sub>N from a 265 nm LED study, prepared by a two-step ICP etch, piranha, a fixed 30 s 1:1 HCl/H<sub>2</sub>O dip, V/Al/Ni/Au and a 750 °C, 30 s N<sub>2</sub> anneal: ρ<sub>c</sub> = (3.5 ± 0.5)×10<sup>−4</sup> Ω·cm² [Cho 2020].</li>
+<li>BOE on annealed Ti/Al/Ni/Au AlGaN/GaN HEMT contacts: ρ<sub>c</sub> 1×10<sup>−4</sup> → 2×10<sup>−4</sup> Ω·cm² in 2 min with R<sub>sh</sub> barely changed. From EDX/SEM, the authors infer Al and Ti etching and local Au loss from the Au–Al rings [Hwang 2015, ECS abstract 1221].</li>
+<li>p-GaN with Ni/Au/Pt annealed 500 °C for 30 min in N<sub>2</sub>+O<sub>2</sub>+H<sub>2</sub>O: ρ<sub>c</sub> was 3.3×10<sup>−4</sup> Ω·cm² after the standard clean and 0.1–0.7×10<sup>−4</sup> Ω·cm² with an extra (NH<sub>4</sub>)<sub>2</sub>S–solvent dip [Levchenko 2024]. Another group used boiling aqua regia before lithography, then warm aqua regia right before Ni/Au or Pd/Au [Park].</li>
+</ul>
+
+<h2>c · How the clean is sequenced in practice</h2>
+<ul>
+<li>p-contact test structures (28 nm p-GaN, with or without a 7 nm p-In<sub>0.07</sub>Ga<sub>0.93</sub>N cap) got nLOF lithography, HCl:DI and BOE for 15 s each, Ni/Au 15/20 nm, and 450 °C 30 s in O<sub>2</sub>. At 0.1 mA, ρ<sub>c</sub> ≈ 3.10×10<sup>−5</sup> Ω·cm² with the cap and ≈ 1.15×10<sup>−1</sup> Ω·cm² without it [Huang 2025].</li>
+<li>On β-Ga<sub>2</sub>O<sub>3</sub> (adjacent material), lift-off sample A was non-conductive, and STEM found a ~1 nm patchy carbon layer under the Ti that the authors attribute to resist residue (XPS missed it). Lift-off sample D, given 1 h of UV-ozone before metal, reached R<sub>c</sub> 0.05 Ω·mm [Pieczulewski 2025].</li>
+<li>Air-exposed p-GaN: HCl lowered O but left C. Of the treatments tested, only in-situ Ar<sup>+</sup> bombardment removed both, followed by an 800 °C anneal that desorbed excess Ga to compensate the N loss. The VBM moved from 1.2 eV to ~2.7 eV below E<sub>F</sub> after air exposure, which the authors link to adsorbed O [Majchrzak 2019].</li>
+<li>Recessed HEMT ohmics: ICP-RIE, then a dilute HF and HCl dip before depositing the recessed Ta/Al/Ta contact [Chen 2020].</li>
+</ul>
+
+<h2>d · What to measure</h2>
+<ul>
+<li>One wafer, backside N-face n<sup>+</sup>-GaN, non-alloyed Ti/Al, TLM (specific contact resistivity):
+<ul>
+<li>queue time, untreated controls: a 10 min delay between the buffer etch and metal (prose; Table 1 labels B1 "no delay") gave 2.4×10<sup>−4</sup> Ω·cm²; a 24 h delay gave &gt; 10<sup>−3</sup> Ω·cm²;</li>
+<li>37 % HCl at 70 °C: 1 min 7–8×10<sup>−5</sup> Ω·cm², 2 min 3.3×10<sup>−6</sup> Ω·cm² (the table minimum), 3 min 9×10<sup>−6</sup> Ω·cm² (the prose optimum); 5 min degraded the contacts, with hexagonal pyramids proposed as the cause;</li>
+<li>1 min dips in 37 % HCl at RT and 55 °C stayed far above the 70 °C result;</li>
+<li>no HCl effect was seen on the Ga-face (~10<sup>−4</sup> Ω·cm²) in the reported comparison, whose treatment labels conflict [Hamdaoui 2024].</li>
+</ul></li>
+<li class="inf">Proposed split (same region, per material, matched lithography, metal run and anneal):
+<ul>
+<li>arms: solvents only · a defined descum only · descum + 1:1 HCl 30 s–1 min · descum + HCl + 10:1 BOE or dilute HF 15–30 s · optionally a longer or warm HCl dip on high-Al n-AlGaN;</li>
+<li>queue endpoints: end of rinse to start of pump-down, held fixed (e.g. &lt; 10 min), plus one delayed piece (e.g. 24 h);</li>
+<li>readout: report I–V nonlinearity first, then ρ<sub>c</sub> and R<sub>sh</sub> at a stated bias/current window, with pad-to-pad spread. An R<sub>sh</sub> shift between arms may mean a layer change or fit/site variation, so check it before interpreting.</li>
+</ul></li>
+</ul>
+
+<p class="src">Sources: King et al., J. Appl. Phys. 84, 5248 (1998) · Shalish et al., J. Appl. Phys. 89 (2001) · Khir et al., Appl. Surf. Sci. (2014) · Auzelle et al., arXiv:1908.03376 · Sivasubramani et al., pss RRL 6, 22 (2012) · Dill et al., arXiv:2512.08871 · Sarkar et al., APEX 10, 071001 (2017) · Douglas et al., SAND2017-9872J · Cho et al., SST 35, 095019 (2020) · Hwang et al., ECS 228 abstract 1221 (2015) · Levchenko et al., Materials 17, 4520 (2024) · Park, Anderson, Park, MRS Internet J. Nitride Semicond. Res. · Huang et al., APL 127, 193305 (2025) · Pieczulewski et al., APL Mater. 13, 061122 (2025) · Majchrzak et al., Acta Phys. Pol. A 136, 585 (2019) · Chen, Chalmers licentiate thesis (2020) · Hamdaoui et al., Micromachines 15, 1157 (2024). Loop notes: litho-notes/surface-clean/loop-a…d/note.md.</p>
+</body></html>

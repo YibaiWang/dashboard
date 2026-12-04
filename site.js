@@ -37,6 +37,7 @@
     const onBoard = page === "board";
     const tabs = [
       ["board", onBoard ? "#board" : "index.html#board", "Board"],
+      ["today", onBoard ? "#today" : "index.html#today", "Today"],
       ["rules", onBoard ? "#rules" : "index.html#rules", "Rules"],
       ["tasks", onBoard ? "#tasks" : "index.html#tasks", "Timed tasks"],
       ["learning", "learning.html", "Learning map"],

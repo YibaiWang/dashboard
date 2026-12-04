@@ -3,3 +3,7 @@ local-paths.json
 *.tmp
 _pv*.html
 _pos.html
+# which output files each session publishes (local paths): never published
+local-exports/
+.files-cache.json
+__pycache__/

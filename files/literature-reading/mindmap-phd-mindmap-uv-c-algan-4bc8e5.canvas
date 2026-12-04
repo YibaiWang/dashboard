@@ -1,0 +1,662 @@
+{
+ "nodes": [
+  {
+   "id": "n3",
+   "type": "text",
+   "text": "## Growth",
+   "x": 620,
+   "y": 0,
+   "width": 200,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "n8",
+   "type": "text",
+   "text": "## Fabrication",
+   "x": 620,
+   "y": 100,
+   "width": 200,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "n15",
+   "type": "text",
+   "text": "## Characterization",
+   "x": 620,
+   "y": 200,
+   "width": 200,
+   "height": 60,
+   "color": "4"
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "text": "## LED / Laser Diode",
+   "x": 300,
+   "y": 100,
+   "width": 220,
+   "height": 60,
+   "color": "5"
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "text": "# Optics",
+   "x": 0,
+   "y": 100,
+   "width": 200,
+   "height": 60,
+   "color": "1"
+  },
+  {
+   "id": "cs",
+   "type": "text",
+   "text": "Current Spreading / Current Crowding",
+   "x": 920,
+   "y": 200,
+   "width": 300,
+   "height": 60,
+   "color": "6"
+  },
+  {
+   "id": "p1",
+   "type": "text",
+   "text": "***\"Lateral current transport path, a model for GaN-based light-emitting diodes: Applications to practical device designs\"***\n\n> H. Kim, S.-J. Park, and H. Hwang, Appl. Phys. Lett. 81, 1326 (2002). A resistive p-side layer pulls current back toward the p-pad; crowding moves to whichever pad has the higher sheet resistance; spreading is uniform when the two sheet resistances are equal. doi:10.1063/1.1499994",
+   "x": 1320,
+   "y": -70,
+   "width": 460,
+   "height": 280,
+   "color": "3"
+  },
+  {
+   "id": "p2",
+   "type": "text",
+   "text": "✅ ***\"Current crowding and optical saturation effects in GaInN/GaN LEDs grown on insulating substrates\"***\n\n> X. Guo, E. F. Schubert, and J. Jahns, Proc. SPIE 4278, 133 (2001). doi:10.1117/12.426843 (related journal article: X. Guo and E. F. Schubert, Appl. Phys. Lett. 78, 3337–3339 (2001), doi:10.1063/1.1372359)\n>\n> **Keywords:** current crowding, current-spreading length, mesa GaInN/GaN LED, insulating sapphire substrate, lateral current transport, optical output saturation, self-heating/duty cycle, ring-shaped mesa\n>\n> **Model:** n-layer (Kirchhoff) $\\frac{d^2V}{dx^2} = RJ$; vertical path $V = rJ + V_j$, $J = J_0\\,e^{V_j/V_T}$; $r = \\rho_c + \\rho_p t_p$ (p-contact + p-layer), $R = \\rho_n/t_n$ (n-layer sheet resistance). Forward bias, p-side drop dominates ($rJ \\gg V_T$) →\n> $$J(x) = J(0)\\,e^{-x/L_s},\\qquad L_s = \\sqrt{\\frac{r}{R}} = \\sqrt{\\frac{(\\rho_c + \\rho_p t_p)\\,t_n}{\\rho_n}}$$\n>\n> 1. Current crowds at the mesa edge nearest the n-contact; a ring-shaped mesa, whose lateral current paths are shorter than $L_s$, reduces the crowding.\n> 2. ==A thick, low-resistivity n-type layer (large $t_n/\\rho_n$, hence long $L_s$) is needed to minimize current crowding.==\n> 3. Optical output power saturates at high current, with two candidate causes: (a) carrier overflow, (b) local heating. A lower duty cycle suppresses the saturation, indicating that heating is the main cause.",
+   "x": 1320,
+   "y": 250,
+   "width": 460,
+   "height": 450,
+   "color": "3"
+  },
+  {
+   "id": "de",
+   "type": "text",
+   "text": "Diode Equation",
+   "x": 920,
+   "y": 950,
+   "width": 300,
+   "height": 60,
+   "color": "6"
+  },
+  {
+   "id": "de_log",
+   "type": "text",
+   "text": "Log + ohmic fit ($R_\\text{lin}$, $n_\\text{eff}$)",
+   "x": 1320,
+   "y": 1350,
+   "width": 300,
+   "height": 60,
+   "color": "6"
+  },
+  {
+   "id": "pd1",
+   "type": "text",
+   "text": "***\"Light-Emitting Diodes (E. F. Schubert, 2nd ed., Cambridge Univ. Press, 2006), Ch. 4\"***\n\n> $V = IR_s + \\frac{nkT}{e}\\ln\\frac{I}{I_s}$ (Eq. 4.14) and $\\frac{dV}{dI} = R_s + \\frac{nkT}{eI}$ (Eq. 4.15): a straight-line slope of V–I equals $R_s$ only where $\\frac{nkT}{eI} \\ll R_s$; at lower current it also contains the junction / barrier term. doi:10.1017/CBO9780511790546.005",
+   "x": 1820,
+   "y": 600,
+   "width": 460,
+   "height": 280,
+   "color": "3"
+  },
+  {
+   "id": "pd2",
+   "type": "text",
+   "text": "***\"Extraction of Schottky diode parameters from forward current-voltage characteristics\"***\n\n> S. K. Cheung and N. W. Cheung, Appl. Phys. Lett. 49, 85 (1986). $\\frac{dV}{d(\\ln I)} = \\frac{nkT}{q} + IR_s$ (Eq. 7): slope gives $R_s$, intercept gives $n$; fitting $V = V_0 + n\\frac{kT}{q}\\ln I + R_\\text{lin} I$ is its integrated form. doi:10.1063/1.97359",
+   "x": 1820,
+   "y": 920,
+   "width": 460,
+   "height": 280,
+   "color": "3"
+  },
+  {
+   "id": "pd3",
+   "type": "text",
+   "text": "***\"Experimental analysis and theoretical model for anomalously high ideality factors (n ≫ 2.0) in AlGaN/GaN p-n junction diodes\"***\n\n> J. M. Shah, Y.-L. Li, Th. Gessmann, E. F. Schubert, J. Appl. Phys. 94, 2627 (2003). Total ideality factor of a junction in series with rectifying metal–semiconductor contacts and heterojunctions is $n = \\sum_i n_i$ (Eqs. 6–7); $n \\gg 2$ points to series barriers, not the p-n junction itself. doi:10.1063/1.1593218",
+   "x": 1820,
+   "y": 1240,
+   "width": 460,
+   "height": 280,
+   "color": "3"
+  },
+  {
+   "id": "von",
+   "type": "text",
+   "text": "$V_\\text{on}$ Determination",
+   "x": 920,
+   "y": 2090,
+   "width": 300,
+   "height": 60,
+   "color": "6"
+  },
+  {
+   "id": "pv4",
+   "type": "text",
+   "text": "***\"Light-Emitting Diodes (E. F. Schubert, 2nd ed., Cambridge Univ. Press, 2006), Ch. 4\"***\n\n> Forward voltage reported at 20 mA: Fig. 4.3 compares $V_F$ measured at 20 mA with $E_g/e$ for LEDs of different materials (III–V nitrides lie above the trend); threshold voltage $V_\\text{th} \\approx E_g/e$ (§4.1, Eq. 4.9). doi:10.1017/CBO9780511790546.005",
+   "x": 1320,
+   "y": 1980,
+   "width": 460,
+   "height": 280,
+   "color": "3"
+  },
+  {
+   "id": "pd5",
+   "type": "text",
+   "text": "***\"Exact analytical solution for current flow through diode with series resistance\"***\n\n> T. C. Banwell and A. Jayakumar, Electron. Lett. 36, 291 (2000). Closed-form I–V of a diode with series resistance via the Lambert W-function:\n> $$I = \\frac{nV_T}{R_s}\\,W\\!\\left[\\frac{I_s R_s}{nV_T}\\exp\\!\\left(\\frac{V + I_s R_s}{nV_T}\\right)\\right] - I_s$$\n> Fitting measured I–V to this exact form extracts $R_s$ together with $n$ and $I_s$. doi:10.1049/el:20000301",
+   "x": 1820,
+   "y": 1560,
+   "width": 460,
+   "height": 320,
+   "color": "3"
+  },
+  {
+   "id": "tlm",
+   "type": "text",
+   "text": "TLM (Transfer Length Method)",
+   "x": 920,
+   "y": 2500,
+   "width": 300,
+   "height": 60,
+   "color": "6"
+  },
+  {
+   "id": "pt1",
+   "type": "text",
+   "text": "***\"Models for contacts to planar devices\"***\n\n> H. H. Berger, Solid-State Electron. 15, 145 (1972). Transmission line model (TLM) for planar contacts: total resistance between pads $R_T = \\frac{R_\\text{sh}}{W}d + 2R_c$, so a plot of $R_T$ vs. pad spacing $d$ gives $R_\\text{sh}$ (slope) and $2R_c$ (intercept); current enters the contact within the transfer length $L_T$, with\n> $$L_T = \\sqrt{\\frac{\\rho_c}{R_\\text{sh}}},\\qquad R_c = \\frac{\\sqrt{R_\\text{sh}\\,\\rho_c}}{W}\\coth\\frac{l}{L_T}$$\n> doi:10.1016/0038-1101(72)90048-2",
+   "x": 1320,
+   "y": 2390,
+   "width": 460,
+   "height": 320,
+   "color": "3"
+  },
+  {
+   "id": "nagoya",
+   "type": "text",
+   "text": "**Nagoya University**\n\nAlGaN-based UV-C LED and laser diode device fabrication.",
+   "x": 920,
+   "y": -120,
+   "width": 300,
+   "height": 120,
+   "color": "6"
+  },
+  {
+   "id": "ps",
+   "type": "text",
+   "text": "Pulsed I–V Measurements",
+   "x": 920,
+   "y": 4030,
+   "width": 300,
+   "height": 60,
+   "color": "6"
+  },
+  {
+   "id": "pp1",
+   "type": "text",
+   "text": "***\"Device self-heating effects in deep UV LEDs studied by systematic variation in pulsed current injection\"***\n\n> M. L. Reed, M. Wraback, A. Lunev, Y. Bilenko, X. Hu, A. Sattu, J. Deng, M. Shatalov, and R. Gaska, Phys. Status Solidi C 5, 2053–2055 (2008). 280 nm LEDs under DC and pulsed drive: output power drops as pulse width and duty cycle increase (output at saturation current, duty cycle 1 % → 50 %: 30 → 4 mW for 1 µs pulses, 10 → 3.5 mW for 100 µs pulses); at 50 % duty the output approaches DC, so self-heating matters. Half-life at 100 mA: 20 h (DC) vs 1400 h (100 µs, 1 % duty). doi:10.1002/pssc.200778402",
+   "x": 1320,
+   "y": 2950,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  },
+  {
+   "id": "pp2",
+   "type": "text",
+   "text": "***\"Junction and carrier temperature measurements in deep-ultraviolet light-emitting diodes using three different methods\"***\n\n> Y. Xi, J.-Q. Xi, Th. Gessmann, J. M. Shah, J. K. Kim, E. F. Schubert, A. J. Fischer, M. H. Crawford, K. H. A. Bogart, and A. A. Allerman, Appl. Phys. Lett. 86, 031907 (2005). Junction temperature of 295 nm AlGaN LEDs from the temperature coefficients of forward voltage and emission peak energy (carrier temperature from the high-energy spectral slope); junction temperature varies linearly with current; the forward-voltage method is the most accurate (±3 °C); thermal resistance 87.6 K/W (thermal paste on heat sink). doi:10.1063/1.1849838",
+   "x": 1320,
+   "y": 3270,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  },
+  {
+   "id": "wb",
+   "type": "text",
+   "text": "Water Bonding",
+   "x": 920,
+   "y": -460,
+   "width": 300,
+   "height": 60,
+   "color": "6"
+  },
+  {
+   "id": "wb_p1",
+   "type": "text",
+   "text": "***\"A Review of Hydrophilic Silicon Wafer Bonding\"***\n\n> V. Masteika, J. Kowal, N. St. J. Braithwaite, and T. Rogers, ECS J. Solid State Sci. Technol. 3, Q42–Q54 (2014). \"Hydrophilically activated direct wafer bonding is a technique for gluelessly attaching oxide-coated wafers together.\" Vital for many microelectronic and MEMS devices; widely used for 3D interconnected devices. doi:10.1149/2.007403jss",
+   "x": 1320,
+   "y": -720,
+   "width": 460,
+   "height": 280,
+   "color": "3"
+  },
+  {
+   "id": "wb_p2",
+   "type": "text",
+   "text": "***\"Wafer direct bonding: tailoring adhesion between brittle materials\"***\n\n> A. Plößl (author as listed by Crossref), Mater. Sci. Eng. R 25, 1–88 (1999). (Abstract not accessible here.) doi:10.1016/S0927-796X(98)00017-5",
+   "x": 1320,
+   "y": -420,
+   "width": 460,
+   "height": 280,
+   "color": "3"
+  },
+  {
+   "id": "de_line",
+   "type": "text",
+   "text": "Straight-line fit ($R_s$)",
+   "x": 1320,
+   "y": 740,
+   "width": 300,
+   "height": 60,
+   "color": "6"
+  },
+  {
+   "id": "lk_etch",
+   "type": "text",
+   "text": "🔗 **Etch Chemistry (AlN / AlGaN / GaN)**\n\n[[Etch Chemistry Mindmap v2.canvas|Etch Chemistry Mindmap v2]] · v1: [[Etch Chemistry Mindmap.canvas|v1]]",
+   "x": 920,
+   "y": -1425,
+   "width": 300,
+   "height": 110,
+   "color": "5"
+  },
+  {
+   "id": "lk_pgan",
+   "type": "text",
+   "text": "🔗 **p-GaN: Mg Activation → UV-C Devices**\n\n[[p-GaN Activation Mindmap.canvas|p-GaN Activation Mindmap]]",
+   "x": 920,
+   "y": -820,
+   "width": 300,
+   "height": 110,
+   "color": "5"
+  },
+  {
+   "id": "lk_clean",
+   "type": "text",
+   "text": "🔗 **Pre-metal Surface Clean (HCl / HF before ohmic metal)**\n\n[[Pre-metal Surface Clean Mindmap.canvas|Pre-metal Surface Clean Mindmap]]",
+   "x": 920,
+   "y": -980,
+   "width": 300,
+   "height": 110,
+   "color": "5"
+  },
+  {
+   "id": "lk_grating",
+   "type": "text",
+   "text": "🔗 **Spectrometer Grating: blaze, 2λ, broad defect bands**\n\n[[Spectrometer Grating Mindmap.canvas|Spectrometer Grating Mindmap]]",
+   "x": 920,
+   "y": 3420,
+   "width": 300,
+   "height": 110,
+   "color": "5"
+  },
+  {
+   "id": "et_douglas",
+   "type": "text",
+   "text": "✅ ***\"Inductively coupled BCl3/Cl2/Ar plasma etching of Al-rich AlGaN\"***\n\n> E. A. Douglas, C. A. Sanchez, R. J. Kaplar, A. A. Allerman, and A. G. Baca, J. Vac. Sci. Technol. A 35, 021305 (2017). At fixed ICP power, pressure and flow, Al$_{0.71}$Ga$_{0.29}$N, Al$_{0.85}$Ga$_{0.15}$N and AlN etch at nearly the same rate up to about 40 W bias; above that Al$_{0.71}$Ga$_{0.29}$N keeps rising while the higher-Al layers saturate, so Al-composition selectivity appears only at high bias. Surface oxidation depresses the rate in high-Cl$_2$ plasmas. doi:10.1116/1.4971245",
+   "x": 1320,
+   "y": -2000,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  },
+  {
+   "id": "et_cho",
+   "type": "text",
+   "text": "✅ ***\"Low resistance n-contact for UVC LEDs by a two-step plasma etching process\"***\n\n> H. K. Cho et al., Semicond. Sci. Technol. 35, 095019 (2020). 265 nm UVC LED mesa: fast BCl$_3$/Cl$_2$ etch, then a slow low-RF finish. Only a pure-Cl$_2$ finish gives an ohmic n-contact on Al$_{0.65}$Ga$_{0.35}$N:Si, $\\rho_c = (3.5\\pm0.5)\\times10^{-4}\\ \\Omega\\,\\mathrm{cm}^2$, and the LED voltage at 20 mA falls from 11 V to 8.5 V. doi:10.1088/1361-6641/ab9ea7",
+   "x": 1320,
+   "y": -1680,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  },
+  {
+   "id": "et_vdz",
+   "type": "text",
+   "text": "✅ ***\"Optically Pumped AlGaN Double Heterostructure Deep-UV Laser by Molecular Beam Homoepitaxy: Mirror Imperfections and Cavity Loss\"***\n\n> L. van Deurzen, R. Page, V. Protasenko, H. G. Xing, and D. Jena, arXiv:2109.10515 (2021). Facet slant and roughness add to the Fabry–Pérot mirror loss: the added term is quadratic in RMS roughness and in $\\tan\\theta$ and scales as $(n_\\text{eff}/\\lambda)^2$, so deep-UV cavities are more sensitive than blue ones. Deep-read note: the paper’s worked example (1.4 cm$^{-1}$) is twice what its own Eq. (8) gives.",
+   "x": 1320,
+   "y": -1360,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  },
+  {
+   "id": "et_ghosh",
+   "type": "text",
+   "text": "✅ ***\"Smooth and Vertical Sidewall Formation for AlGaN-Based Electronic and Optoelectronic Devices\"***\n\n> A. Ghosh, A. M. Dominic Merwin Xavier, S. Rajan, and S. Arafin, ECS J. Solid State Sci. Technol. 13, 084006 (2024). ICP etching leaves rough, tilted AlGaN sidewalls; a following 25 % TMAH etch at 85 °C turns m-plane sidewalls smooth and vertical, while a-plane sidewalls stay rough. The time needed depends on Al content. doi:10.1149/2162-8777/ad6f43",
+   "x": 1320,
+   "y": -1040,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  },
+  {
+   "id": "pq_ghaith",
+   "type": "text",
+   "text": "***\"Cryogenic Optoelectronic Characterization of InGaAsP LEDs for Low-Energy Detector Calibration\"***\n\n> M. Ghaith, W. Rau, P. C. F. Di Stefano et al., arXiv:2611.01776 (2026, preprint). At 7 K, with duty cycle 5–95 % at a fixed 1 ms period, the apparent series resistance depends on duty cycle (heat accumulates at high duty), while the cut-in voltage stays the same within uncertainty.",
+   "x": 1320,
+   "y": 3590,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  },
+  {
+   "id": "pq_karomi",
+   "type": "text",
+   "text": "***\"Temperature dependence of electrical and optical characteristics of InAsP laser diode\"***\n\n> I. B. Karomi, Y. Y. Kassim, H. A. Salih, and M. S. Al-Ghamdi, J. Phys.: Conf. Ser. 1963, 012047 (2021). Measured at 0.1 % duty to prevent self-heating; the turn-on voltage falls by 3.52 mV/K as temperature rises. doi:10.1088/1742-6596/1963/1/012047",
+   "x": 1320,
+   "y": 3910,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  },
+  {
+   "id": "pq_vaskuri",
+   "type": "text",
+   "text": "***\"Relationships between junction temperature, electroluminescence spectrum and ageing of light-emitting diodes\"***\n\n> A. Vaskuri et al., Metrologia 55, S86–S95 (2018). The excess heat that raises the junction temperature falls as the PWM duty ratio drops; spectra measured at several duty cycles are extrapolated to 0 % duty to get the room-temperature value (for spectra, not I–V). doi:10.1088/1681-7575/aaaed2",
+   "x": 1320,
+   "y": 4230,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  },
+  {
+   "id": "pq_zong",
+   "type": "text",
+   "text": "***\"Mean Differential Continuous Pulse Method for Accurate Optical Measurements of Light-Emitting Diodes and Laser Diodes\"***\n\n> Y. Zong, J. Hulett, N. Koide, Y. Yamaji, and C. C. Miller, J. Res. NIST 126, 126034 (2021). For a white LED at 1 A with 20 µs pulses, keeping duty ≤ 2 % held the junction < 0.5 °C above the mount setpoint before each pulse; in the method's differential optical signal (long-pulse minus short-pulse signal, with suitable widths), overshoot and settling distortions at the start of each pulse cancel. doi:10.6028/jres.126.034",
+   "x": 1320,
+   "y": 4550,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  },
+  {
+   "id": "pq_hulett",
+   "type": "text",
+   "text": "***\"Junction Temperature Assessment for LEDs & Lasers Operated in Pulsed Mode\"*** (vendor slides)\n\n> J. Hulett (Vektrex), vendor presentation (14 Nov 2021), not peer-reviewed. At 1 % duty on a blue LED, the in-pulse junction temperature rise grows with pulse width: 0.31 °C (2.5 µs), 0.89 °C (10 µs), 6.88 °C (200 µs), 16.05 °C (20 ms).",
+   "x": 1320,
+   "y": 4870,
+   "width": 460,
+   "height": 300,
+   "color": "3"
+  }
+ ],
+ "edges": [
+  {
+   "id": "en3",
+   "fromNode": "n2",
+   "fromSide": "right",
+   "toNode": "n3",
+   "toSide": "left"
+  },
+  {
+   "id": "en8",
+   "fromNode": "n2",
+   "fromSide": "right",
+   "toNode": "n8",
+   "toSide": "left"
+  },
+  {
+   "id": "en15",
+   "fromNode": "n2",
+   "fromSide": "right",
+   "toNode": "n15",
+   "toSide": "left"
+  },
+  {
+   "id": "en2",
+   "fromNode": "n1",
+   "fromSide": "right",
+   "toNode": "n2",
+   "toSide": "left"
+  },
+  {
+   "id": "e_cs",
+   "fromNode": "n15",
+   "fromSide": "right",
+   "toNode": "cs",
+   "toSide": "left"
+  },
+  {
+   "id": "e_p1",
+   "fromNode": "cs",
+   "fromSide": "right",
+   "toNode": "p1",
+   "toSide": "left"
+  },
+  {
+   "id": "e_p2",
+   "fromNode": "cs",
+   "fromSide": "right",
+   "toNode": "p2",
+   "toSide": "left"
+  },
+  {
+   "id": "e_de",
+   "fromNode": "n15",
+   "fromSide": "right",
+   "toNode": "de",
+   "toSide": "left"
+  },
+  {
+   "id": "e_de_line",
+   "fromNode": "de",
+   "fromSide": "right",
+   "toNode": "de_line",
+   "toSide": "left"
+  },
+  {
+   "id": "e_de_log",
+   "fromNode": "de",
+   "fromSide": "right",
+   "toNode": "de_log",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pd1",
+   "fromNode": "de_line",
+   "fromSide": "right",
+   "toNode": "pd1",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pd2",
+   "fromNode": "de_log",
+   "fromSide": "right",
+   "toNode": "pd2",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pd3",
+   "fromNode": "de_log",
+   "fromSide": "right",
+   "toNode": "pd3",
+   "toSide": "left"
+  },
+  {
+   "id": "e_von",
+   "fromNode": "n15",
+   "fromSide": "right",
+   "toNode": "von",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pv4",
+   "fromNode": "von",
+   "fromSide": "right",
+   "toNode": "pv4",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pd5",
+   "fromNode": "de_log",
+   "fromSide": "right",
+   "toNode": "pd5",
+   "toSide": "left"
+  },
+  {
+   "id": "e_tlm",
+   "fromNode": "n15",
+   "fromSide": "right",
+   "toNode": "tlm",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pt1",
+   "fromNode": "tlm",
+   "fromSide": "right",
+   "toNode": "pt1",
+   "toSide": "left"
+  },
+  {
+   "id": "e_nagoya",
+   "fromNode": "n8",
+   "fromSide": "right",
+   "toNode": "nagoya",
+   "toSide": "left"
+  },
+  {
+   "id": "e_ps",
+   "fromNode": "n15",
+   "fromSide": "right",
+   "toNode": "ps",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pp1",
+   "fromNode": "ps",
+   "fromSide": "right",
+   "toNode": "pp1",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pp2",
+   "fromNode": "ps",
+   "fromSide": "right",
+   "toNode": "pp2",
+   "toSide": "left"
+  },
+  {
+   "id": "e_wb",
+   "fromNode": "n8",
+   "fromSide": "right",
+   "toNode": "wb",
+   "toSide": "left"
+  },
+  {
+   "id": "e_wb_p1",
+   "fromNode": "wb",
+   "fromSide": "right",
+   "toNode": "wb_p1",
+   "toSide": "left"
+  },
+  {
+   "id": "e_wb_p2",
+   "fromNode": "wb",
+   "fromSide": "right",
+   "toNode": "wb_p2",
+   "toSide": "left"
+  },
+  {
+   "id": "e_lk_etch",
+   "fromNode": "n8",
+   "fromSide": "right",
+   "toNode": "lk_etch",
+   "toSide": "left"
+  },
+  {
+   "id": "e_lk_pgan",
+   "fromNode": "n8",
+   "fromSide": "right",
+   "toNode": "lk_pgan",
+   "toSide": "left"
+  },
+  {
+   "id": "e_lk_clean",
+   "fromNode": "n8",
+   "fromSide": "right",
+   "toNode": "lk_clean",
+   "toSide": "left"
+  },
+  {
+   "id": "e_lk_grating",
+   "fromNode": "n15",
+   "fromSide": "right",
+   "toNode": "lk_grating",
+   "toSide": "left"
+  },
+  {
+   "id": "e_et_douglas",
+   "fromNode": "lk_etch",
+   "fromSide": "right",
+   "toNode": "et_douglas",
+   "toSide": "left"
+  },
+  {
+   "id": "e_et_cho",
+   "fromNode": "lk_etch",
+   "fromSide": "right",
+   "toNode": "et_cho",
+   "toSide": "left"
+  },
+  {
+   "id": "e_et_vdz",
+   "fromNode": "lk_etch",
+   "fromSide": "right",
+   "toNode": "et_vdz",
+   "toSide": "left"
+  },
+  {
+   "id": "e_et_ghosh",
+   "fromNode": "lk_etch",
+   "fromSide": "right",
+   "toNode": "et_ghosh",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pq_ghaith",
+   "fromNode": "ps",
+   "fromSide": "right",
+   "toNode": "pq_ghaith",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pq_karomi",
+   "fromNode": "ps",
+   "fromSide": "right",
+   "toNode": "pq_karomi",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pq_vaskuri",
+   "fromNode": "ps",
+   "fromSide": "right",
+   "toNode": "pq_vaskuri",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pq_zong",
+   "fromNode": "ps",
+   "fromSide": "right",
+   "toNode": "pq_zong",
+   "toSide": "left"
+  },
+  {
+   "id": "e_pq_hulett",
+   "fromNode": "ps",
+   "fromSide": "right",
+   "toNode": "pq_hulett",
+   "toSide": "left"
+  }
+ ]
+}

@@ -35,3 +35,12 @@ End each open item with one tag in parentheses. The page counts "(user)" items a
 - `(data)`: waits on measurements that don't exist yet
 - `(session)`: the session itself will do it next
 You can also write an object: {"text": "...", "waits": "user|github|data|session"}.
+
+## Optional: `today` and output files (added 2026-12-04)
+- `"today"`: one line (max 300 characters) summarising your last 24 hours. It replaces the automatic "Last 24 h" strip
+  on your card, and only while your `updated` time is within the last 24 hours.
+- Output files: list them in `local-exports/<your-card-slug>.json` (git-ignored, never published):
+  `{"files": [{"title": "...", "src": "<local file>", "locked": true, "group": "..."}]}` (or `"src_glob"` + `"last": N`).
+  Files are locked (encrypted, opened only with the user's passphrase) unless `"locked": false`. Mark a file public only
+  if it holds nothing unpublished or private. Public text files have local paths and e-mail addresses removed.
+  Types: html, pdf, png/jpg/svg/gif/webp, md/txt/csv, Obsidian .canvas; max 25 MB each. Titles follow the same public rules.

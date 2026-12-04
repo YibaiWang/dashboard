@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 12:58",
+ "built": "2026-12-04 13:17",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 13:17",
+   "session": "Project Manager",
+   "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice",
+   "color": "orange"
+  },
   {
    "time": "2026-12-04 12:57",
    "session": "Project Manager",
@@ -355,22 +361,20 @@
    "session": "Literature Reading",
    "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage",
    "color": "yellow"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Literature Reading",
-   "item": "Water-film mounting of small samples on a Si carrier for contact lithography: sources, summary, short procedure",
-   "color": "yellow"
   }
  ],
  "sessions": [
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 12:57",
+   "updated": "2026-12-04 13:17",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
    "done": [
+    {
+     "time": "2026-12-04 13:17",
+     "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice"
+    },
     {
      "time": "2026-12-04 12:57",
      "item": "Timed tasks tab now shows each task's last run (ok / failed / not run yet) and its latest output: prompts logged per day over the last week, the weekly report's theme and question counts, and the day's top questions; only counts and already-public questions are shown; Codex-checked"
@@ -448,8 +452,10 @@
      "waits": "user"
     }
    ],
-   "next": "Decide with the user on a per-session daily TL;DR for the board.",
-   "color": "orange"
+   "next": "Other sessions can list their own output files for their cards (public or locked).",
+   "today": "Built the Today tab, 24 h TL;DR strips and readable output files (public + passphrase-locked).",
+   "color": "orange",
+   "files": []
   },
   {
    "session": "Mask Design",
@@ -508,7 +514,36 @@
     }
    ],
    "next": "Commit the mask once the user approves, then hand the GDS to the mask shop",
-   "color": "blue"
+   "color": "blue",
+   "files": [
+    {
+     "title": "Mask preview (fastLEDtestv2)",
+     "href": "files/mask-design/mask-preview-fastledtestv2-b02b11.png",
+     "kind": "image",
+     "locked": false,
+     "updated": "2026-12-04 12:52",
+     "size": 164417,
+     "group": "Mask"
+    },
+    {
+     "title": "LED spec",
+     "href": "files/mask-design/led-spec-c2f776.csv.enc",
+     "kind": "text",
+     "locked": true,
+     "updated": "2026-12-04 12:52",
+     "size": 7793,
+     "group": "Specs"
+    },
+    {
+     "title": "Laser-diode spec",
+     "href": "files/mask-design/laser-diode-spec-f1e5d0.csv.enc",
+     "kind": "text",
+     "locked": true,
+     "updated": "2026-12-04 12:41",
+     "size": 3685,
+     "group": "Specs"
+    }
+   ]
   },
   {
    "session": "Obsidian Build",
@@ -607,7 +642,8 @@
     }
    ],
    "next": "Link each new research canvas when Literature Reading reports it, and add ✅ cards as deep reads are approved.",
-   "color": "purple"
+   "color": "purple",
+   "files": []
   },
   {
    "session": "Laser Diode + LED",
@@ -750,7 +786,8 @@
     }
    ],
    "next": "Run the batch page on the full sample folder at the wanted currents and review the overview slides.",
-   "color": "green"
+   "color": "green",
+   "files": []
   },
   {
    "session": "Literature Reading",
@@ -905,7 +942,144 @@
     }
    ],
    "next": "Get the user's review of the eight draft deep-read reports; optionally a loop e on surface cleaning.",
-   "color": "yellow"
+   "color": "yellow",
+   "files": [
+    {
+     "title": "Mindmap: PhD mindmap (UV-C AlGaN)",
+     "href": "files/literature-reading/mindmap-phd-mindmap-uv-c-algan-4bc8e5.canvas",
+     "kind": "canvas",
+     "locked": false,
+     "updated": "2026-12-04 01:37",
+     "size": 21973,
+     "group": "Mindmaps"
+    },
+    {
+     "title": "Reading report: Cho 2020, uvc ncontact twostep",
+     "href": "files/literature-reading/reading-report-cho-2020-uvc-ncontact-twostep-f845ba.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-04 01:37",
+     "size": 509542,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Reading report: Douglas 2017, alrich algan icp",
+     "href": "files/literature-reading/reading-report-douglas-2017-alrich-algan-icp-d7184b.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-04 01:37",
+     "size": 112203,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Reading report: Ghosh 2024, algan sidewall tmah",
+     "href": "files/literature-reading/reading-report-ghosh-2024-algan-sidewall-tmah-188a69.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-04 01:37",
+     "size": 1220012,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Reading report: Vandeurzen 2021, duv mirror loss",
+     "href": "files/literature-reading/reading-report-vandeurzen-2021-duv-mirror-loss-ca48d1.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-04 01:37",
+     "size": 1667148,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Answer: pre-metal surface clean (HCl/HF)",
+     "href": "files/literature-reading/answer-pre-metal-surface-clean-hcl-hf-7b08e6.html.raw",
+     "kind": "html",
+     "locked": false,
+     "updated": "2026-12-04 01:09",
+     "size": 12952,
+     "group": "Research answers"
+    },
+    {
+     "title": "Mindmap: pre-metal surface clean",
+     "href": "files/literature-reading/mindmap-pre-metal-surface-clean-58cf30.canvas",
+     "kind": "canvas",
+     "locked": false,
+     "updated": "2026-12-04 01:09",
+     "size": 17475,
+     "group": "Mindmaps"
+    },
+    {
+     "title": "Answer: p-GaN activation",
+     "href": "files/literature-reading/answer-p-gan-activation-5bd27c.html.raw",
+     "kind": "html",
+     "locked": false,
+     "updated": "2026-12-02 14:12",
+     "size": 13920,
+     "group": "Research answers"
+    },
+    {
+     "title": "Mindmap: p-GaN activation",
+     "href": "files/literature-reading/mindmap-p-gan-activation-5d41ac.canvas",
+     "kind": "canvas",
+     "locked": false,
+     "updated": "2026-12-02 14:12",
+     "size": 19974,
+     "group": "Mindmaps"
+    },
+    {
+     "title": "Mindmap: etch chemistry",
+     "href": "files/literature-reading/mindmap-etch-chemistry-04d53b.canvas",
+     "kind": "canvas",
+     "locked": false,
+     "updated": "2026-12-02 14:08",
+     "size": 15278,
+     "group": "Mindmaps"
+    },
+    {
+     "title": "Answer: spectrometer grating and UV LED spectra",
+     "href": "files/literature-reading/answer-spectrometer-grating-and-uv-led-spectra-a2ab99.html.raw",
+     "kind": "html",
+     "locked": false,
+     "updated": "2026-12-02 12:23",
+     "size": 9410,
+     "group": "Research answers"
+    },
+    {
+     "title": "Mindmap: spectrometer grating",
+     "href": "files/literature-reading/mindmap-spectrometer-grating-30b4d5.canvas",
+     "kind": "canvas",
+     "locked": false,
+     "updated": "2026-12-02 12:23",
+     "size": 9167,
+     "group": "Mindmaps"
+    },
+    {
+     "title": "Answer: etch chemistry for AlN/AlGaN/GaN",
+     "href": "files/literature-reading/answer-etch-chemistry-for-aln-algan-gan-971884.html.raw",
+     "kind": "html",
+     "locked": false,
+     "updated": "2026-12-01 02:35",
+     "size": 7289,
+     "group": "Research answers"
+    },
+    {
+     "title": "Reading report: Guo 2001, current crowding",
+     "href": "files/literature-reading/reading-report-guo-2001-current-crowding-4a7dce.pdf.enc",
+     "kind": "pdf",
+     "locked": true,
+     "updated": "2026-11-23 22:53",
+     "size": 934445,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Reading report: Zhang 2019, duv ld",
+     "href": "files/literature-reading/reading-report-zhang-2019-duv-ld-27ee1d.pdf.enc",
+     "kind": "pdf",
+     "locked": true,
+     "updated": "2026-11-23 21:26",
+     "size": 1381074,
+     "group": "Reading reports (locked: contain paper figures)"
+    }
+   ]
   },
   {
    "session": "读博日记 + daily update",
@@ -947,7 +1121,8 @@
     }
    ],
    "next": "Check the first scheduled weekly report on Monday 2026-12-07.",
-   "color": "pink"
+   "color": "pink",
+   "files": []
   },
   {
    "session": "Writing",
@@ -988,7 +1163,8 @@
    "findings": [],
    "open": [],
    "next": "Draft the next daily update or email when asked.",
-   "color": "cyan"
+   "color": "cyan",
+   "files": []
   }
  ],
  "rules": [
@@ -1111,7 +1287,72 @@
       "sessions": 6
      }
     ]
-   }
+   },
+   "files": [
+    {
+     "title": "Diary: 2026-11-25",
+     "href": "files/task-diary/diary-2026-11-25-0bee21.md.enc",
+     "kind": "text",
+     "locked": true,
+     "updated": "2026-12-04 12:23",
+     "size": 1514,
+     "group": ""
+    },
+    {
+     "title": "Diary: 2026-11-26",
+     "href": "files/task-diary/diary-2026-11-26-f8221d.md.enc",
+     "kind": "text",
+     "locked": true,
+     "updated": "2026-12-04 12:23",
+     "size": 1797,
+     "group": ""
+    },
+    {
+     "title": "Diary: 2026-11-30",
+     "href": "files/task-diary/diary-2026-11-30-0b2cdc.md.enc",
+     "kind": "text",
+     "locked": true,
+     "updated": "2026-12-04 12:23",
+     "size": 2486,
+     "group": ""
+    },
+    {
+     "title": "Diary: 2026-12-01",
+     "href": "files/task-diary/diary-2026-12-01-4e8bfb.md.enc",
+     "kind": "text",
+     "locked": true,
+     "updated": "2026-12-04 12:23",
+     "size": 10078,
+     "group": ""
+    },
+    {
+     "title": "Diary: 2026-12-02",
+     "href": "files/task-diary/diary-2026-12-02-cff35c.md.enc",
+     "kind": "text",
+     "locked": true,
+     "updated": "2026-12-04 12:23",
+     "size": 11457,
+     "group": ""
+    },
+    {
+     "title": "Diary: 2026-12-03",
+     "href": "files/task-diary/diary-2026-12-03-2b10c4.md.enc",
+     "kind": "text",
+     "locked": true,
+     "updated": "2026-12-04 12:23",
+     "size": 3086,
+     "group": ""
+    },
+    {
+     "title": "Diary: 2026-12-04",
+     "href": "files/task-diary/diary-2026-12-04-8d26c3.md.enc",
+     "kind": "text",
+     "locked": true,
+     "updated": "2026-12-04 12:23",
+     "size": 3805,
+     "group": ""
+    }
+   ]
   },
   {
    "name": "Weekly research report",
@@ -1130,7 +1371,18 @@
    },
    "latest": {
     "summary": "Week of 2026-11-23: 6 themes, 25 questions answered (the report itself stays in the private diary)"
-   }
+   },
+   "files": [
+    {
+     "title": "Weekly report",
+     "href": "files/task-weekly/weekly-report-41742c.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-04 01:01",
+     "size": 39763,
+     "group": ""
+    }
+   ]
   },
   {
    "name": "Daily question batch",
@@ -1154,7 +1406,8 @@
      "If a visible peak shows up in UV-C spectra, is it real emission or second-order diffraction from the grating, and what quick test settles it?"
     ],
     "link": "questions.html"
-   }
+   },
+   "files": []
   }
  ]
 }

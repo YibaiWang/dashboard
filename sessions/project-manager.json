@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-04 12:57",
+  "updated": "2026-12-04 13:17",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
   "done": [
+    {
+      "time": "2026-12-04 13:17",
+      "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice"
+    },
     {
       "time": "2026-12-04 12:57",
       "item": "Timed tasks tab now shows each task's last run (ok / failed / not run yet) and its latest output: prompts logged per day over the last week, the weekly report's theme and question counts, and the day's top questions; only counts and already-public questions are shown; Codex-checked"
@@ -79,5 +83,6 @@
   "open": [
     "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog) (user)"
   ],
-  "next": "Decide with the user on a per-session daily TL;DR for the board."
+  "next": "Other sessions can list their own output files for their cards (public or locked).",
+  "today": "Built the Today tab, 24 h TL;DR strips and readable output files (public + passphrase-locked)."
 }

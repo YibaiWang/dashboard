@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AlN/AlGaN/GaN etch chemistry</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; font-size: 11pt; line-height: 1.5; color:#1a1a1a; background:#fff; }
+h1 { font-size: 18pt; margin-bottom: 2px; } .sub { color:#666; font-size: 9.5pt; }
+h2 { font-size: 13pt; border-bottom: 1px solid #ddd; padding-bottom: 2px; margin-top: 18px; }
+.brief { background:#f6f8fa; border:1px solid #d0d7de; border-radius:5px; padding: 8px 12px; }
+.inf { color:#5a3e8e; } li { margin: 3px 0; } .src { font-size: 9pt; color:#555; }
+</style></head><body>
+<h1>AlN / AlGaN / GaN etch chemistry</h1>
+<div class="sub">Rough answer from research loops a → d. Built from the loop notes, each verified by a Codex worker against saved sources; this summary was then checked against those notes. <span class="inf">Purple = our inference.</span></div>
+
+<h2>In brief</h2>
+<div class="brief">
+Smooth Cl-based ICP etching of high-Al AlGaN is hard because AlCl$_x$ is less volatile than GaCl$_x$ and Al–N is stronger than Ga–N; in one BCl$_3$/Cl$_2$/Ar bias sweep at fixed pressure, ICP power and flow, Al$_{0.71}$Ga$_{0.29}$N etched linearly with bias up to 100 W while Al$_{0.85}$Ga$_{0.15}$N and AlN approached saturation, and surface oxide depressed the rate in high-Cl$_2$ plasmas. BCl$_3$/SF$_6$ suppresses AlGaN etching (non-volatile AlF$_x$): best 41:1 p-GaN over Al$_{0.25}$Ga$_{0.75}$N; in a 200 mm over-etch comparison Cl$_2$/O$_2$/N$_2$ left smoother AlGaN. Cl$_2$/BCl$_3$ and Ar ICP treatment degraded contacts on n-Al$_x$Ga$_{1-x}$N with $x \geq 0.3$; a two-step etch (fast BCl$_3$/Cl$_2$, slow Cl$_2$) gave $\rho_c = 3.5\times10^{-4}\ \Omega\,\text{cm}^2$ and lower voltage than a single-step etch. UVC micro-LEDs with ICP + TMAH + ALD Al$_2$O$_3$ had reverse leakage below 100 fA at −5 V, and ICP + KOH + SiO$_2$ devices about $10^{-10}$ vs $10^{-9}$ A. In optically pumped 355 nm AlGaN/GaN lasers, ICP plus a crystallographic KOH etch nearly halved the threshold versus cleaved cavities; facet roughness and slant add mirror loss. <span class="inf">A combined flow (oxide breakthrough → Cl etch → slow finish or ALE → TMAH/KOH → ALD Al$_2$O$_3$) is our proposal, not a tested recipe.</span>
+</div>
+
+<h2>a · Chemistry</h2>
+<ul>
+<li>At fixed pressure, ICP power and flow, Al$_{0.71}$Ga$_{0.29}$N etch rate rose linearly with bias up to 100 W, while Al$_{0.85}$Ga$_{0.15}$N and AlN approached saturation; a 14-point Al change altered rate and roughness trends; minimum roughness at 40 W bias for all three compositions. Oxidation depressed the rate in high-Cl$_2$ plasmas; pure BCl$_3$ pretreatment was used on AlN <span class="inf">(using it on other high-Al layers is inference)</span>. [Douglas, Sandia]</li>
+<li>Best reported p-GaN result: 41:1 p-GaN over Al$_{0.25}$Ga$_{0.75}$N (3.4 vs 0.08 nm/min) with BCl$_3$/SF$_6$ (15 % SF$_6$, 40 mTorr, 600 W ICP, 20 W bias), AlF$_x$ suppressing AlGaN etching [Zhang 2022]; in a 200 mm comparison, Cl$_2$/O$_2$/N$_2$ over-etch gave smoother AlGaN than BCl$_3$/SF$_6$ [Gaillard 2026].</li>
+<li>Polarity: in molten eutectic KOH–NaOH with 10 % MgO, 200 nm of N-polar AlN almost fully dissolved in 2 s, while pre-existing pits at dislocations in Al-polar AlN enlarged during a 30 s etch ; wet etching thus identifies polarity [Lemettinen]. <span class="inf">It can also decorate dislocations.</span></li>
+</ul>
+
+<h2>b · Damage</h2>
+<ul>
+<li>Cl$_2$/BCl$_3$ and Ar ICP treatment helped contacts on GaN and Al$_{0.1}$Ga$_{0.9}$N but degraded Al$_x$Ga$_{1-x}$N with $x \geq 0.3$; XPS on Ar-treated Al$_{0.5}$Ga$_{0.5}$N was interpreted as Fermi-level pinning by plasma-induced deep levels. [Cao 2006]</li>
+<li>Two-step mesa etch (fast BCl$_3$/Cl$_2$, then slow pure Cl$_2$) for 265 nm LEDs: $\rho_c = (3.5\pm0.5)\times10^{-4}\ \Omega\,\text{cm}^2$ on Al$_{0.65}$Ga$_{0.35}$N:Si, and 8.5 V vs 11 V (single-step BCl$_3$/Cl$_2$) at 20 mA. [Cho 2020]</li>
+<li>TMAH after ICP smoothed sidewalls and reduced tilt for Al up to 70 % [Ghosh 2024]; with ICP + TMAH (3.5 wt%, 40 °C, 30 min) + 50 nm ALD Al$_2$O$_3$, stand-alone UVC micro-LEDs of all sizes tested (3–100 µm) had reverse leakage below the 100 fA detection limit at −5 V, attributed by the authors to TMAH and passivation. [Feng 2025]</li>
+</ul>
+
+<h2>c · Gentle etching and facets</h2>
+<ul>
+<li>O$_2$/BCl$_3$ atomic-layer etching (O$_2$: 400 W ICP, 3 W bias, 50 mTorr, 60 s; BCl$_3$: 400 W ICP, 2 W bias, 10 mTorr, 45 s; about 4 V DC self-bias): 0.7 nm/cycle, self-limiting; compared with O$_2$ + HCl digital etching it gave a smoother surface, higher PL and N/(Al+Ga), and better recessed Schottky diode I–V. [Coatings 2021]</li>
+<li>Roughness and slant add to the ideal mirror loss: quadratic in rms roughness at fixed angle, with a $\tan^2(\theta)$ term ($\theta$ = slant), scaling as $1/\lambda^2$ at fixed effective index and geometry, so deep-UV cavities are more sensitive; TMAH made dry-etched facets smoother and more vertical. [van Deurzen 2021]</li>
+<li>ICP-RIE + crystallographic KOH facets almost halved the optically pumped lasing threshold of 355 nm AlGaN/GaN lasers versus mechanically cleaved cavities. [Cuesta] <span class="inf">Whether this carries over to electrically injected UV-C diodes is untested here.</span></li>
+</ul>
+
+<h2>d · After the etch</h2>
+<ul>
+<li>A 420 nm Al$_x$Ga$_{2-x}$O$_3$ sidewall oxidized at 900 °C raised light output at 20 mA from 0.69 to 0.88 mW (+27.5 %), but $V_f$ at 20 mA rose from 8.18 to 11.36 V, attributed to p-GaN degradation. [ACS Omega 2022]</li>
+<li>Micro-LEDs (50 µm mesa diameter, 281 nm peak at 40 mA) with ICP mesas, about 30 min room-temperature KOH damage removal and about 1 µm PECVD SiO$_2$ (after contacts): reverse leakage about $10^{-10}$ A vs $10^{-9}$ A for the conventional LED. [Coatings 2026]</li>
+<li>In Guo et al.'s square vs interdigitated 464 nm mesa series (300 K, −5 V), reverse current rose with perimeter, but leakage per unit perimeter varied, so it was not strictly proportional.</li>
+</ul>
+
+<h2 class="inf">What this suggests for our UV-C LED / LD process (inference)</h2>
+<ul class="inf">
+<li>Mesa: BCl$_3$ oxide breakthrough → Cl-based main etch → slow Cl$_2$ or ALE finish on n-AlGaN → TMAH/KOH sidewall clean → ALD Al$_2$O$_3$.</li>
+<li>Check it electrically: TLM on etched vs as-grown n-AlGaN, and leakage vs perimeter and area, $I = J_A A + J_P P$, assuming bulk and sidewall currents add independently.</li>
+<li>Proposed experiment for LD facets: etched + TMAH vs cleaved, with AFM for roughness and SEM for tilt.</li>
+</ul>
+
+<div class="src">Loop notes with full citations and Codex reports: (local folder) … loop-d.</div>
+</body></html>

@@ -1,0 +1,600 @@
+{
+	"nodes": [
+		{
+			"id": "la_p1",
+			"type": "text",
+			"text": "***\"Acceptor activation of Mg-doped GaN — Effects of N2/O2 vs N2 as ambient gas during annealing\"***\n\n> A. Kumar et al. (RISE / NIMS), manuscript copy (NIMS repository)\n> RTP 700–975 °C; Hall after 5 min at 900 °C: O$_2$:N$_2$ (1:1) removes much more H, but pure N$_2$ gives the highest hole density and mobility\n> Proposed: O in-diffusion (donor) and N$_2$ preferentially dissociating Mg–H at electrically active substitutional Mg$_{Ga}$ sites\n> Before anneal, H follows Mg up to ~$4\\times10^{19}$ cm$^{-3}$ (SIMS, 300 mbar growth)",
+			"x": 900,
+			"y": 0,
+			"width": 480,
+			"height": 348,
+			"color": "3"
+		},
+		{
+			"id": "la_p1_deep",
+			"type": "text",
+			"text": "**Deep read (Kumar)**\n> Table I, 300 mbar, 900 °C 5 min, RT Hall (p / µ / ρ):\n> ~$10^{19}$ Mg: N$_2$ $4.9\\times10^{17}$ / 9.3 / 1.37 vs O$_2$:N$_2$ $4.2\\times10^{17}$ / 8.0 / 1.86 Ω cm\n> ~$8\\times10^{19}$ Mg: N$_2$ $3.8\\times10^{17}$ vs O$_2$:N$_2$ $2.0\\times10^{17}$ cm$^{-3}$\n> N$_2$ lowers H only to ~$10^{19}$ cm$^{-3}$; O in-diffuses (~$5\\times10^{16}$ to ~250 nm at $10^{19}$ Mg)\n> Check: abstract says mobility unaffected by growth pressure, but 18.6 vs 9.3 cm$^2$/Vs",
+			"x": 1440,
+			"y": 0,
+			"width": 520,
+			"height": 348,
+			"color": "4"
+		},
+		{
+			"id": "la_p1_fig",
+			"type": "file",
+			"file": "p-GaN Activation figures/kumar_fig3_sims.png",
+			"x": 2020,
+			"y": 0,
+			"width": 420,
+			"height": 348
+		},
+		{
+			"id": "la_p2",
+			"type": "text",
+			"text": "***\"On the Origin of Carrier Loss in Mg-Doped N-Polar GaN\"***\n\n> M. Kamiyama et al., arXiv:2510.04381\n> Mg $E_A$ 150–220 meV; 160–180 meV extracted at 300 K (N-polar)\n> N-polar GaN: hole density drops sharply above ~$10^{19}$ cm$^{-3}$ Mg; authors attribute it to neutral (V$_N$–3Mg$_{Ga}$) complexes reducing $N_A$",
+			"x": 900,
+			"y": 388,
+			"width": 480,
+			"height": 236,
+			"color": "3"
+		},
+		{
+			"id": "la_p3",
+			"type": "text",
+			"text": "***\"Hydrogen at GaN(0001) surface control of Fermi level pinning: Mg activation of p-type conductivity — Nakamura process deciphered\"***\n\n> K. Sakowski et al., arXiv:2601.22986 (ab initio)\n> Controlling step: H transfer bulk → surface, set by surface Fermi level; barrierless at low H coverage (low H pressure)",
+			"x": 900,
+			"y": 664,
+			"width": 480,
+			"height": 208,
+			"color": "3"
+		},
+		{
+			"id": "la_p4",
+			"type": "text",
+			"text": "***\"Control of passivation and compensation in Mg-doped GaN by defect quasi Fermi level control\"***\n\n> A. Klump et al., J. Appl. Phys. 127, 045702 (2020)\n> Above-bandgap illumination during growth lowered H and the 2.8 eV PL band attributed to V$_N$-related compensators; Hall after thermal activation: lower resistivity for Mg above and below $2\\times10^{19}$ cm$^{-3}$",
+			"x": 900,
+			"y": 912,
+			"width": 480,
+			"height": 264,
+			"color": "3"
+		},
+		{
+			"id": "la",
+			"type": "text",
+			"text": "a · activation mechanism",
+			"x": 500,
+			"y": 593,
+			"width": 320,
+			"height": 60,
+			"color": "6"
+		},
+		{
+			"id": "lb_p1",
+			"type": "text",
+			"text": "***\"Activation of buried p-GaN in MOCVD-regrown vertical structures\"***\n\n> W. Li et al., Appl. Phys. Lett. 113, 062105 (2018)\n> Buried p-GaN re-passivated during regrowth; UID cap alone still allowed H up-diffusion; with an extra n$^+$-GaN cap only sidewall H out-diffusion (725 °C, 30 min, dry air)\n> Critical lateral size between 10 and 20 µm (that geometry); ~1200 V (p-n/i/p-n; narrow stripes comparable) → at least about 28 % Mg active",
+			"x": 900,
+			"y": 1296,
+			"width": 480,
+			"height": 320,
+			"color": "3"
+		},
+		{
+			"id": "lb_p2",
+			"type": "text",
+			"text": "***\"All-MOCVD-grown gallium nitride diodes with ultra-low resistance tunnel junctions\"***\n\n> S. M. N. Hasan et al., J. Phys. D 54, 155103 (2021)\n> Activation RTP 900–970 °C, N$_2$; optimum \"900 °C 30 min\"; TJ penalty 158 mV / 490 mV at 20 / 100 A/cm$^2$",
+			"x": 900,
+			"y": 1656,
+			"width": 480,
+			"height": 208,
+			"color": "3"
+		},
+		{
+			"id": "lb_p3",
+			"type": "text",
+			"text": "***\"Improved operating voltage in InGaN-capped AlGaN-based DUV LEDs on bulk AlN substrates\"***\n\n> H.-W. S. Huang et al., arXiv:2510.24892 (2025) — 268 nm LEDs\n> Coupon (28 nm Mg:GaN + 7 nm p-In$_{0.07}$Ga$_{0.93}$N cap, Ni/Au 15/20 nm, 450 °C 30 s O$_2$ RTA): $\\rho_c = 3.10\\times10^{-5}$ Ω cm$^2$ (~1000× below p-GaN alone)\n> LED stack (10 nm p-GaN + 7 nm p-In$_{0.05}$Ga$_{0.95}$N): lowest $4.37\\times10^{-5}$ without the 800 °C n-contact anneal → $9.72\\times10^{-4}$ Ω cm$^2$ after 800 °C, 30 s; PE-ALD SiO$_2$ cap applied before it restored low specific p-contact resistivity\n> Operating voltage 3.5 V lower at 400 A/cm$^2$ (abstract); best diodes 19.0 → 15.2 V in the body (3.8 V)",
+			"x": 900,
+			"y": 1904,
+			"width": 480,
+			"height": 404,
+			"color": "3"
+		},
+		{
+			"id": "lb_p3_deep",
+			"type": "text",
+			"text": "**Deep read (Huang)**\n> CTLM p-contact: $4.37\\times10^{-5}$ (no n-anneal) → $9.72\\times10^{-4}$ (800 °C, no cap) → $6.76\\times10^{-5}$ Ω cm$^2$ with SiO$_2$ cap\n> Best diodes at 400 A/cm$^2$: 15.2 vs 19.0 V; R$_{on}$ 4.5 vs 6.4 mΩ cm$^2$\n> Proposed cause: p-InGaN decomposition / N vacancies at the surface\n> Checks: 3.5 V (abstract) vs 3.8 V (body); Al% schematic vs text differ",
+			"x": 1440,
+			"y": 1904,
+			"width": 520,
+			"height": 404,
+			"color": "4"
+		},
+		{
+			"id": "lb_p3_fig",
+			"type": "file",
+			"file": "p-GaN Activation figures/huang_fig4_ctlm.png",
+			"x": 2020,
+			"y": 1904,
+			"width": 420,
+			"height": 404
+		},
+		{
+			"id": "lb_p4",
+			"type": "text",
+			"text": "***\"On electrical analysis of Al-rich p-AlGaN films for III-nitride UV light emitters\"***\n\n> A. Jadhav et al., Semicond. Sci. Technol. 37, 015003 (2022)\n> Al$_{0.7}$Ga$_{0.3}$N:Mg: $p$ = $1.5\\times10^{17}$ cm$^{-3}$, $E_A$ 65 meV; ~10× less H than Mg as grown\n> 800 °C, 20 min, N$_2$ activation; p-GaN air anneal (600–700 °C) gave resistive I–V",
+			"x": 900,
+			"y": 2348,
+			"width": 480,
+			"height": 264,
+			"color": "3"
+		},
+		{
+			"id": "lb",
+			"type": "text",
+			"text": "b · device consequences",
+			"x": 500,
+			"y": 1920,
+			"width": 320,
+			"height": 60,
+			"color": "6"
+		},
+		{
+			"id": "lc_p1",
+			"type": "text",
+			"text": "***\"Laser-induced activation of Mg-doped GaN: quantitative characterization and analysis\"***\n\n> A. Nardo et al., J. Phys. D 55, 185104 (2022)\n> KrF 248 nm, 10 pulses, N$_2$, Mg:GaN-on-Si: activation already at 400 mJ/cm$^2$; best ~1.5 Ω cm (≈ RTA); surface degraded at ≥ 600 mJ/cm$^2$",
+			"x": 900,
+			"y": 2732,
+			"width": 480,
+			"height": 236,
+			"color": "3"
+		},
+		{
+			"id": "lc_p2",
+			"type": "text",
+			"text": "***\"Plasma Damage in p-GaN\"***\n\n> X. A. Cao et al. (OSTI-hosted manuscript, received 1999)\n> 1 min ICP H$_2$ or Ar: net acceptor density lowered to 400–550 Å depth; surface can type-convert at high ion flux or energy (tested ICP conditions)\n> 900 °C RTA in N$_2$ restored initial conductivity (800–900 °C essentially restores electrical properties)",
+			"x": 900,
+			"y": 3008,
+			"width": 480,
+			"height": 264,
+			"color": "3"
+		},
+		{
+			"id": "lc_p3",
+			"type": "text",
+			"text": "***\"On the importance of Ni-Au-Ga interdiffusion in the formation of a Ni-Au/p-GaN ohmic contact\"***\n\n> J. Duraz et al., arXiv:2412.11887v2 (2025)\n> Ni/Au 20/200 nm on p-GaN of a 460 nm blue LED, RTA 450 °C in O$_2$: $\\rho_c$ $1.5\\times10^{-1}$ (unannealed) → $7.5\\times10^{-3}$ (2 min) → $3.7\\times10^{-3}$ Ω cm$^2$ (10 min)\n> Ohmic once a thin Au–Ga interfacial layer forms; NiO$_x$ at the interface not the main cause",
+			"x": 900,
+			"y": 3312,
+			"width": 480,
+			"height": 300,
+			"color": "3"
+		},
+		{
+			"id": "lc_p3_deep",
+			"type": "text",
+			"text": "**Deep read (Duraz)**\n> Same 450 °C anneal in N$_2$: no I–V gain, no Ni diffusion → O$_2$ drives Ni up / Au down / Ga out\n> Thin 3/3 nm Ni/Au at 0.1 nm/s: unannealed Φ$_B$ 0.55 eV, $\\rho_c$ $1.3\\times10^{-2}$; 450 °C 2 min: 0.46 eV (lowest)\n> 650 °C breaks up the Au–Ga layer\n> Correction: worker's \"A→E\" inconsistencies were a table-row shift in the text extraction",
+			"x": 1440,
+			"y": 3312,
+			"width": 520,
+			"height": 300,
+			"color": "4"
+		},
+		{
+			"id": "lc_p3_fig",
+			"type": "file",
+			"file": "p-GaN Activation figures/duraz_fig2_tlm.png",
+			"x": 2020,
+			"y": 3312,
+			"width": 420,
+			"height": 300
+		},
+		{
+			"id": "lc",
+			"type": "text",
+			"text": "c · better activation & keeping it",
+			"x": 500,
+			"y": 3120,
+			"width": 320,
+			"height": 60,
+			"color": "6"
+		},
+		{
+			"id": "ld_p1",
+			"type": "text",
+			"text": "***\"On electrical analysis of Al-rich p-AlGaN films for III-nitride UV light emitters\" — method***\n\n> A. Jadhav et al. (2022)\n> Outer contact + large inner circular contact (contact terms assumed much smaller than film resistance, R$_{Diff}$ above turn-on): $\\rho = R_{Diff}\\,t_{epi}\\,F/C$, $C = \\frac{r_s}{d}\\ln\\frac{r_s+d}{r_s}$ (C ≈ 0.9 for $r_s$ ≈ 330 µm, d ≈ 100 µm; paper also mentions 600 µm diameter); agrees with vdP Hall",
+			"x": 900,
+			"y": 3732,
+			"width": 480,
+			"height": 320,
+			"color": "3"
+		},
+		{
+			"id": "ld_p1_deep",
+			"type": "text",
+			"text": "**Deep read (Jadhav)**\n> $F = 2\\pi r_s/d$; Fig. 2(a) shows a 600 µm diameter → $r_s$ ≈ 300 µm gives F = 18.85 ≈ 18.7 (330 µm would give 20.7): 330 µm likely a typo\n> N$_2$ 800 °C: highest current at 50 V; 850–900 °C lower; air 700–800 °C resistive\n> Check: Table 1 ρ and p imply µ ≈ 0.46 vs ≈ 0.25 cm$^2$/Vs in the Hall plot",
+			"x": 1440,
+			"y": 3732,
+			"width": 520,
+			"height": 320,
+			"color": "4"
+		},
+		{
+			"id": "ld_p1_fig",
+			"type": "file",
+			"file": "p-GaN Activation figures/jadhav_fig2_activation.png",
+			"x": 2020,
+			"y": 3732,
+			"width": 420,
+			"height": 320
+		},
+		{
+			"id": "ld_p2",
+			"type": "text",
+			"text": "***\"Two-Carrier Model-Fitting of Hall Effect in Semiconductors with Dual-Band Occupation: A Case Study in GaN Two-Dimensional Hole Gas\"***\n\n> J. E. Dill et al., arXiv:2412.03818 (2024)\n> Single-carrier Hall fit made a GaN 2DHG look like a 2× density drop from room to cryogenic temperature; two-carrier fit resolves light/heavy holes",
+			"x": 900,
+			"y": 4092,
+			"width": 480,
+			"height": 236,
+			"color": "3"
+		},
+		{
+			"id": "ld_p3",
+			"type": "text",
+			"text": "***\"Activating thick buried p-GaN for device applications\"***\n\n> Y. Ma et al., IEEE Trans. Electron Devices (NSF PAR copy)\n> 3.8 µm buried p-GaN: C–V of diodes of different radii validated a model of the non-uniform sidewall-activated profile",
+			"x": 900,
+			"y": 4368,
+			"width": 480,
+			"height": 180,
+			"color": "3"
+		},
+		{
+			"id": "ld_p4",
+			"type": "text",
+			"text": "**Open question / to measure (inference)**\n> One activation split with matched TLM/CTLM + LEDs of several mesa sizes: is V$_{on}$/R$_s$ size-dependent?\n> Thin p-GaN contact layer vs high-Al p-AlGaN: separate recipes? What covers the p-layer during the anneal?\n> n-contact anneal order or SiO$_2$ cap on the p-side; SIMS H/Mg on a reference piece.",
+			"x": 900,
+			"y": 4588,
+			"width": 480,
+			"height": 236,
+			"color": "3"
+		},
+		{
+			"id": "ld",
+			"type": "text",
+			"text": "d · what to measure",
+			"x": 500,
+			"y": 4286,
+			"width": 320,
+			"height": 60,
+			"color": "6"
+		},
+		{
+			"id": "le_p1",
+			"type": "text",
+			"text": "**Typical R$_{sh}$ / $\\rho_c$ (Claude-verified)**\n> p-GaN / p-InGaN contact layers in UV-C devices: R$_{sh}$ ≈ 12–35 kΩ/□\n> $\\rho_c$: ~$10^{-5}$ (InGaN-capped) to ~$10^{-3}$ Ω cm$^2$ (Ni/Au on p-GaN); $10^{-1}$ for thin uncapped p-GaN\n> High-Al p-AlGaN: barrier-limited; p-Al$_{0.7}$Ga$_{0.3}$N film ≈ 1.5 MΩ/□ (91 Ω cm, 600 nm; derived)\n> p-contacts are non-linear: $\\rho_c$ depends on the current level",
+			"x": 900,
+			"y": 4944,
+			"width": 480,
+			"height": 264,
+			"color": "3"
+		},
+		{
+			"id": "le_p2",
+			"type": "text",
+			"text": "***\"Edge emission from 265 nm UV-C LEDs grown by MBE on bulk AlN\"***\n\n> S. Agrawal et al., arXiv:2512.23896 (2025)\n> InGaN-capped p-contact layers (16 nm), Ni/Au 15/20 nm: $\\rho_c$ ≈ 2 mΩ cm$^2$ at ~50 A/cm$^2$, ≈ 0.9 mΩ cm$^2$ at ~500 A/cm$^2$\n> R$_{sh}$ ≈ 25 kΩ/□ (TLM) vs 33.9 kΩ/□ (Hall before processing)",
+			"x": 900,
+			"y": 5248,
+			"width": 480,
+			"height": 208,
+			"color": "3"
+		},
+		{
+			"id": "le_p3",
+			"type": "text",
+			"text": "***\"Electrically pumped AlGaN edge-emitting UV-B laser diodes grown by molecular beam epitaxy\"***\n\n> H. Yu et al., arXiv:2601.19201\n> 50 nm p$^+$-GaN on 250 nm graded p-Al(0.85→0.45)GaN; Ni/Au annealed: $\\rho_c$ = $6.1\\times10^{-4}$ Ω cm$^2$ (TLM)",
+			"x": 900,
+			"y": 5496,
+			"width": 480,
+			"height": 208,
+			"color": "3"
+		},
+		{
+			"id": "le_p4",
+			"type": "text",
+			"text": "***\"Influence of Thermal Annealing on the PdAl/Au Metal Stack Ohmic Contacts to p-AlGaN\"***\n\n> S. P. R. Mallem et al., Crystals 10, 1091 (2020)\n> 0.2 µm p-Al$_{0.15}$Ga$_{0.85}$N (p ≈ $1.5\\times10^{17}$): PdAl/Au 20/30 nm, CTLM: $\\rho_c$ $1.23\\times10^{-2}$ as-deposited → $1.74\\times10^{-4}$ Ω cm$^2$ at 600 °C, 1 min N$_2$; $1.01\\times10^{-2}$ at 700 °C",
+			"x": 900,
+			"y": 5744,
+			"width": 480,
+			"height": 264,
+			"color": "3"
+		},
+		{
+			"id": "le_p5",
+			"type": "text",
+			"text": "***\"Tunnel-injected sub-260 nm ultraviolet light emitting diodes\"***\n\n> Y. Zhang et al., arXiv:1703.00117 (APL 110, 201102, 2017)\n> Tunnel junction replaces the p-contact: non-alloyed contact on n$^{++}$-Al$_{0.75}$Ga$_{0.25}$N, $\\rho_c$ = $4.8\\times10^{-5}$ Ω cm$^2$, R$_{sh}$ = 1.1 kΩ/□",
+			"x": 900,
+			"y": 6048,
+			"width": 480,
+			"height": 208,
+			"color": "3"
+		},
+		{
+			"id": "le_p6",
+			"type": "text",
+			"text": "**TLM design (inference)**\n> $L_T=\\sqrt{\\rho_c/R_{sh}}$ ≈ 0.4–0.6 µm for $\\rho_c$ = $3\\times10^{-5}$–$10^{-4}$ at 24–30 kΩ/□\n> W = 100 µm: 2R$_c$ (~350 Ω at $10^{-4}$) ≈ only 1 µm of gap (300 Ω/µm)\n> → µm-scale spacings, measured gaps; quote the current; Huang used 2 µm CTLM spacing",
+			"x": 900,
+			"y": 6296,
+			"width": 480,
+			"height": 236,
+			"color": "3"
+		},
+		{
+			"id": "le",
+			"type": "text",
+			"text": "e · typical TLM numbers",
+			"x": 500,
+			"y": 5715,
+			"width": 320,
+			"height": 60,
+			"color": "6"
+		},
+		{
+			"id": "root",
+			"type": "text",
+			"text": "# p-GaN: Mg activation → UV-C devices\nResearch loops a → e (a–d Codex-verified, e Claude-verified); green cards = deep reads of four key papers.",
+			"x": 0,
+			"y": 3124,
+			"width": 400,
+			"height": 120,
+			"color": "1"
+		},
+		{
+			"id": "brief",
+			"type": "text",
+			"text": "**In brief**\n> Mg-doped MOCVD GaN is H-passivated; activation = dissociating Mg–H and removing the H. Mg is deep (≈150–220 meV); 1–5 % of Mg gives holes at RT (cited by Huang); N-polar GaN: hole density drops above ~$10^{19}$ cm$^{-3}$ Mg.\n> Kumar, 1:1 O$_2$:N$_2$ vs N$_2$: O$_2$ removes more H, but pure N$_2$ (900 °C, 5 min RTP) gave the highest hole density (O in-diffusion proposed).\n> Li 2018: with an extra regrown n$^+$ cap, H can leave buried p-GaN only through etched mesa sidewalls; sufficient activation below a critical lateral size between 10 and 20 µm (that geometry, 725 °C, 30 min, dry air). (inf.) a TJ or regrown n-layer in our stack may block H the same way.\n> Huang 2025 (268 nm LEDs): a PE-ALD SiO$_2$ cap restored low specific p-contact resistivity after the 800 °C n-contact anneal. Jadhav: Al$_{0.7}$Ga$_{0.3}$N:Mg activated at 800 °C, 20 min, N$_2$.",
+			"x": -40,
+			"y": 3284,
+			"width": 480,
+			"height": 528,
+			"color": "3"
+		}
+	],
+	"edges": [
+		{
+			"id": "e_la_la_p1",
+			"fromNode": "la",
+			"fromSide": "right",
+			"toNode": "la_p1",
+			"toSide": "left"
+		},
+		{
+			"id": "e_la_p1_la_p1_deep",
+			"fromNode": "la_p1",
+			"fromSide": "right",
+			"toNode": "la_p1_deep",
+			"toSide": "left"
+		},
+		{
+			"id": "e_la_p1_deep_la_p1_fig",
+			"fromNode": "la_p1_deep",
+			"fromSide": "right",
+			"toNode": "la_p1_fig",
+			"toSide": "left"
+		},
+		{
+			"id": "e_la_la_p2",
+			"fromNode": "la",
+			"fromSide": "right",
+			"toNode": "la_p2",
+			"toSide": "left"
+		},
+		{
+			"id": "e_la_la_p3",
+			"fromNode": "la",
+			"fromSide": "right",
+			"toNode": "la_p3",
+			"toSide": "left"
+		},
+		{
+			"id": "e_la_la_p4",
+			"fromNode": "la",
+			"fromSide": "right",
+			"toNode": "la_p4",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lb_lb_p1",
+			"fromNode": "lb",
+			"fromSide": "right",
+			"toNode": "lb_p1",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lb_lb_p2",
+			"fromNode": "lb",
+			"fromSide": "right",
+			"toNode": "lb_p2",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lb_lb_p3",
+			"fromNode": "lb",
+			"fromSide": "right",
+			"toNode": "lb_p3",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lb_p3_lb_p3_deep",
+			"fromNode": "lb_p3",
+			"fromSide": "right",
+			"toNode": "lb_p3_deep",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lb_p3_deep_lb_p3_fig",
+			"fromNode": "lb_p3_deep",
+			"fromSide": "right",
+			"toNode": "lb_p3_fig",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lb_lb_p4",
+			"fromNode": "lb",
+			"fromSide": "right",
+			"toNode": "lb_p4",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lc_lc_p1",
+			"fromNode": "lc",
+			"fromSide": "right",
+			"toNode": "lc_p1",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lc_lc_p2",
+			"fromNode": "lc",
+			"fromSide": "right",
+			"toNode": "lc_p2",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lc_lc_p3",
+			"fromNode": "lc",
+			"fromSide": "right",
+			"toNode": "lc_p3",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lc_p3_lc_p3_deep",
+			"fromNode": "lc_p3",
+			"fromSide": "right",
+			"toNode": "lc_p3_deep",
+			"toSide": "left"
+		},
+		{
+			"id": "e_lc_p3_deep_lc_p3_fig",
+			"fromNode": "lc_p3_deep",
+			"fromSide": "right",
+			"toNode": "lc_p3_fig",
+			"toSide": "left"
+		},
+		{
+			"id": "e_ld_ld_p1",
+			"fromNode": "ld",
+			"fromSide": "right",
+			"toNode": "ld_p1",
+			"toSide": "left"
+		},
+		{
+			"id": "e_ld_p1_ld_p1_deep",
+			"fromNode": "ld_p1",
+			"fromSide": "right",
+			"toNode": "ld_p1_deep",
+			"toSide": "left"
+		},
+		{
+			"id": "e_ld_p1_deep_ld_p1_fig",
+			"fromNode": "ld_p1_deep",
+			"fromSide": "right",
+			"toNode": "ld_p1_fig",
+			"toSide": "left"
+		},
+		{
+			"id": "e_ld_ld_p2",
+			"fromNode": "ld",
+			"fromSide": "right",
+			"toNode": "ld_p2",
+			"toSide": "left"
+		},
+		{
+			"id": "e_ld_ld_p3",
+			"fromNode": "ld",
+			"fromSide": "right",
+			"toNode": "ld_p3",
+			"toSide": "left"
+		},
+		{
+			"id": "e_ld_ld_p4",
+			"fromNode": "ld",
+			"fromSide": "right",
+			"toNode": "ld_p4",
+			"toSide": "left"
+		},
+		{
+			"id": "e_le_le_p1",
+			"fromNode": "le",
+			"fromSide": "right",
+			"toNode": "le_p1",
+			"toSide": "left"
+		},
+		{
+			"id": "e_le_le_p2",
+			"fromNode": "le",
+			"fromSide": "right",
+			"toNode": "le_p2",
+			"toSide": "left"
+		},
+		{
+			"id": "e_le_le_p3",
+			"fromNode": "le",
+			"fromSide": "right",
+			"toNode": "le_p3",
+			"toSide": "left"
+		},
+		{
+			"id": "e_le_le_p4",
+			"fromNode": "le",
+			"fromSide": "right",
+			"toNode": "le_p4",
+			"toSide": "left"
+		},
+		{
+			"id": "e_le_le_p5",
+			"fromNode": "le",
+			"fromSide": "right",
+			"toNode": "le_p5",
+			"toSide": "left"
+		},
+		{
+			"id": "e_le_le_p6",
+			"fromNode": "le",
+			"fromSide": "right",
+			"toNode": "le_p6",
+			"toSide": "left"
+		},
+		{
+			"id": "e_root_la",
+			"fromNode": "root",
+			"fromSide": "right",
+			"toNode": "la",
+			"toSide": "left"
+		},
+		{
+			"id": "e_root_lb",
+			"fromNode": "root",
+			"fromSide": "right",
+			"toNode": "lb",
+			"toSide": "left"
+		},
+		{
+			"id": "e_root_lc",
+			"fromNode": "root",
+			"fromSide": "right",
+			"toNode": "lc",
+			"toSide": "left"
+		},
+		{
+			"id": "e_root_ld",
+			"fromNode": "root",
+			"fromSide": "right",
+			"toNode": "ld",
+			"toSide": "left"
+		},
+		{
+			"id": "e_root_le",
+			"fromNode": "root",
+			"fromSide": "right",
+			"toNode": "le",
+			"toSide": "left"
+		}
+	]
+}

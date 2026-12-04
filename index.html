@@ -118,6 +118,26 @@ summary:hover{color:var(--ink)}
 .dl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px}
 .dl li::before{display:none}
 .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.tldr{font-size:14px;background:color-mix(in oklab,var(--sc,var(--sess)) 12%,var(--panel));border-left:3px solid var(--sc,var(--sess));padding:6px 10px;margin:8px 0;border-radius:0 4px 4px 0}
+.tldr b{font-weight:700}
+.tldr.quiet{color:var(--muted);background:none}
+.files{list-style:none;margin:4px 0 0;padding:0;font-size:14px}
+.files li{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-top:1px solid var(--line)}
+.files li:first-child{border-top:0}
+.files a{color:var(--ink);text-decoration:none;flex:1}
+.files a:hover{text-decoration:underline}
+.files .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.files .g{font-size:12px;color:var(--muted);font-weight:600;padding-top:6px;border-top:0}
+.tgrid .files{margin-top:6px}
+.today{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px;list-style:none;margin:0;padding:0}
+.today>li{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--sc,var(--line));border-radius:6px;padding:16px 18px}
+.today h3{margin:0 0 4px;font-size:18px}
+.today .n{color:var(--muted);font-size:13px;margin-bottom:6px}
+.today .items{list-style:none;margin:8px 0 0;padding:0}
+.today .items li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px solid var(--line);font-size:14.5px}
+.today .items .t{font-variant-numeric:tabular-nums;font-weight:600}
+.quietlist{color:var(--muted);font-size:14px;margin:18px 0 0}
+html[data-scol=off] .tldr{border-left-color:var(--sess);background:none}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .err{color:var(--you)}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;max-width:300px;opacity:0;transition:opacity .1s;z-index:5}
@@ -136,8 +156,8 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.row{grid-template-columns:minmax(0,1fr) 2.5em;gap:4px 10px}.rname{grid-column:1/-1}.fg{padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){#tip{transition:none}}
 </style>
-<link rel="stylesheet" href="site.css?v=3">
-<script src="site.js?v=3"></script>
+<link rel="stylesheet" href="site.css?v=4">
+<script src="site.js?v=4"></script>
 </head>
 <body>
 <div class="wrap">
@@ -175,13 +195,22 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
     <ol class="serial" id="rulelist"></ol>
   </section>
 
+  <section class="vpanel" id="today" aria-labelledby="dh" data-v="today" hidden>
+    <h2 id="dh">The last 24 hours</h2>
+    <p class="view-intro">One block per session that finished work in the last 24 hours, newest first, with the files it updated. Below: timed-task runs in the same window. Counted from now, in Central time.</p>
+    <ol class="today" id="todaylist"></ol>
+    <p class="quietlist" id="quiet"></p>
+    <h2 style="margin-top:28px">Timed tasks in the last 24 hours</h2>
+    <ul class="files" id="todaytasks"></ul>
+  </section>
+
   <section class="vpanel" id="tasks" aria-labelledby="sh" data-v="tasks" hidden>
     <h2 id="sh">Timed tasks</h2>
     <p class="view-intro">Jobs that run on their own on this PC, numbered in the order they were set up. Times are Central time; the next run is worked out live. Last run and latest output are as of the last dashboard build, and show counts and titles only.</p>
     <ol class="tgrid" id="tasklist"></ol>
   </section>
 
-  <footer>Session colours match each session's colour in Claude Code. Display options are saved in this browser. Rules are combined by theme and, like timed tasks, numbered in the order they were first set. Times are local Central time (CT). Each session updates its own card when it finishes a job; the commit message carries the same time.</footer>
+  <footer>Session colours match each session's colour in Claude Code. Display options are saved in this browser. Rules are combined by theme and, like timed tasks, numbered in the order they were first set. Times are local Central time (CT). 🔒 files are encrypted; they open with your passphrase in the browser. Each session updates its own card when it finishes a job; the commit message carries the same time.</footer>
 </div>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -214,13 +243,28 @@ let rerender = () => {};
 SITE.onChange(() => rerender());
 const COLS = ["red","orange","yellow","green","cyan","blue","purple","pink"];
 const sc = c => COLS.includes(c) ? `--sc:var(--c-${c})` : "";
+// Times on the page are Central time strings "YYYY-MM-DD HH:MM"; compare them against "now" in Central time.
+const ctNow = () => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {timeZone: "America/Chicago", year: "numeric", month: "2-digit",
+  day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); };
+const ctMs = t => { const m = String(t || "").match(/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?$/);
+  if (!m) return NaN; const x = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)), d = new Date(x);
+  return d.getUTCDate() === +m[3] && d.getUTCMonth() === +m[2] - 1 && +(m[4] || 0) < 24 && +(m[5] || 0) < 60 ? x : NaN; };
+const within24 = t => { const x = ctMs(t), n = ctNow(); return x <= n && n - x <= 864e5; };
+const shortItem = s => { s = String(s || ""); const c = s.search(/[;:(]/); s = c > 12 ? s.slice(0, c) : s; return s.length > 80 ? s.slice(0, 78) + "…" : s; };
+const fileList = (fs, grouped) => { if (!Array.isArray(fs) || !fs.length) return "";
+  let g = null;
+  return `<ul class="files">${fs.map(f => { const head = grouped && (f.group || "") !== g ? `<li class="g">${esc(f.group || "Files")}</li>` : "";
+    if (grouped) g = f.group || "";
+    const ok = /^files\/[a-z0-9-]+\/[A-Za-z0-9._-]+$/.test(f.href || "");
+    return head + (ok ? `<li><a href="view.html?f=${encodeURIComponent(f.href)}&amp;t=${encodeURIComponent(f.title || "")}">${f.locked ? "🔒 " : ""}${esc(f.title)}</a><span class="k">${esc(f.kind)} · ${esc(nice(f.updated).day)}</span></li>` : ""); }).join("")}</ul>`; };
 const dot = c => `<span class="sdot" style="${sc(c)}" aria-hidden="true"></span>`;
 
 // Views: Board / Rules / Timed tasks by URL hash; HEADS is filled in once data.json has loaded.
 let HEADS = {};
 let shownView = "";
 const showView = () => {
-  const v = ({"#rules": "rules", "#tasks": "tasks"})[location.hash] || "board";
+  const v = ({"#rules": "rules", "#tasks": "tasks", "#today": "today"})[location.hash] || "board";
   const changed = v !== shownView; shownView = v;
   document.querySelectorAll("[data-v]").forEach(el => { el.hidden = el.dataset.v !== v; });
   document.querySelectorAll("a.tab").forEach(a => { if (a.dataset.tab === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -228,13 +272,15 @@ const showView = () => {
   if (changed) scrollTo(0, 0);   // tabs share ids with their sections: on a tab switch keep the heading in view
 };
 addEventListener("hashchange", showView);
+// The browser scrolls to the section named in the hash once the page has loaded; keep the heading in view instead.
+addEventListener("load", () => { if (location.hash) setTimeout(() => scrollTo(0, 0), 0); });
 showView();
 
 
 fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   const S = (d.sessions || []).map(s => ({...s,
     open: (Array.isArray(s.open) ? s.open : []).map(norm),
-    done: Array.isArray(s.done) ? s.done : [], findings: Array.isArray(s.findings) ? s.findings : []}));
+    done: Array.isArray(s.done) ? s.done : [], findings: Array.isArray(s.findings) ? s.findings : [], files: Array.isArray(s.files) ? s.files : []}));
   const all = S.flatMap(s => s.open.map(o => ({...o, session: s.session, color: s.color})));
   const you = all.filter(o => o.waits === "user");
   const bySess = S.map(s => ({s, n: s.open.filter(o => o.waits === "user").length})).sort((a, b) => b.n - a.n);
@@ -312,17 +358,43 @@ fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r
     return `<li class="tcard ${cls(t.status)}"><div class="big">${esc(t.at)}<small>${t.every === "weekly" ? `every ${esc(t.day)}` : "daily"} · ${esc(d.tz || "CT")}</small></div>
       <h3>${esc(t.n || i + 1)}. ${esc(t.name)} <span class="st ${cls(t.status)}">${esc(t.status)}</span></h3>
       <div>${esc(t.what)}</div>
-      <div class="m">since ${esc(day(t.since))}${n ? ` · <span class="nx">next run ${esc(n.day)} ${esc(n.hm)}</span>` : ""}</div>${runHtml(t)}${outHtml(t)}</li>`; }).join("")
+      <div class="m">since ${esc(day(t.since))}${n ? ` · <span class="nx">next run ${esc(n.day)} ${esc(n.hm)}</span>` : ""}</div>${runHtml(t)}${outHtml(t)}${Array.isArray(t.files) && t.files.length ? `<details class="out"><summary>Files (${t.files.length})</summary>${fileList(t.files, false)}</details>` : ""}</li>`; }).join("")
     : `<li class="tcard">No timed tasks.</li>`;
   const soon = TN.filter(x => x.nx).sort((a, b) => a.nx.localeCompare(b.nx))[0];
 
   // Views: Board / Rules / Timed tasks, switched by the URL hash (#board, #rules, #tasks)
+  const renderToday = () => {
+    const act = S.map(s => ({s, L: s.done.filter(x => within24(x.time || x.date)).sort((a, b) => String(b.time).localeCompare(String(a.time))),
+      F: s.files.filter(f => within24(f.updated))})).filter(x => x.L.length || x.F.length || s_today(x.s));
+    function s_today(s) { return typeof s.today === "string" && s.today && within24(s.updated); }
+    const newest = x => [...x.L.map(i => String(i.time || "")), ...x.F.map(f => String(f.updated || ""))].sort().pop() || "";
+    act.sort((a, b) => newest(b).localeCompare(newest(a)));
+    document.getElementById("todaylist").innerHTML = act.length ? act.map(({s, L, F}) => `<li style="${sc(s.color)}">
+      <h3>${dot(s.color)}${esc(s.session)}</h3>
+      <div class="n">${L.length} job${L.length === 1 ? "" : "s"} finished${F.length ? ` · ${F.length} file${F.length === 1 ? "" : "s"} updated` : ""}${s.open.filter(o => o.waits === "user").length ? ` · ${s.open.filter(o => o.waits === "user").length} waiting on you` : ""}</div>
+      ${s_today(s) ? `<div class="tldr"><b>TL;DR</b> · ${esc(s.today)}</div>` : ""}
+      ${L.length ? `<ul class="items">${L.map(x => `<li><span class="t">${esc(nice(x.time).hm)}</span><span>${esc(x.item)}</span></li>`).join("")}</ul>` : ""}
+      ${F.length ? fileList(F, false) : ""}</li>`).join("") : `<li>No session finished work in the last 24 hours.</li>`;
+    const quiet = S.filter(s => !act.some(x => x.s === s)).map(s => esc(s.session));
+    document.getElementById("quiet").textContent = "";
+    document.getElementById("quiet").innerHTML = quiet.length ? `Quiet in the last 24 hours: ${quiet.join(", ")}` : "";
+    const TR = TK.filter(t => (t.last && within24(t.last.time)) || (t.files || []).some(f => within24(f.updated)));
+    document.getElementById("todaytasks").innerHTML = TR.length ? TR.map(t => `<li><span style="flex:1"><b>${esc(t.name)}</b>${t.last && within24(t.last.time) ? ` · ran ${esc(nice(t.last.time).hm)} · ${esc(t.last.state)}${t.latest && t.latest.summary ? ` · ${esc(t.latest.summary)}` : ""}` : ""}</span></li>`
+      + (t.files || []).filter(f => within24(f.updated)).map(f => `<li><a href="view.html?f=${encodeURIComponent(f.href)}&amp;t=${encodeURIComponent(f.title || "")}">${f.locked ? "🔒 " : ""}${esc(f.title)}</a><span class="k">${esc(f.kind)}</span></li>`).join("")).join("")
+      : `<li>No timed task ran in the last 24 hours.</li>`;
+    return {n: act.length, jobs: act.reduce((k, x) => k + x.L.length, 0)};
+  };
+  let TD = renderToday();
+  setInterval(() => { TD = renderToday(); HEADS.today = `<em>${TD.n}</em> of ${S.length} sessions worked in the last 24 hours, ${TD.jobs} jobs`;
+    if (shownView === "today") showView(); }, 6e5);
   HEADS = {
+    today: `<em>${TD.n}</em> of ${S.length} sessions worked in the last 24 hours, ${TD.jobs} jobs`,
     board: boardHead,
     rules: `<em>${RU.length}</em> rules in force, combined by theme`,
     tasks: `<em>${TK.length}</em> timed tasks${soon ? `, next: ${esc(soon.t.name)} at ${esc(nice(soon.nx).hm)} ${esc(nice(soon.nx).day)}` : ""}`
   };
   showView();
+  if (location.hash) scrollTo(0, 0);
 
   const youN = s => s.open.filter(o => o.waits === "user").length;
   const ORDER = {updated: (a, b) => String(b.updated).localeCompare(String(a.updated)),
@@ -332,11 +404,16 @@ fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r
     <article class="card" style="${sc(s.color)}">
       <div class="ch"><h3>${dot(s.color)}${esc(s.session)}</h3><span class="st ${cls(s.status)}">${esc(s.status.replace(/-/g, " "))}</span></div>
       <div class="meta">${esc(s.project)} · updated ${esc(s.updated)}</div>
+      ${(() => { const L = s.done.filter(x => within24(x.time || x.date));
+        if (typeof s.today === "string" && s.today && within24(s.updated)) return `<div class="tldr"><b>TL;DR</b> · ${esc(s.today)}</div>`;
+        return L.length ? `<div class="tldr"><b>Last 24 h · ${L.length} job${L.length > 1 ? "s" : ""}</b> · ${L.slice(0, 3).map(x => esc(shortItem(x.item))).join(" · ")}${L.length > 3 ? " · …" : ""}</div>`
+          : `<div class="tldr quiet">Last 24 h: quiet</div>`; })()}
       <p>${esc(s.conclusion)}</p>
       ${s.open.length ? `<h4>Open</h4><ul>${s.open.map(o => `<li style="--c:${W[o.waits].c}">${esc(o.text)} <span class="tag">${W[o.waits].name}</span></li>`).join("")}</ul>` : ""}
       ${s.next ? `<div class="next"><b>Next:</b> ${esc(s.next)}</div>` : ""}
       ${s.done.length ? `<details><summary>Done (${s.done.length})</summary><ul class="dl">${s.done.map(x =>
         `<li><span class="t">${esc(x.time || x.date)}</span><span>${esc(x.item)}</span></li>`).join("")}</ul></details>` : ""}
+      ${s.files.length ? `<details${s.files.some(f => within24(f.updated)) ? " open" : ""}><summary>Files (${s.files.length})</summary>${fileList([...s.files].sort((a, b) => String(a.group).localeCompare(String(b.group)) || String(b.updated).localeCompare(String(a.updated))), true)}</details>` : ""}
       ${s.findings.length ? `<details><summary>Findings (${s.findings.length})</summary><ul>${s.findings.map(f =>
         `<li>${esc(f.text)}${f.tag ? `<span class="tag">${esc(f.tag)}</span>` : ""}</li>`).join("")}</ul></details>` : ""}
     </article>`).join(""); };

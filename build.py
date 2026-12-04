@@ -60,6 +60,9 @@ for f in sorted(glob.glob(os.path.join(here, "sessions", "*.json"))):
             if not isinstance(x["time"], str) or not STAMP.match(x["time"]):
                 raise ValueError("done item has bad time %r" % x["time"])
             mine.append({"time": x["time"], "session": d["session"], "item": x["item"]})
+        if "today" in d and not (isinstance(d["today"], str) and len(d["today"]) <= 300):
+            raise ValueError("'today' must be one line of text (max 300 characters)")
+        d["_slug"] = name[:-5]
         recent.extend(mine)
         out.append(d)
     except Exception as e:
@@ -320,6 +323,29 @@ for t in tasks:
         warn.append("%s: latest output not readable (%s)" % (t["name"], e.__class__.__name__))
         t["latest"] = {}
     t.pop("task", None)          # the Windows task name stays local
+
+# ---- Output files readable on the page (files/ + manifest); locked ones are encrypted, see files_publish.py ----
+try:
+    from files_publish import Publisher
+    pub = Publisher(here, LOCAL, warn, lambda t: not NOT_PUBLIC.search(t) and len(t) <= 160)
+except Exception as e:   # e.g. the cryptography package is missing: the page simply shows no files
+    pub = None
+    warn.append("SKIPPED publishing files (%s); files/ is stale, do not push it" % e.__class__.__name__)
+TASK_FILES = {
+    "diary": lambda: [{"title": "Diary", "src_glob": os.path.join(DIARY_DIR, "[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"),
+                       "locked": True, "last": 7}] if DIARY_DIR else [],
+    "weekly": lambda: [{"title": "Weekly report", "src_glob": os.path.join(WEEKLY_DIR, "*", "research-week-*.html"),
+                        "locked": True, "last": 4}] if WEEKLY_DIR else [],
+}
+for d in out:
+    d["files"] = pub.session_files(d["_slug"]) if pub else []
+for t in tasks:
+    fn = TASK_FILES.get(t.get("output"))
+    t["files"] = (pub.owner_files("task-" + t["output"], fn()) if pub and fn else [])
+if pub:
+    pub.finish()
+for d in out:
+    d.pop("_slug", None)
 
 
 out.sort(key=lambda d: d["updated"], reverse=True)

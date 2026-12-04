@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>p-GaN: Mg activation and what it means for UV-C devices</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; font-size: 11pt; line-height: 1.5; color:#1a1a1a; background:#fff; }
+h1 { font-size: 18pt; margin-bottom: 2px; } .sub { color:#666; font-size: 9.5pt; }
+h2 { font-size: 13pt; border-bottom: 1px solid #ddd; padding-bottom: 2px; margin-top: 18px; }
+.brief { background:#f6f8fa; border:1px solid #d0d7de; border-radius:5px; padding: 8px 12px; }
+.inf { color:#5a3e8e; } li { margin: 3px 0; } .src { font-size: 9pt; color:#555; }
+</style></head><body>
+<h1>p-GaN: Mg activation, and what it means for UV-C LEDs / LDs</h1>
+<div class="sub">Rough answer from research loops a → e (loop e: typical TLM numbers, Claude-verified because Codex was throttled). Built from the loop notes, each verified by a Codex worker against saved sources. This summary was then checked against those notes. <span class="inf">Purple = our inference.</span></div>
+
+<h2>In brief</h2>
+<div class="brief">Mg-doped MOCVD GaN comes out hydrogen-passivated; activation means dissociating the passivating Mg–H complexes and removing the H [Kumar]. Even then few holes result: the Mg acceptor is deep (≈ 150–220 meV) [Kamiyama], only 1–5 % of incorporated Mg gives free holes at room temperature (cited in [Huang 2025]), and in N-polar GaN the hole density drops sharply above ~10<sup>19</sup> cm<sup>−3</sup> Mg [Kamiyama]. Studies cited by Kumar suggest O<sub>2</sub> lowers the activation onset; in Kumar's 1:1 O<sub>2</sub>:N<sub>2</sub> vs N<sub>2</sub> comparison O<sub>2</sub> removed more H, but pure N<sub>2</sub> (5 min, 900 °C RTP) gave the highest hole density, proposed to be because O in-diffuses as a donor [Kumar]. With an extra regrown n<sup>+</sup>-GaN cap, buried p-GaN could lose H only through mesa sidewalls and was sufficiently activated only below a lateral size between 10 and 20 µm (725 °C, 30 min, dry air) [Li 2018]; plasma exposure can lower acceptor density near the surface [Cao]. In one 268 nm LED process, a PE-ALD SiO<sub>2</sub> cap restored low specific p-contact resistivity after the ~800 °C n-contact anneal that otherwise degraded the p-InGaN contact layer [Huang 2025], and Al<sub>0.7</sub>Ga<sub>0.3</sub>N:Mg was activated at 800 °C, 20 min in N<sub>2</sub>, where the p-GaN air anneal gave resistive I–V [Jadhav 2022]. <span class="inf">For our series-R/TLM study: activation condition, mesa size, etch exposure and anneal order are all candidate causes of V<sub>on</sub>/R<sub>s</sub> spread; test them with matched TLM and device structures.</span></div>
+
+<h2>a · Activation: removing H without adding donors</h2>
+<ul>
+<li>H passivates Mg in MOCVD layers; before annealing H follows Mg up to ~4×10<sup>19</sup> cm<sup>−3</sup> (SIMS, layers grown at 300 mbar); dissociating Mg–H is the key step, and the process is still largely empirical [Kumar].</li>
+<li>Ab-initio (GaN(0001) model): the controlling step is H transfer from bulk to surface, set by the surface Fermi level; it is barrierless at low H coverage (low H pressure in the vapor) [Sakowski, theory].</li>
+<li>Cited results: RTP in N<sub>2</sub> above 700 °C gave ~2 Ω·cm, 3×10<sup>17</sup> cm<sup>−3</sup>, 10 cm²/Vs (Nakamura); with O<sub>2</sub> present, 3×10<sup>17</sup> cm<sup>−3</sup> already at 400 °C (Kuo); with 10 % O<sub>2</sub> in N<sub>2</sub>, resistivity rose again for anneals longer than the optimized time (Hull) [Kumar].</li>
+<li>Kumar's own RTP (700–975 °C; 5 min at 900 °C for Hall): O<sub>2</sub>:N<sub>2</sub> 1:1 removed much more H, but pure N<sub>2</sub> gave the highest hole density and mobility; proposed causes: O donor in-diffusion, and N<sub>2</sub> preferentially dissociating Mg–H at electrically active substitutional Mg<sub>Ga</sub> sites [Kumar].</li>
+<li>Mg ionization energy 150–220 meV (160–180 meV extracted at 300 K, N-polar); in N-polar GaN the hole density drops sharply above ~10<sup>19</sup> cm<sup>−3</sup> Mg, which the authors attribute to neutral (V<sub>N</sub>–3Mg<sub>Ga</sub>) complexes reducing the acceptor concentration [Kamiyama]; Mg interstitials are a further self-compensation candidate [Miceli, theory]; above-bandgap illumination during growth reduced H and the 2.8 eV PL band attributed to V<sub>N</sub>-related compensators [Klump 2020].</li>
+</ul>
+
+<h2>b · Consequences for devices</h2>
+<ul>
+<li>Buried p-GaN re-passivates during regrowth; a regrown UID cap alone still let H diffuse up, but with an extra regrown n<sup>+</sup>-GaN cap only sidewall out-diffusion worked (725 °C, 30 min, dry air): sufficiently activated only below a critical lateral size between 10 and 20 µm in that geometry; ~1200 V breakdown (p-n/i/p-n diodes; narrow n<sup>+</sup>/i/p-n stripes comparable) implies at least about 28 % Mg activated [Li 2018]. Sidewall activation gives non-uniform acceptor profiles [Ma].</li>
+<li>Tunnel-junction GaN diodes: activation RTP 900–970 °C in N<sub>2</sub>, optimum "900 °C 30 min"; 158 mV / 490 mV TJ penalty at 20 / 100 A/cm² [Hasan 2021].</li>
+<li>Contact coupons (28 nm Mg:GaN + 7 nm p-InGaN cap, In<sub>0.07</sub>Ga<sub>0.93</sub>N per the abstract; Ni/Au 15/20 nm, RTA 450 °C 30 s in O<sub>2</sub>): $\rho_c = 3.10\times10^{-5}\ \Omega\,$cm², ~1000× below p-GaN alone. On the LED stack (10 nm p-GaN + 7 nm p-In<sub>0.05</sub>Ga<sub>0.95</sub>N): minimum $4.37\times10^{-5}\ \Omega\,$cm² without the n-contact anneal; after 800 °C, 30 s, $9.72\times10^{-4}\ \Omega\,$cm²; a PE-ALD SiO<sub>2</sub> cap before that anneal restored low specific p-contact resistivity. 268 nm LEDs: operating voltage 3.5 V lower at 400 A/cm² per the abstract; the body's best-diode values (19.0 → 15.2 V) give 3.8 V, depending on which devices are compared [Huang 2025].</li>
+<li>Mg <i>E</i><sub>A</sub> is believed (cited by Jadhav) to rise with Al, ≈ 120–200 meV at x = 0 to 510 meV at x = 1; Al<sub>0.7</sub>Ga<sub>0.3</sub>N:Mg reached 1.5×10<sup>17</sup> cm<sup>−3</sup> holes, <i>E</i><sub>A</sub> 65 meV, with ~10× less H than Mg as grown [Jadhav 2022].</li>
+</ul>
+
+<h2>c · Better activation, and keeping it</h2>
+<ul>
+<li>KrF laser (248 nm, 10 pulses) in N<sub>2</sub> on Mg:GaN-on-Si activated Mg already at 400 mJ/cm², best ~1.5 Ω·cm (comparable to RTA), surface degraded at ≥ 600 mJ/cm²; N<sub>2</sub> better than air [Nardo 2022].</li>
+<li>1 min ICP H<sub>2</sub> or Ar exposure lowered net acceptor density to 400–550 Å depth (the surface can type-convert at high ion flux or energy; tested ICP conditions); RTA at 900 °C in N<sub>2</sub> restored the initial conductivity, 800–900 °C essentially restoring the electrical properties [Cao].</li>
+<li>Ni/Au (20/200 nm) on p-GaN of a 460 nm blue LED structure, RTA 450 °C in O<sub>2</sub>: $\rho_c$ 1.5×10<sup>−1</sup> (unannealed) → 7.5×10<sup>−3</sup> (2 min) → 3.7×10<sup>−3</sup> Ω·cm² (10 min); ohmic once a thin Au–Ga interfacial layer forms; NiO<sub>x</sub> at the interface is not the main cause [Duraz 2025].</li>
+</ul>
+
+<h2>d · What to measure</h2>
+<ul>
+<li>An outer contact and a large inner circular contact (contact terms assumed much smaller than the film resistance, differential resistance taken above turn-on) give film resistivity: $\rho = R_{\rm Diff}\,t_{\rm epi}\,F/C$ with $C = \frac{r_s}{d}\ln\frac{r_s+d}{r_s}$ (C ≈ 0.9 for $r_s$ ≈ 330 µm, d ≈ 100 µm; the paper also mentions a 600 µm diameter contact, so check the geometry); agreed with van der Pauw Hall [Jadhav 2022].</li>
+<li>Temperature-dependent Hall with a charge-balance fit separates acceptor density from compensation [Kamiyama]; C–V of diodes of different radii validated a model of the non-uniform sidewall-activated profile in 3.8 µm buried p-GaN [Ma]; Kumar proposes residual H relative to Mg as a measure of free-hole concentration after N<sub>2</sub>-only anneals (300 mbar layers) [Kumar]; a single-carrier Hall fit made a GaN 2DHG look like a two-fold room-to-cryogenic density drop, resolved by a two-carrier fit [Dill 2024].</li>
+<li>Duraz measured specific contact resistivity by TLM and also reported barrier heights for each anneal [Duraz 2025].</li>
+</ul>
+
+<h2>e · Typical TLM numbers: R<sub>sh</sub> and ρ<sub>c</sub></h2>
+<table style="border-collapse:collapse;font-size:9.5pt" border="1" cellpadding="3">
+<tr><th>Layer under the contact</th><th>Metal / anneal</th><th>ρ<sub>c</sub> (Ω·cm²)</th><th>R<sub>sh</sub> (kΩ/□)</th><th>Source</th></tr>
+<tr><td>p-GaN of a blue LED</td><td>Ni/Au 20/200, 450 °C O<sub>2</sub> 2–10 min</td><td>7.5×10<sup>−3</sup> → 3.7×10<sup>−3</sup></td><td>30 ± 5</td><td>[Duraz 2025]</td></tr>
+<tr><td>0.5 µm p-GaN, ρ = 1.37 Ω·cm (Hall)</td><td>—</td><td>—</td><td class="inf">≈ 27 (ρ/t)</td><td>[Kumar]</td></tr>
+<tr><td>28 nm p-GaN (Mg 5×10<sup>19</sup>)</td><td>Ni/Au 15/20, 450 °C 30 s O<sub>2</sub></td><td>1.15×10<sup>−1</sup> (non-linear)</td><td>91.9</td><td>[Huang 2025]</td></tr>
+<tr><td>same + 7 nm p-In<sub>0.07</sub>GaN cap</td><td>same</td><td>3.10×10<sup>−5</sup></td><td>24.2</td><td>[Huang 2025]</td></tr>
+<tr><td>DUV LED: 10 nm p-GaN + 7 nm p-InGaN</td><td>same; no / 800 °C n-anneal</td><td>4.37×10<sup>−5</sup> / 9.72×10<sup>−4</sup></td><td>12.2 / ~13.1</td><td>[Huang 2025]</td></tr>
+<tr><td>265 nm MBE LED, InGaN-capped p-contact (16 nm)</td><td>Ni/Au 15/20, 450 °C 30 s O<sub>2</sub></td><td>~2×10<sup>−3</sup> (50 A/cm²), ~0.9×10<sup>−3</sup> (500 A/cm²)</td><td>~25 (Hall 33.9)</td><td>[Agrawal 2025]</td></tr>
+<tr><td>UV-B LD: 50 nm p<sup>+</sup>-GaN on graded p-AlGaN</td><td>Ni/Au, annealed</td><td>6.1×10<sup>−4</sup></td><td>n/a</td><td>[Yu 2026]</td></tr>
+<tr><td>0.2 µm p-Al<sub>0.15</sub>Ga<sub>0.85</sub>N (p 1.5×10<sup>17</sup>)</td><td>PdAl/Au 20/30, 600 °C 1 min N<sub>2</sub></td><td>1.74×10<sup>−4</sup> (as-dep. 1.23×10<sup>−2</sup>)</td><td>n/a</td><td>[Mallem 2020]</td></tr>
+<tr><td>600 nm p-Al<sub>0.7</sub>Ga<sub>0.3</sub>N, ρ ≈ 91 Ω·cm</td><td>Ni/Au, barrier-limited</td><td>not reported</td><td class="inf">≈ 1500 (ρ/t)</td><td>[Jadhav 2022]</td></tr>
+<tr><td>TJ instead: n<sup>++</sup>-Al<sub>0.75</sub>GaN top layer</td><td>non-alloyed</td><td>4.8×10<sup>−5</sup></td><td>1.1</td><td>[Zhang 2017]</td></tr>
+</table>
+<ul>
+<li>Thin, heavily doped p-GaN or p-InGaN contact layers in UV-C devices show R<sub>sh</sub> of roughly 12–35 kΩ/□. ρ<sub>c</sub> spans 10<sup>−5</sup> (InGaN-capped, best) to 10<sup>−3</sup> Ω·cm² (plain Ni/Au on p-GaN), and up to 10<sup>−1</sup> for a thin uncapped layer [Huang 2025; Agrawal 2025; Duraz 2025]. Older literature cited by Mallem reports ~9×10<sup>−6</sup> on p-GaN vs ~2×10<sup>−4</sup> Ω·cm² on low-Al p-AlGaN.</li>
+<li>Direct contacts to high-Al p-AlGaN are barrier-limited and rarely give a TLM ρ<sub>c</sub>; the film itself is ~10<sup>6</sup> Ω/□ at x = 0.7 (derived from [Jadhav 2022]). This is why devices put a p-GaN/p-InGaN contact layer on top, or use a tunnel junction (n-side R<sub>sh</sub> ~1 kΩ/□) [Zhang 2017].</li>
+<li>p-contacts are often non-linear, so ρ<sub>c</sub> depends on the current level; papers quote it at 0.1 mA or at a given A/cm² [Huang 2025; Agrawal 2025].</li>
+<li class="inf">TLM design (inference): $L_T=\sqrt{\rho_c/R_{sh}}$ is only ≈ 0.4–0.6 µm for ρ<sub>c</sub> = 3×10<sup>−5</sup>–10<sup>−4</sup> at 24–30 kΩ/□. With W = 100 µm, 2R<sub>c</sub> (~350 Ω at 10<sup>−4</sup>) equals only ~1 µm of gap (300 Ω/µm). Low ρ<sub>c</sub> on p-GaN therefore needs µm-scale spacings and accurately measured gaps (Huang used 2 µm CTLM spacing); quote the current used.</li>
+</ul>
+
+<h2 class="inf">What this suggests for our UV-C LED / LD process (inference)</h2>
+<ul class="inf">
+<li>Test whether the thin p-GaN contact layer and high-Al p-AlGaN need separate activation recipes; record ambient, temperature, time and what covers the p-layer during the anneal.</li>
+<li>Run one split (activation condition) with matched TLM/CTLM and LEDs of several mesa sizes; size-dependent V<sub>on</sub>/R<sub>s</sub> could be a clue to lateral activation, etch damage, contact or current-spreading effects.</li>
+<li>Options to test in our stack: doing the high-temperature n-contact anneal before the p-contact step, or capping the p-side (SiO<sub>2</sub>) during it; whether the LED result transfers to LDs is open.</li>
+</ul>
+<div class="src">Sources: Kumar et al. (NIMS repository manuscript); Sakowski et al. arXiv:2601.22986; Klump et al., J. Appl. Phys. 127, 045702 (2020); Kamiyama et al. arXiv:2510.04381; Miceli &amp; Pasquarello arXiv:1607.08353; Li et al., Appl. Phys. Lett. 113, 062105 (2018); Ma et al., IEEE TED (NSF PAR copy); Hasan et al., J. Phys. D 54, 155103 (2021); Huang et al. arXiv:2510.24892 (2025); Jadhav et al., Semicond. Sci. Technol. 37, 015003 (2022); Nardo et al., J. Phys. D 55, 185104 (2022); Cao et al. (OSTI 8439, manuscript received 1999); Duraz et al. arXiv:2412.11887v2 (2025); Dill et al. arXiv:2412.03818 (2024); Agrawal et al. arXiv:2512.23896 (2025); Yu et al. arXiv:2601.19201; Mallem et al., Crystals 10, 1091 (2020); Zhang et al. arXiv:1703.00117 (APL 110, 201102, 2017). Loop notes and Codex reports: (local folder) … loop-d. Mind map: "p-GaN Activation Mindmap" in the vault.</div>
+</body></html>

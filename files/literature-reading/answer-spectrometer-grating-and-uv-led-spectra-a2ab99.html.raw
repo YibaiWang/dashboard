@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Spectrometer grating: blaze, second order, broad defect bands</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; font-size: 11pt; line-height: 1.5; color:#1a1a1a; background:#fff; }
+h1 { font-size: 18pt; margin-bottom: 2px; } .sub { color:#666; font-size: 9.5pt; }
+h2 { font-size: 13pt; border-bottom: 1px solid #ddd; padding-bottom: 2px; margin-top: 18px; }
+.brief { background:#f6f8fa; border:1px solid #d0d7de; border-radius:5px; padding: 8px 12px; }
+.inf { color:#5a3e8e; } li { margin: 3px 0; } .src { font-size: 9pt; color:#555; }
+</style></head><body>
+<h1>Spectrometer grating: blaze wavelength, the 2λ problem, and broad defect bands</h1>
+<div class="sub">Quick loop scan a → d (no per-paper deep reads). Built from the loop notes, each verified by a Codex worker against saved sources. This summary was then checked against those notes. <span class="inf">Purple = our inference.</span></div>
+
+<h2>In brief</h2>
+<div class="brief">A blazed grating is optimized for efficiency in one diffraction order [Wikipedia]; in the typical curve the efficiency peaks at the blaze wavelength $\lambda_B$ (for a given geometry and polarization) &mdash; for very-low-blaze triangular grooves the 50 % absolute-efficiency band runs from roughly $0.7\lambda_B$ to $1.8\lambda_B$ &mdash; and Wood's anomalies (abrupt peaks/troughs) are common in S and rare in P polarization [Palmer 2020]. The grating equation diffracts $\lambda/2$ in second order in the same direction as $\lambda$ in first order, which order-sorting filters remove [Palmer 2020; Morris 2010]. In the pre-stress spectra of a 265 nm LED (Piva 2024, QW3) the parasitic components are ≥ 100× weaker than the main peak at high current but comparable to or stronger at low current, and in a UV-B LED a broad band shape is cited as a clue to deep-level emission [Piva 2024; De Santi 2017]; spectral stray light is often the dominant uncertainty when single-grating instruments measure LEDs [Zong 2006]. <span class="inf">So the "gain/loss" you heard about is, for background-subtracted linear single-order counts, grating efficiency × detector QE × optics throughput, not gain; if the instrument covers 2λ, the second order is unblocked and the detector responds to that UV light, UV-C emission can appear at the position labelled 2λ (≈ 498–530 nm for 249–265 nm emission). Correct the response with a calibrated lamp, plot on a log scale, and check 2λ features with a longpass filter before calling them a defect band.</span></div>
+
+<h2>a · What the grating does: blaze and efficiency</h2>
+<ul>
+<li>Reflection gratings, Littrow blaze condition $m\lambda = 2d\sin\theta_B$; first-order Littrow blaze wavelength $\lambda_B = 2d\sin\theta_B$. Off Littrow, the blaze wavelength in order $m$ shifts shorter, $\lambda_B = \tfrac{2d}{m}\sin\theta_B\cos(\alpha-\theta_B)$, and efficiency generally drops [Palmer 2020].</li>
+<li>In the typical curve, efficiency in the chosen order peaks at $\lambda_B$ (geometry and polarization specified). Triangular grooves: 50 % absolute efficiency from about $0.7\lambda_B$ to $1.8\lambda_B$ for very low blaze (θ<sub>B</sub> &lt; 5°), where first-order efficiency at $\lambda_B/2$ is nearly zero because second order peaks there; $0.67\lambda_B$–$1.8\lambda_B$ in unpolarized light for $5^\circ < \theta_B < 10^\circ$ [Palmer 2020].</li>
+<li>Unpolarized efficiency = average of the P (TE, parallel to grooves) and S (TM) curves; Wood's anomalies (abrupt peaks/troughs) are common in S, rare in P [Palmer 2020].</li>
+<li class="inf">The 50 % band is asymmetric about $\lambda_B$ (lower end $0.7\lambda_B$, upper end $1.8\lambda_B$), so a visible-blazed grating may be weak in UV-C &mdash; check the actual grating curve. Polarized emission can follow the S or P curve rather than the average, depending on the collection optics.</li>
+</ul>
+
+<h2>b · How that distorts a measured spectrum</h2>
+<ul>
+<li>$\lambda$ in first order coincides with $\lambda/2$ in second order (600 nm with 300 nm); a detector sensitive at both sees both; this is inherent in the grating equation and is prevented by order-sorting filters [Palmer 2020]. If 200 nm and 400 nm light are both present, the 400 nm pixel reads both [Morris 2010].</li>
+<li>One design for miniature array spectrometers: a linear-variable filter on the CCD window that blocks second, third and higher orders (200–850 nm and 350–1000 nm versions) [Morris 2010]. A patent for a xenon-source spectrometer combines a variable longpass order-sorting filter with a dichroic balancing filter on fused silica, between grating and detector array [Ave 2021, Ocean Optics].</li>
+<li>CCD polysilicon absorbs UV and limits response below 350 nm; phosphor coatings are one remedy [Morris 2010].</li>
+<li class="inf">For background-subtracted, linear, effectively single-order counts at fixed settings: counts $\approx S(\lambda)\,\eta_{\rm grating}(\lambda)\,QE(\lambda)\,T_{\rm optics}(\lambda)$. A narrow UV-C peak and a broad visible band are weighted differently, so raw peak ratios and band shapes can be distorted until response-corrected. If 265 nm emission reaches the detector in second order, it lands near 530 nm.</li>
+</ul>
+
+<h2>c · Correcting it</h2>
+<ul>
+<li>Spectral stray light in a single-grating spectrograph: ~$10^{-3}$–$10^{-5}$ (monochromatic) and ~$10^{-1}$–$10^{-3}$ (broadband source); at $10^{-3}$, a component at 0.1 % of the broadband source's average signal has a 100 % error. Spectral stray light is often the dominant uncertainty, particularly for single-grating instruments measuring LEDs [Zong 2006].</li>
+<li>A laser-characterized correction matrix lowered the errors by 1–2 orders, to ~$10^{-5}$, in their 15-bit CCD-array test with a bandpass-filtered quartz-tungsten-halogen lamp (very low residuals also needed blocking of off-array radiation) [Zong 2006].</li>
+<li>Stray light includes higher-order diffraction and fluorescence; incandescent calibration lamps peak in the red/NIR, so stray-light errors do not cancel for a test source with a substantially different spectrum [Zong 2006].</li>
+<li>UV irradiance standards (deuterium lamps etc.) agreed within their combined standard uncertainties at NIST over 210–300 nm; in an earlier CCPR comparison (200–400 nm) laboratories disagreed by 5–10 % [Thompson 1998].</li>
+<li class="inf">Practical: response-correct with calibrated D2 + halogen lamps whose ranges overlap; repeat with a longpass filter of measured rejection at λ and transmission at 2λ (correct for its transmission) &mdash; a 2λ feature that vanishes is evidence of second order; compare linewidths with the instrument line-spread function.</li>
+</ul>
+
+<h2>d · UV LED spectra: broad defect bands</h2>
+<ul>
+<li>265 nm LEDs, QW3 device at 1 mA: parasitic components at 249, 308, 337, ~380 and ~506 nm. In its pre-stress spectra they are ≥ 2 orders below the main peak at high current but comparable to or higher than it at low current. Proposed origin of 506 nm: GaN yellow luminescence in the p-contact layer; calibrated spectrometers used [Piva 2024].</li>
+<li>UV-B comparison: main QW peak, an intra-bandgap transition in the QW barriers and a defect-related transition in the p-AlGaN superlattice; for peak 3 the broad shape is cited as a common signature of deep-level intra-gap emission; strongest parasitic 4 % (1 mA, RT; apparently of the main peak) [De Santi 2017].</li>
+<li>265 nm MBE LEDs on bulk AlN (EL from the cleaved edge): main FWHM 5–6 nm, parasitic luminescence up to 400 nm on log scale [Agrawal 2025].</li>
+</ul>
+
+<h2 class="inf">What this suggests for our UV-C LED / LD measurements (inference)</h2>
+<ul class="inf">
+<li>Know your grating's $\lambda_B$ and the detector's UV response; use the response-corrected spectrum for any parasitic/main ratio (integrated power over defined windows, log scale).</li>
+<li>A ~498–530 nm feature from a 249–265 nm emitter: check with a longpass filter first; it may be second order, the band proposed as GaN yellow luminescence (~506 nm in Piva 2024), or both.</li>
+<li>For LD lasing claims, the spectrometer line-spread function sets the linewidth floor; state it, and support lasing with more than linewidth.</li>
+</ul>
+<div class="src">Sources: Palmer, Diffraction Grating Handbook 8th ed. (MKS, 2020); MKS/Newport "Diffraction Grating Efficiency"; R. Morris, Spectroscopy (2010); US 11,060,910 B2 (Ocean Optics, 2021); Zong et al., Appl. Opt. 45, 1111 (2006); Thompson et al., J. Res. Natl. Inst. Stand. Technol. 103, 1 (1998); Wikipedia "Blazed grating"; Piva et al., Semicond. Sci. Technol. 39, 075025 (2024); De Santi et al., Photon. Res. 5, A44 (2017); Agrawal et al., arXiv:2512.23896. Loop notes and Codex reports: (local folder) … loop-d. Mind map: "Spectrometer Grating Mindmap" in the vault.</div>
+</body></html>
