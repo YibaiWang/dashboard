@@ -52,6 +52,10 @@ a.tag{color:var(--ink)}
 a.tag:hover{border-color:var(--ink)}
 .ans{grid-row:1;grid-column:3;font-size:13px;color:var(--muted);display:flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap}
 .q.done .tx{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
+.q .why b{color:var(--ink);font-weight:600}
+details.more{margin-top:26px}
+details.more summary{cursor:pointer;font-size:16px;font-weight:700;padding:6px 0;color:var(--ink)}
+details.more .q .tx{font-weight:500;font-size:15px}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .err{color:var(--you)}
 @media(max-width:600px){.q{grid-template-columns:2.4em minmax(0,1fr)}.ans{grid-row:auto;grid-column:2}}
@@ -67,7 +71,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
     <div class="focus" id="focus"></div>
   </header>
   <div id="themes"></div>
-  <footer>A new batch is written every night at 00:00 CT from the previous day's work and every session's open threads. Each question links to the learning objective it serves.</footer>
+  <footer>A new batch is written every night at 00:00 CT from the previous day's work and every session's open threads: about six ranked questions (open items waiting on you first, then the next experiment or decision, then learning), with lower-priority ones folded under "More". Each question links to the learning objective it serves.</footer>
 </div>
 <script>
 {
@@ -102,23 +106,27 @@ function show(day) {
   document.getElementById("next").disabled = dates.indexOf(day) === 0;
   document.getElementById("note").textContent = day === today ? "" : day < today && dates[0] === day ? "today's batch is not published yet; showing the latest" : "";
   fetch(`questions/${day}.json`, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(b => {
-    const all = b.themes.flatMap(t => t.questions);
-    const nD = all.filter(q => answered[`${day}/${q.id}`]).length;
-    document.getElementById("head").textContent = `${all.length} questions for ${day}`;
+    // ranked form: questions (priority, rank 1 first) + more (lower priority, collapsed); older batches grouped by theme are flattened
+    const Q = Array.isArray(b.questions) ? b.questions.slice().sort((x, y) => (x.rank || 99) - (y.rank || 99))
+      : (b.themes || []).flatMap(t => t.questions.map(q => ({...q, sessions: t.sessions})));
+    const M = Array.isArray(b.more) ? b.more : [];
+    const nD = Q.concat(M).filter(q => answered[`${day}/${q.id}`]).length;
+    document.getElementById("head").textContent = `${Q.length} priority questions for ${day}`;
     document.getElementById("sub").textContent = `${b.intro} Drawn from the work of ${b.covers}; built ${b.built} CT. ${nD} marked answered.`;
-    const byId = Object.fromEntries(all.map(q => [q.id, q]));
-    document.getElementById("focus").innerHTML = (b.focus || []).filter(id => byId[id]).map((id, i) =>
-      `<div class="fq"><b>Focus ${i + 1}</b><a href="#${id}">${esc(byId[id].q)}</a></div>`).join("");
-    document.getElementById("themes").innerHTML = b.themes.map(t => `
-      <h2>${esc(t.name)}</h2><p class="ts">${esc((t.sessions || []).join(" · "))}</p>
-      <ol class="qs">${t.questions.map(q => { const k = `${day}/${q.id}`, n = all.indexOf(q) + 1;
-        return `<li class="q ${answered[k] ? "done" : ""} ${(b.focus || []).includes(q.id) ? "is-focus" : ""}" id="${esc(q.id)}">
-          <span class="n">${n}</span><span class="tx">${esc(q.q)}</span>
-          <label class="ans"><input type="checkbox" data-k="${esc(k)}" ${answered[k] ? "checked" : ""}> answered</label>
-          <p class="why">${esc(q.why)}</p>
+    document.getElementById("focus").innerHTML = "";
+    const objTag = q => q.objective ? `<a class="tag" href="learning.html#${esc(q.objective)}" title="${esc(obj[q.objective] || "")}">${esc(q.objective)}${obj[q.objective] ? " · " + esc(obj[q.objective].split(":")[0].slice(0, 48)) : ""}</a>` : "";
+    const box = k => `<label class="ans"><input type="checkbox" data-k="${esc(k)}" ${answered[k] ? "checked" : ""}> answered</label>`;
+    document.getElementById("themes").innerHTML = `<h2>Ranked: do these first</h2>
+      <ol class="qs">${Q.map((q, i) => { const k = `${day}/${q.id}`;
+        return `<li class="q ${answered[k] ? "done" : ""} ${i < 3 ? "is-focus" : ""}" id="${esc(q.id)}">
+          <span class="n">${q.rank || i + 1}</span><span class="tx">${esc(q.q)}</span>${box(k)}
+          <p class="why"><b>Why now:</b> ${esc(q.why)}</p>
           ${(q.followups || []).length ? `<ul>${q.followups.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
-          <div class="meta"><span class="tag">${esc(TYPE[q.type] || q.type)}</span>${q.objective ? `<a class="tag" href="learning.html#${esc(q.objective)}" title="${esc(obj[q.objective] || "")}">${esc(q.objective)}${obj[q.objective] ? " · " + esc(obj[q.objective].split(":")[0].slice(0, 48)) : ""}</a>` : ""}</div>
-        </li>`; }).join("")}</ol>`).join("");
+          <div class="meta"><span class="tag">${esc(TYPE[q.type] || q.type)}</span>${objTag(q)}${(q.sessions || []).map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>
+        </li>`; }).join("")}</ol>` +
+      (M.length ? `<details class="more"><summary>More (lower priority) · ${M.length}</summary><ol class="qs">${M.map(q => { const k = `${day}/${q.id}`;
+        return `<li class="q ${answered[k] ? "done" : ""}" id="${esc(q.id)}"><span class="n">·</span><span class="tx">${esc(q.q)}</span>${box(k)}
+          <div class="meta"><span class="tag">${esc(TYPE[q.type] || q.type)}</span>${objTag(q)}</div></li>`; }).join("")}</ol></details>` : "");
     document.querySelectorAll(".ans input").forEach(c => c.onchange = () => {
       if (c.checked) answered[c.dataset.k] = 1; else delete answered[c.dataset.k];
       save(); c.closest(".q").classList.toggle("done", c.checked);

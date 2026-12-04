@@ -1,293 +1,157 @@
 {
   "date": "2026-12-04",
   "covers": "2026-12-03",
-  "built": "2026-12-04 01:20",
-  "intro": "Questions a researcher would ask next, drawn from yesterday's work and every session's open threads. Each one names what it would move forward; the follow-ups are the questions you meet on the way to answering it.",
-  "focus": [
-    "q01",
-    "q05",
-    "q09"
-  ],
-  "themes": [
+  "built": "2026-12-04 01:25",
+  "intro": "The questions that most move the current work, ranked: open items waiting on you first, then the next experiment or decision, then learning. Overlapping questions are merged into follow-ups.",
+  "questions": [
     {
-      "name": "LED size and perimeter study (new square-LED mask)",
-      "sessions": [
-        "Laser Diode + LED",
-        "Mask Design"
-      ],
-      "questions": [
-        {
-          "id": "q01",
-          "type": "experiment",
-          "objective": "P8",
-          "q": "Before measuring the new mask, what result would tell you that sidewall leakage dominates over bulk leakage, and what would rule it out?",
-          "why": "Writing the expected outcome down first turns the size series into a test instead of a description.",
-          "followups": [
-            "At which reverse and forward voltages should the area/perimeter split be read, and why there?",
-            "How many devices per size are needed before the perimeter term is larger than the device-to-device spread?",
-            "What else scales with perimeter besides sidewall leakage (contact edge, current crowding), and how would you rule it out?"
-          ]
-        },
-        {
-          "id": "q02",
-          "type": "analysis",
-          "objective": "C2",
-          "q": "If the resistance-times-area of small squares rises above the large ones, how do you tell lateral spreading resistance from a worse p-contact on small mesas?",
-          "why": "Both give the same size trend; only a second structure (the ring-offset series or TLM on the same wafer) separates them.",
-          "followups": [
-            "Does the p-contact offset series hold size fixed, so it isolates the contact-to-edge distance?",
-            "Which estimate of the spreading length do you expect at the measurement current, and does the smallest mesa fall below it?"
-          ]
-        },
-        {
-          "id": "q03",
-          "type": "concept",
-          "objective": "P5",
-          "q": "Round and square LEDs with the same perimeter-to-area ratio: what physical difference besides the corners could make them behave differently?",
-          "why": "The square/round twins on the mask only mean something if the alternatives are listed before the data arrives.",
-          "followups": [
-            "Do the corners crowd current more than a straight edge, and is there a source that shows it?",
-            "Is the p-contact fraction of the mesa the same for the twins?"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Pulsed I-V, heating and drift",
+      "id": "q01",
+      "rank": 1,
+      "type": "analysis",
+      "objective": "P7",
       "sessions": [
         "Laser Diode + LED",
         "Literature Reading"
       ],
-      "questions": [
-        {
-          "id": "q04",
-          "type": "analysis",
-          "objective": "P7",
-          "q": "The long-pulse and DC fit values still look odd after clamp detection: is it heating, a fit-window choice, or a real change in the device?",
-          "why": "It is the main open finding of the LED work, and the pulse-condition trends cannot be read until it is settled.",
-          "followups": [
-            "Does the turn-on voltage shift in the direction heating predicts as pulse width grows?",
-            "If the fit window is fixed in current density for every run, does the odd value persist?"
-          ]
-        },
-        {
-          "id": "q05",
-          "type": "experiment",
-          "objective": "C3",
-          "q": "Which pulse series best separates self-heating from series resistance: varied pulse width at fixed duty cycle, or varied duty cycle at fixed pulse width?",
-          "why": "Both settings change heating, so the plan has to say which thermal regime each series probes before the data can be read.",
-          "followups": [
-            "Does the longest pulse reach thermal steady state, or is a transient thermal impedance needed?",
-            "Can the forward voltage at a small sense current be used as the thermometer on this set-up?"
-          ]
-        },
-        {
-          "id": "q06",
-          "type": "concept",
-          "objective": "P3",
-          "q": "Some devices improve from one repeated sweep to the next: what mechanisms are known for that in Mg-doped p-layers or contacts, and how would you tell them apart?",
-          "why": "Knowing the mechanism decides whether devices should be conditioned before measurement; it is still an open observation.",
-          "followups": [
-            "Does the improvement survive a rest of a day, or does it relax back?",
-            "Is the change in the series-resistance part or in the turn-on part of the curve?"
-          ]
-        }
+      "q": "The long-pulse and DC fit values still look odd after clamp detection: is it self-heating, the fit-window choice, or a real change in the device?",
+      "why": "The card asks for these fit windows to be refit and accepted (waiting on you) before the pulse-condition trends are read.",
+      "followups": [
+        "If the fit window is fixed in current density for every run, does the odd value persist?",
+        "Which pulse series separates heating from resistance: varied pulse width at fixed duty cycle, or varied duty cycle at fixed pulse width, and does the longest pulse reach thermal steady state?",
+        "Can the forward voltage at a small sense current serve as the thermometer on this set-up?"
       ]
     },
     {
-      "name": "Contacts and TLM",
+      "id": "q02",
+      "rank": 2,
+      "type": "decision",
+      "objective": "C1",
       "sessions": [
         "Laser Diode + LED",
         "Literature Reading"
       ],
-      "questions": [
-        {
-          "id": "q07",
-          "type": "decision",
-          "objective": "C1",
-          "q": "With the batch TLM page ready, is there any current range in which p-TLM values on this wafer can be reported, given the leaky junction under the pads?",
-          "why": "Low-current p-TLM on a leaky, non-ohmic contact gives only a rough bound; any reportable range needs a stated reason.",
-          "followups": [
-            "Is any part of the low-bias p-TLM sweep linear, and is that the go-ahead analysis still waiting?",
-            "Would isolated TLM structures on the next mask remove the junction path entirely?"
-          ]
-        },
-        {
-          "id": "q08",
-          "type": "literature",
-          "objective": "F4",
-          "q": "Your p-GaN contact resistivity and sheet resistance: where do they sit against the published range for thin p-GaN caps on UV-C devices?",
-          "why": "A comparison with the literature range tells you whether the contact or the layer is the weak part.",
-          "followups": [
-            "Which anneal ambient did the best published contacts use, and does it match yours?",
-            "Does an oxygen-containing anneal help Ni/Au on your p-GaN, as one recent paper reports?"
-          ]
-        }
+      "q": "With the batch TLM page ready, is there any current range in which p-TLM values on this wafer can be reported, given the leaky junction under the pads?",
+      "why": "The low-bias linearity check is waiting on your go-ahead; it decides whether these p-TLM values can be more than a rough bound.",
+      "followups": [
+        "Is any part of the low-bias p-TLM sweep linear?",
+        "Where do the values sit against the published range for thin p-GaN caps on UV-C devices?",
+        "Would isolated TLM structures on the next mask remove the junction path?"
       ]
     },
     {
-      "name": "Lithography on small samples",
+      "id": "q03",
+      "rank": 3,
+      "type": "experiment",
+      "objective": "C4",
+      "sessions": [
+        "Literature Reading",
+        "Writing"
+      ],
+      "q": "If a visible peak shows up in UV-C spectra, is it real emission or second-order diffraction from the grating, and what quick test settles it?",
+      "why": "The spectrometer question is open and waiting on your grating details; a second-order artefact would be misread as defect emission.",
+      "followups": [
+        "Does a long-pass filter that blocks the UV remove the visible peak?",
+        "What is the grating's blaze wavelength and its efficiency at the emission line?"
+      ]
+    },
+    {
+      "id": "q04",
+      "rank": 4,
+      "type": "experiment",
+      "objective": "F2",
       "sessions": [
         "Writing",
         "Literature Reading"
       ],
-      "questions": [
-        {
-          "id": "q09",
-          "type": "experiment",
-          "objective": "F1",
-          "q": "Ridges came out narrower than designed at the current exposure: what dose and focus matrix finds the window where the ridge width matches the mask?",
-          "why": "The dose test is the next step named in the daily update, and the laser ridge width depends on it.",
-          "followups": [
-            "Is the shrink from overexposure, from the gap between mask and sample, or from the reflow?",
-            "How will you measure ridge width: optical microscope, profilometer or SEM, and with what accuracy?"
-          ]
-        },
-        {
-          "id": "q10",
-          "type": "experiment",
-          "objective": "F2",
-          "q": "Does the water-film mount stay flat enough under vacuum contact for the small samples, and how would you check its effect on resolution?",
-          "why": "The first trial worked; a flatness or resolution check decides whether it becomes the standard mount.",
-          "followups": [
-            "Does the hard bake thin the water film to the point where the sample bonds and cannot be removed?",
-            "Polished or unpolished carrier side: which was used, and does it matter for release?"
-          ]
-        }
+      "q": "Does the water-film mount stay flat enough under vacuum contact for small samples, and how would you check its effect on resolution?",
+      "why": "A trial on a small sample worked and the carrier-side question is still open with you; a flatness or resolution check is the next step.",
+      "followups": [
+        "Polished or unpolished carrier side: which was used, and does it matter for release?",
+        "Does the hard bake thin the film until the sample bonds and cannot be removed?"
       ]
     },
     {
-      "name": "Materials: bulk AlN, SIMS, growth",
+      "id": "q05",
+      "rank": 5,
+      "type": "experiment",
+      "objective": "F1",
       "sessions": [
-        "Writing"
+        "Writing",
+        "Literature Reading"
       ],
-      "questions": [
-        {
-          "id": "q11",
-          "type": "concept",
-          "objective": "M2",
-          "q": "What does growing the AlGaN stack on bulk AlN change for a UV-C laser compared with AlN on sapphire, and what would the diced pieces let you test first?",
-          "why": "Knowing the expected gain (lower dislocation density, thermal conductivity) tells you what to measure on those samples.",
-          "followups": [
-            "How is dislocation density measured, and which XRD reflections indicate it?",
-            "Does dicing damage the edges in a way that matters for later cleaving or facets?"
-          ]
-        },
-        {
-          "id": "q12",
-          "type": "analysis",
-          "objective": "M3",
-          "q": "What question was the SIMS run meant to answer, and what profile would count as a yes?",
-          "why": "SIMS is costly; stating the expected profile first makes the result readable as soon as it comes back.",
-          "followups": [
-            "Which elements and depth range matter: Mg, H, O, Si at the junction?",
-            "Is the depth resolution enough to see a thin p-contact layer?"
-          ]
-        },
-        {
-          "id": "q13",
-          "type": "decision",
-          "objective": "M5",
-          "q": "From the device data so far, what one change would you ask the growth side for on the next wafer?",
-          "why": "Feeding device results back to growth is how the device improves fastest.",
-          "followups": [
-            "Is the largest resistance term the p-layer, the contact or the lateral n-path?",
-            "Which spectroscopy issue was raised in the growth discussion, and does it affect your devices?"
-          ]
-        }
+      "q": "Ridges came out narrower than designed at the current exposure: what dose and focus matrix finds the window where the ridge width matches the mask?",
+      "why": "The dose test is the next lab step, and the laser ridge width depends on it.",
+      "followups": [
+        "Is the narrowing from overexposure, the mask-to-sample gap, or the reflow?",
+        "How will ridge width be measured (microscope, profilometer, SEM), and to what accuracy?"
       ]
     },
     {
-      "name": "Laser-diode groundwork",
+      "id": "q06",
+      "rank": 6,
+      "type": "experiment",
+      "objective": "P8",
       "sessions": [
-        "Mask Design",
-        "Literature Reading",
-        "Obsidian Build"
+        "Laser Diode + LED",
+        "Mask Design"
       ],
-      "questions": [
-        {
-          "id": "q14",
-          "type": "concept",
-          "objective": "L3",
-          "q": "If the new mask includes short laser bars, how does mirror loss grow as the cavity gets shorter, and what threshold gain does that imply?",
-          "why": "The loss budget says whether short cavities can lase at all before fab time is spent on them.",
-          "followups": [
-            "What facet reflectivity do cleaved or etched AlGaN facets give in the UV-C?",
-            "What internal loss is reported for UV-C laser waveguides?"
-          ]
-        },
-        {
-          "id": "q15",
-          "type": "concept",
-          "objective": "L2",
-          "q": "What sets the optical confinement factor of the quantum wells in a UV-C laser stack, and how would you compute it?",
-          "why": "It links the layer stack to threshold, and it is the first useful simulation to run.",
-          "followups": [
-            "Can the existing COMSOL laser model give the mode profile directly?",
-            "How does the confinement change with waveguide Al content and thickness?"
-          ]
-        },
-        {
-          "id": "q16",
-          "type": "literature",
-          "objective": "L6",
-          "q": "In the UV-C laser-diode papers on your slides, what evidence of lasing does each one show, and which is the most convincing?",
-          "why": "Knowing what reviewers accept as lasing evidence sets the test plan for your own laser.",
-          "followups": [
-            "Should the laser-diode papers become their own branch of the mindmap?",
-            "Does your spectrometer resolve the linewidth narrowing a lasing claim needs?"
-          ]
-        }
+      "q": "Before measuring the new square-LED mask, what result would show that sidewall leakage dominates over bulk leakage, and what would rule it out?",
+      "why": "Writing the expected outcome down before the mask is measured turns the size series into a test.",
+      "followups": [
+        "What else scales with perimeter (contact edge, current crowding), and how would you rule it out?",
+        "If small squares show higher resistance-times-area, does the ring-offset series tell lateral spreading from a worse p-contact?",
+        "Round and square twins at equal perimeter-to-area ratio: is their p-contact fraction the same?"
       ]
+    }
+  ],
+  "more": [
+    {
+      "id": "m01",
+      "type": "concept",
+      "objective": "P3",
+      "q": "Some devices improve from one repeated sweep to the next: which mechanisms in Mg-doped layers or contacts are known, and how would you tell them apart?"
     },
     {
-      "name": "Spectroscopy",
-      "sessions": [
-        "Literature Reading",
-        "Writing"
-      ],
-      "questions": [
-        {
-          "id": "q17",
-          "type": "experiment",
-          "objective": "C4",
-          "q": "If a visible peak shows up in UV-C spectra, is it real emission or second-order diffraction from the grating, and what quick test settles it?",
-          "why": "A second-order artefact would be misread as defect emission.",
-          "followups": [
-            "Does a long-pass filter that blocks the UV remove the visible peak?",
-            "What is the grating's blaze wavelength and its efficiency at the emission line?"
-          ]
-        }
-      ]
+      "id": "m02",
+      "type": "concept",
+      "objective": "L3",
+      "q": "If the new mask includes short laser bars, how does mirror loss grow as the cavity shortens, and what threshold gain does that imply?"
     },
     {
-      "name": "Analysis practice",
-      "sessions": [
-        "Laser Diode + LED"
-      ],
-      "questions": [
-        {
-          "id": "q18",
-          "type": "analysis",
-          "objective": "C5",
-          "q": "For each number reported from the analyzers, are both the fit uncertainty and the spread between nominally identical devices stated?",
-          "why": "They measure different things: the fit error says how well one device is known, the spread says whether a difference between conditions is real.",
-          "followups": [
-            "How many devices of one design are on the new mask?",
-            "Should accepted fit windows be reviewed by a second person before results are reported?"
-          ]
-        },
-        {
-          "id": "q19",
-          "type": "decision",
-          "objective": "R2",
-          "q": "Of this week's open measurements (pulse series, TLM versions, new mask), which answers a question you will report, and which can wait?",
-          "why": "Choosing one question per week keeps the weekly report focused.",
-          "followups": [
-            "What figure would each measurement produce, and who would read it?"
-          ]
-        }
-      ]
+      "id": "m03",
+      "type": "concept",
+      "objective": "L2",
+      "q": "What sets the optical confinement factor of the quantum wells, and can the existing COMSOL model compute it?"
+    },
+    {
+      "id": "m04",
+      "type": "concept",
+      "objective": "M2",
+      "q": "What does growing the stack on bulk AlN change for a UV-C laser compared with AlN on sapphire, and what would the diced pieces test first?"
+    },
+    {
+      "id": "m05",
+      "type": "analysis",
+      "objective": "M3",
+      "q": "What question was the SIMS work meant to answer, and what profile would count as a yes?"
+    },
+    {
+      "id": "m06",
+      "type": "decision",
+      "objective": "M5",
+      "q": "From the device data so far, what one change would you ask the growth side for on the next wafer?"
+    },
+    {
+      "id": "m07",
+      "type": "literature",
+      "objective": "L6",
+      "q": "In the UV-C laser-diode papers on your slides, what evidence of lasing does each one show, and which is most convincing?"
+    },
+    {
+      "id": "m08",
+      "type": "analysis",
+      "objective": "C5",
+      "q": "For each number reported from the analyzers, are both the fit uncertainty and the device-to-device spread stated?"
     }
   ]
 }

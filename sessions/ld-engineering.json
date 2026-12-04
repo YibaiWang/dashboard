@@ -7,6 +7,10 @@
   "done": [
     {
       "time": "2026-12-04 01:25",
+      "item": "Daily questions compacted: about six ranked priority questions per day with a one-line reason each (items waiting on the user first, then the next experiment or decision, then learning), the rest folded under 'More'; today's batch, the page, the nightly prompt and its checker updated, checked by Codex"
+    },
+    {
+      "time": "2026-12-04 01:25",
       "item": "Learning map (tracks of objectives with status and a twelve-week plan) and a daily question batch page for this dashboard, with a nightly 00:00 job that writes the next day's researcher questions from all sessions; first batch and the nightly run checked by Codex"
     },
     {
@@ -60,10 +64,6 @@
     {
       "time": "2026-12-02 14:06",
       "item": "TLM analyzer version comparison: one I-V + TLM row per version again, Fig. 1-style current cursor, two copyable tables (with / without uncertainties), two-image figure export, report-current row at the bottom of the summary tables, Methods folded"
-    },
-    {
-      "date": "2026-12-02",
-      "item": "TLM analyzer: separate current slider for the version comparison, kept in sync with dragging and the report-current box"
     }
   ],
   "findings": [
