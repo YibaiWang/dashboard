@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 13:17",
+ "built": "2026-12-04 13:30",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 13:30",
+   "session": "Project Manager",
+   "item": "Dashboard: the five Literature Reading mindmaps are now locked (encrypted, open with the user's passphrase); research answers stay public",
+   "color": "orange"
+  },
   {
    "time": "2026-12-04 13:17",
    "session": "Project Manager",
@@ -355,22 +361,20 @@
    "session": "Literature Reading",
    "item": "Junction self-heating formulas (typeset HTML)",
    "color": "yellow"
-  },
-  {
-   "time": "2026-12-01",
-   "session": "Literature Reading",
-   "item": "Literature on pulse width and duty cycle vs series resistance and turn-on voltage",
-   "color": "yellow"
   }
  ],
  "sessions": [
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 13:17",
+   "updated": "2026-12-04 13:30",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
    "done": [
+    {
+     "time": "2026-12-04 13:30",
+     "item": "Dashboard: the five Literature Reading mindmaps are now locked (encrypted, open with the user's passphrase); research answers stay public"
+    },
     {
      "time": "2026-12-04 13:17",
      "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice"
@@ -946,12 +950,12 @@
    "files": [
     {
      "title": "Mindmap: PhD mindmap (UV-C AlGaN)",
-     "href": "files/literature-reading/mindmap-phd-mindmap-uv-c-algan-4bc8e5.canvas",
+     "href": "files/literature-reading/mindmap-phd-mindmap-uv-c-algan-4bc8e5.canvas.enc",
      "kind": "canvas",
-     "locked": false,
+     "locked": true,
      "updated": "2026-12-04 01:37",
      "size": 21973,
-     "group": "Mindmaps"
+     "group": "Mindmaps (locked)"
     },
     {
      "title": "Reading report: Cho 2020, uvc ncontact twostep",
@@ -1000,12 +1004,12 @@
     },
     {
      "title": "Mindmap: pre-metal surface clean",
-     "href": "files/literature-reading/mindmap-pre-metal-surface-clean-58cf30.canvas",
+     "href": "files/literature-reading/mindmap-pre-metal-surface-clean-58cf30.canvas.enc",
      "kind": "canvas",
-     "locked": false,
+     "locked": true,
      "updated": "2026-12-04 01:09",
      "size": 17475,
-     "group": "Mindmaps"
+     "group": "Mindmaps (locked)"
     },
     {
      "title": "Answer: p-GaN activation",
@@ -1018,21 +1022,21 @@
     },
     {
      "title": "Mindmap: p-GaN activation",
-     "href": "files/literature-reading/mindmap-p-gan-activation-5d41ac.canvas",
+     "href": "files/literature-reading/mindmap-p-gan-activation-5d41ac.canvas.enc",
      "kind": "canvas",
-     "locked": false,
+     "locked": true,
      "updated": "2026-12-02 14:12",
      "size": 19974,
-     "group": "Mindmaps"
+     "group": "Mindmaps (locked)"
     },
     {
      "title": "Mindmap: etch chemistry",
-     "href": "files/literature-reading/mindmap-etch-chemistry-04d53b.canvas",
+     "href": "files/literature-reading/mindmap-etch-chemistry-04d53b.canvas.enc",
      "kind": "canvas",
-     "locked": false,
+     "locked": true,
      "updated": "2026-12-02 14:08",
      "size": 15278,
-     "group": "Mindmaps"
+     "group": "Mindmaps (locked)"
     },
     {
      "title": "Answer: spectrometer grating and UV LED spectra",
@@ -1045,12 +1049,12 @@
     },
     {
      "title": "Mindmap: spectrometer grating",
-     "href": "files/literature-reading/mindmap-spectrometer-grating-30b4d5.canvas",
+     "href": "files/literature-reading/mindmap-spectrometer-grating-30b4d5.canvas.enc",
      "kind": "canvas",
-     "locked": false,
+     "locked": true,
      "updated": "2026-12-02 12:23",
      "size": 9167,
-     "group": "Mindmaps"
+     "group": "Mindmaps (locked)"
     },
     {
      "title": "Answer: etch chemistry for AlN/AlGaN/GaN",
