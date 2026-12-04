@@ -206,10 +206,14 @@ class Publisher:
                     self.warn.append("%s: a file could not be published (%s)" % (owner, x.__class__.__name__))
                     f = None
                 if f:
+                    # list order: by file name (dates) when the entry asks for it, else newest file first
+                    f["_k"] = os.path.basename(s) if e.get("order") == "name" else f["updated"]
                     g = e.get("group", "")
                     f["group"] = g if isinstance(g, str) and len(g) <= 80 and self.public_ok(g) else ""
                     out.append(f)
-        out.sort(key=lambda f: f["updated"], reverse=True)
+        out.sort(key=lambda f: f["_k"], reverse=True)
+        for f in out:
+            f.pop("_k", None)
         return out
 
     def session_files(self, slug):
