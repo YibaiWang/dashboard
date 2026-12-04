@@ -162,6 +162,98 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 @media(max-width:860px){.top{grid-template-columns:1fr}.two{grid-template-columns:1fr}.panels{grid-template-columns:1fr}.panel>.fill{flex:none;max-height:520px}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.row{grid-template-columns:minmax(0,1fr) 2.5em;gap:4px 10px}.rname{grid-column:1/-1}.fg{padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){#tip{transition:none}}
+/* ===== Alternative styles (Display > Style). Original CSS, no external libraries; directions from
+   terminal UIs (WebTUI, terminal.css), the Swiss International Typographic Style, and neo-brutalist bento grids. ===== */
+
+/* --- Terminal: monospace, box-drawn panels titled on their border, [ ] checkboxes, square marks --- */
+html[data-style=terminal]{--bg:light-dark(#f3f0e8,#0c0e0b);--panel:var(--bg);--ink:light-dark(#1c2118,#d5e2c4);
+  --muted:light-dark(#5e6655,#7d896e);--line:light-dark(#9fa592,#34402c);--rule:var(--line);--you:light-dark(#b3261e,#ff7a59);
+  --gh:light-dark(#3b4a5c,#8fb3d9);--data:light-dark(#8a7a3c,#c9b25e);--sess:light-dark(#b9bdaf,#46523d)}
+html[data-style=terminal] body{font:14.5px/1.55 ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",Menlo,monospace}
+html[data-style=terminal] h1{font-size:clamp(22px,2.6vw,32px);letter-spacing:0;font-weight:700;max-width:60ch}
+html[data-style=terminal] h1::before{content:"$ ";color:var(--muted)}
+html[data-style=terminal] h1 em{background:var(--you);color:var(--bg);padding:0 .25em}
+html[data-style=terminal] .top{border-bottom:1px dashed var(--line)}
+html[data-style=terminal] .fg{border-left:1px dashed var(--line)}
+html[data-style=terminal] .fg b{font-size:clamp(22px,2.6vw,30px)}
+html[data-style=terminal] .panel,html[data-style=terminal] .card,html[data-style=terminal] .tcard,html[data-style=terminal] .board{
+  position:relative;border:1px solid var(--line);border-radius:0;background:var(--bg);padding:22px 18px 14px;box-shadow:none}
+html[data-style=terminal] .board{margin-top:26px}
+html[data-style=terminal] .panel>h2,html[data-style=terminal] .board>h2,html[data-style=terminal] .vpanel>h2{
+  position:absolute;top:-.8em;left:12px;margin:0;padding:0 6px;background:var(--bg);font-size:14px;font-weight:700;letter-spacing:0}
+html[data-style=terminal] .panel>h2::before,html[data-style=terminal] .board>h2::before{content:"┤ "}
+html[data-style=terminal] .panel>h2::after,html[data-style=terminal] .board>h2::after{content:" ├"}
+html[data-style=terminal] #tasks.vpanel{border:1px solid var(--line);padding:26px 18px 18px;position:relative}
+html[data-style=terminal] .card h3,html[data-style=terminal] .tcard h3{font-size:15.5px}
+html[data-style=terminal] .cards .card{border-top:1px solid var(--line);border-left:4px solid var(--sc,var(--line))}
+html[data-style=terminal] .rname{border-left-width:2px}
+html[data-style=terminal] .seg,html[data-style=terminal] .seg:first-child,html[data-style=terminal] .seg:last-child,html[data-style=terminal] .legend i{border-radius:0}
+html[data-style=terminal] .track{height:16px}
+html[data-style=terminal] .todo li{grid-template-columns:3.4ch minmax(0,1fr)}
+html[data-style=terminal] .todo .box{border:0;width:auto;height:auto;margin:0}
+html[data-style=terminal] .todo .box::before{content:"[ ]";color:var(--you);font-weight:700}
+html[data-style=terminal] .sdot,html[data-style=terminal] .st::before,html[data-style=terminal] .card ul li::before,html[data-style=terminal] .serial .parts li::before{border-radius:0}
+html[data-style=terminal] .tag{border-radius:0}
+html[data-style=terminal] .tcard .big{font-size:24px}
+html[data-style=terminal] .dmenu{border-radius:0;box-shadow:none}
+
+/* --- Swiss: Helvetica, hairline rules, flush-left grid, no boxes, one red accent, very large numerals --- */
+html[data-style=swiss]{--bg:light-dark(#f1f0ec,#0f0f0f);--panel:transparent;--ink:light-dark(#0f0f0f,#f1f0ec);--muted:light-dark(#5a5a5a,#a8a8a8);
+  --line:light-dark(#0f0f0f,#f1f0ec);--rule:var(--ink);--you:light-dark(#e4002b,#ff3a55);--gh:light-dark(#0f0f0f,#f1f0ec);
+  --data:light-dark(#8c8c8c,#8c8c8c);--sess:light-dark(#cfcdc6,#3a3a3a)}
+html[data-style=swiss] body{font:16px/1.45 "Helvetica Neue",Helvetica,Arial,"Nimbus Sans",sans-serif}
+html[data-style=swiss] h1{font-size:clamp(40px,5.6vw,84px);line-height:.95;letter-spacing:-.035em;font-weight:600;max-width:16ch}
+html[data-style=swiss] h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.09em}
+html[data-style=swiss] .top{border-bottom:6px solid var(--ink)}
+html[data-style=swiss] .fg{border-left:0;border-top:2px solid var(--ink);padding:8px 14px 0 0;margin-right:14px}
+html[data-style=swiss] .fg b{font-size:clamp(40px,4.6vw,68px);font-weight:600;letter-spacing:-.03em}
+html[data-style=swiss] .fg span{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
+html[data-style=swiss] .panel,html[data-style=swiss] .card,html[data-style=swiss] .tcard{background:transparent;border:0;border-top:2px solid var(--ink);border-radius:0;padding:12px 0 0;box-shadow:none}
+html[data-style=swiss] .cards .card{border-top:6px solid var(--sc,var(--ink))}
+html[data-style=swiss] .panels,html[data-style=swiss] .cards,html[data-style=swiss] .tgrid{gap:40px}
+html[data-style=swiss] .row{border-top:1px solid var(--ink)}
+html[data-style=swiss] .row:last-child{border-bottom:1px solid var(--ink)}
+html[data-style=swiss] .seg,html[data-style=swiss] .seg:first-child,html[data-style=swiss] .seg:last-child{border-radius:0}
+html[data-style=swiss] .track{height:28px;gap:0}
+html[data-style=swiss] .seg+.seg{border-left:2px solid var(--bg)}
+html[data-style=swiss] .todo li,html[data-style=swiss] .feed li,html[data-style=swiss] .serial li{border-top:1px solid var(--line)}
+html[data-style=swiss] .todo .box{border-radius:0;border-width:2px}
+html[data-style=swiss] .sdot,html[data-style=swiss] .tag{border-radius:0}
+html[data-style=swiss] .tcard .big{font-size:56px;letter-spacing:-.03em;font-weight:600}
+html[data-style=swiss] .serial .no{color:var(--you);font-size:20px;font-weight:600}
+html[data-style=swiss] .dmenu{border-radius:0;border:2px solid var(--ink);background:var(--bg);box-shadow:none}
+
+/* --- Bento: thick outlines, hard offset shadows, chunky rounded tiles, session-tinted cards --- */
+html[data-style=bento]{--bg:light-dark(#f4ecdc,#17140f);--panel:light-dark(#fffaf0,#231f18);--ink:light-dark(#111,#f4ecdc);
+  --muted:light-dark(#4f4a42,#b9b0a0);--line:light-dark(#111,#f4ecdc);--rule:var(--ink);--you:light-dark(#ff4d2e,#ff6a4d);
+  --gh:light-dark(#2b2b2b,#d9d2c3);--data:light-dark(#9a8f7c,#8d8473);--sess:light-dark(#d9cfbd,#4a4438);--pop:light-dark(#ffd23f,#3f350c)}
+html[data-style=bento] body{font-weight:500}
+html[data-style=bento] .top,html[data-style=bento] .board,html[data-style=bento] .panel,html[data-style=bento] .card,html[data-style=bento] .tcard{
+  background:var(--panel);border:2.5px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px 22px}
+html[data-style=bento] .top{background:var(--pop);border-bottom:2.5px solid var(--ink)}
+html[data-style=bento] .board{margin-top:26px}
+html[data-style=bento] .nav .disp{top:18px;right:22px}
+html[data-style=terminal] .nav .disp{top:0}
+html[data-style=bento] .fg{border:2.5px solid var(--ink);border-radius:14px;background:var(--panel);margin:4px;padding:8px 12px}
+html[data-style=bento] .fg.you{background:var(--you)}
+html[data-style=bento] .fg.you b,html[data-style=bento] .fg.you span{color:#111}
+html[data-style=bento] h1 em{background:var(--panel);border:2.5px solid var(--ink);border-radius:10px;padding:0 .2em}
+html[data-style=bento] .cards .card{border-top:2.5px solid var(--ink);background:color-mix(in oklab,var(--sc,var(--panel)) 16%,var(--panel))}
+html[data-style=bento] .card,html[data-style=bento] .tcard{transition:transform .12s,box-shadow .12s}
+html[data-style=bento] .card:hover,html[data-style=bento] .tcard:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+html[data-style=bento] .row{border-top:0}
+html[data-style=bento] .row:last-child{border-bottom:0}
+html[data-style=bento] .rname{border:2px solid var(--ink);border-radius:10px;background:color-mix(in oklab,var(--sc,var(--panel)) 22%,var(--panel));padding:4px 10px}
+html[data-style=bento] .track{height:26px;gap:4px}
+html[data-style=bento] .seg,html[data-style=bento] .seg:first-child,html[data-style=bento] .seg:last-child{border-radius:8px;border:2px solid var(--ink)}
+html[data-style=bento] .todo .box{border-radius:5px;border-color:var(--ink);background:var(--panel)}
+html[data-style=bento] .tag{border:2px solid var(--ink);border-radius:999px;color:var(--ink)}
+html[data-style=bento] .tcard .big{font-size:40px}
+html[data-style=bento] .dmenu{border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink)}
+@media(prefers-reduced-motion:reduce){html[data-style=bento] .card,html[data-style=bento] .tcard{transition:none}}
+/* Session colours off: void --sc everywhere (it is set inline), so every style falls back to its neutral colour */
+html[data-scol=off] [style*="--sc"]{--sc:initial!important}
+
 </style>
 </head>
 <body>
@@ -171,6 +263,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
       <nav class="nav" aria-label="Pages"><a class="tab" href="#board" data-tab="board" aria-current="page">Board</a><a class="tab" href="#rules" data-tab="rules">Rules</a><a class="tab" href="#tasks" data-tab="tasks">Timed tasks</a><a href="learning.html" data-optional hidden>Learning map</a><a href="questions.html" data-optional hidden>Today's questions</a>
         <details class="disp"><summary>Display ▾</summary>
           <div class="dmenu" role="group" aria-label="Display options">
+            <label for="o-style">Style</label><select id="o-style" data-opt="style"><option value="board">Board (default)</option><option value="terminal">Terminal</option><option value="swiss">Swiss poster</option><option value="bento">Bento blocks</option></select>
             <label for="o-theme">Theme</label><select id="o-theme" data-opt="theme"><option value="auto">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select>
             <label for="o-width">Width</label><select id="o-width" data-opt="width"><option value="wide">Wide</option><option value="standard">Standard</option><option value="full">Full screen</option></select>
             <label for="o-density">Density</label><select id="o-density" data-opt="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
@@ -245,16 +338,16 @@ const norm = o => {
 };
 
 // Display options: saved in this browser only (localStorage), applied as attributes on <html>.
-const OPT_DEF = {theme: "auto", width: "wide", density: "comfortable", accent: "brick", scol: "on", sort: "updated", feed: "20"};
+const OPT_DEF = {style: "board", theme: "auto", width: "wide", density: "comfortable", accent: "brick", scol: "on", sort: "updated", feed: "20"};
 let OPT = {...OPT_DEF};
-const OPT_OK = {theme: ["auto","light","dark"], width: ["wide","standard","full"], density: ["comfortable","compact"],
+const OPT_OK = {style: ["board","terminal","swiss","bento"], theme: ["auto","light","dark"], width: ["wide","standard","full"], density: ["comfortable","compact"],
   accent: ["brick","orange","blue","violet","ink"], scol: ["on","off"], sort: ["updated","waiting","name"], feed: ["20","10","60"]};
 try { const saved = JSON.parse(localStorage.getItem("dash-opts") || "{}");
   if (saved && typeof saved === "object") for (const k of Object.keys(OPT_DEF)) if (OPT_OK[k].includes(saved[k])) OPT[k] = saved[k]; } catch (e) {}
 const applyOpts = () => {
   const h = document.documentElement;
   if (OPT.theme === "auto") h.removeAttribute("data-theme"); else h.dataset.theme = OPT.theme;
-  h.dataset.width = OPT.width; h.dataset.density = OPT.density; h.dataset.accent = OPT.accent; h.dataset.scol = OPT.scol;
+  h.dataset.style = OPT.style; h.dataset.width = OPT.width; h.dataset.density = OPT.density; h.dataset.accent = OPT.accent; h.dataset.scol = OPT.scol;
   document.querySelectorAll("[data-opt]").forEach(el => { el.value = OPT[el.dataset.opt]; });
 };
 let rerender = () => {};

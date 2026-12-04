@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04 01:17",
+ "built": "2026-12-04 01:26",
  "tz": "CT",
  "recent": [
   {
@@ -7,6 +7,12 @@
    "session": "Laser Diode + LED",
    "item": "Learning map (tracks of objectives with status and a twelve-week plan) and a daily question batch page for this dashboard, with a nightly 00:00 job that writes the next day's researcher questions from all sessions; first batch and the nightly run checked by Codex",
    "color": "green"
+  },
+  {
+   "time": "2026-12-04 01:25",
+   "session": "Project Manager",
+   "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked",
+   "color": "orange"
   },
   {
    "time": "2026-12-04 01:13",
@@ -355,12 +361,6 @@
    "session": "Obsidian Build",
    "item": "Added TLM (Berger 1972) and the Lambert-W exact diode solution (Banwell & Jayakumar 2000) under Characterization",
    "color": "purple"
-  },
-  {
-   "time": "2026-11-23",
-   "session": "Obsidian Build",
-   "item": "Added Nagoya University under Fabrication, worded for AlGaN UV-C devices",
-   "color": "purple"
   }
  ],
  "sessions": [
@@ -510,10 +510,14 @@
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 01:13",
+   "updated": "2026-12-04 01:25",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
    "done": [
+    {
+     "time": "2026-12-04 01:25",
+     "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked"
+    },
     {
      "time": "2026-12-04 01:13",
      "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
@@ -571,11 +575,11 @@
      "waits": "user"
     },
     {
-     "text": "Obsidian topics in the learning map: handed to the Laser Diode + LED session, which owns that page",
+     "text": "Today's questions: cut to the top-priority few, handed to the Laser Diode + LED session",
      "waits": "session"
     }
    ],
-   "next": "Confirm the learning map shows the Obsidian topics once Laser Diode + LED adds them.",
+   "next": "Confirm Today's questions shows the compact, ranked batch once Laser Diode + LED changes it.",
    "color": "orange"
   },
   {

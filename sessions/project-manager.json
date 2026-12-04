@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-04 01:13",
+  "updated": "2026-12-04 01:25",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
   "done": [
+    {
+      "time": "2026-12-04 01:25",
+      "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked"
+    },
     {
       "time": "2026-12-04 01:13",
       "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
@@ -58,7 +62,7 @@
   ],
   "open": [
     "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog) (user)",
-    "Obsidian topics in the learning map: handed to the Laser Diode + LED session, which owns that page (session)"
+    "Today's questions: cut to the top-priority few, handed to the Laser Diode + LED session (session)"
   ],
-  "next": "Confirm the learning map shows the Obsidian topics once Laser Diode + LED adds them."
+  "next": "Confirm Today's questions shows the compact, ranked batch once Laser Diode + LED changes it."
 }
