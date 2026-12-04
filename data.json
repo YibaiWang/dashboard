@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 16:49",
+ "built": "2026-12-04 16:52",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-04 16:52",
+   "session": "读博日记 + daily update",
+   "item": "Diary TL;DR reworked into a summary of each day (day in brief, findings by theme, what was built, open threads) instead of a question list; all days regenerated",
+   "color": "pink"
+  },
   {
    "time": "2026-12-04 16:48",
    "session": "Writing",
@@ -355,15 +361,60 @@
    "session": "读博日记 + daily update",
    "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK",
    "color": "pink"
-  },
-  {
-   "time": "2026-12-02 13:58",
-   "session": "Literature Reading",
-   "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page",
-   "color": "yellow"
   }
  ],
  "sessions": [
+  {
+   "session": "读博日记 + daily update",
+   "project": "PhD diary log and daily update emails",
+   "updated": "2026-12-04 16:52",
+   "status": "active",
+   "conclusion": "Every night an unattended run summarises the previous day of research: the day in brief, the findings extracted by theme, what was built and what is still open, Codex-checked. Every Sunday night a longer verified weekly report covers the week. Daily update emails are drafted on request and left for the user to review and send.",
+   "done": [
+    {
+     "time": "2026-12-04 16:52",
+     "item": "Diary TL;DR reworked into a summary of each day (day in brief, findings by theme, what was built, open threads) instead of a question list; all days regenerated"
+    },
+    {
+     "time": "2026-12-04 14:35",
+     "item": "Diary switched from a question log to a nightly research TL;DR (non-research and gibberish dropped); all past days regenerated, plus the 11-16 weekly report"
+    },
+    {
+     "time": "2026-12-04 01:01",
+     "item": "Weekly research report automated: every Sunday night an unattended run writes a Codex-verified Q&A report for the week; first report (week of 11-23) delivered"
+    },
+    {
+     "time": "2026-12-02 13:58",
+     "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
+    },
+    {
+     "item": "Nightly diary run up to date",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Diary builder and daily scheduled task set up",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Daily-update email format set up; drafts are never sent automatically",
+     "time": "2026-12-01"
+    }
+   ],
+   "findings": [],
+   "open": [
+    {
+     "text": "First scheduled weekly run is Sunday 2026-12-06 23:00; review its To-confirm list",
+     "waits": "user"
+    }
+   ],
+   "next": "Check the first scheduled nightly TL;DR (2026-12-05 02:00) and weekly report (2026-12-06 23:00).",
+   "color": "pink",
+   "files": []
+  },
   {
    "session": "Writing",
    "project": "Emails, daily updates and small analyzer requests",
@@ -991,53 +1042,6 @@
    ]
   },
   {
-   "session": "读博日记 + daily update",
-   "project": "PhD diary log and daily update emails",
-   "updated": "2026-12-04 14:35",
-   "status": "active",
-   "conclusion": "Every night an unattended run turns the previous day into a short TL;DR of the research questions asked (one line per question, two-sentence answer, evidence tag), Codex-checked. Every Sunday night a longer verified weekly report covers the week. Daily update emails are drafted on request and left for the user to review and send.",
-   "done": [
-    {
-     "time": "2026-12-04 14:35",
-     "item": "Diary switched from a question log to a nightly research TL;DR (non-research and gibberish dropped); all past days regenerated, plus the 11-16 weekly report"
-    },
-    {
-     "time": "2026-12-04 01:01",
-     "item": "Weekly research report automated: every Sunday night an unattended run writes a Codex-verified Q&A report for the week; first report (week of 11-23) delivered"
-    },
-    {
-     "time": "2026-12-02 13:58",
-     "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
-    },
-    {
-     "item": "Nightly diary run up to date",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Diary builder and daily scheduled task set up",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Daily-update email format set up; drafts are never sent automatically",
-     "time": "2026-12-01"
-    }
-   ],
-   "findings": [],
-   "open": [
-    {
-     "text": "First scheduled weekly run is Sunday 2026-12-06 23:00; review its To-confirm list",
-     "waits": "user"
-    }
-   ],
-   "next": "Check the first scheduled nightly TL;DR (2026-12-05 02:00) and weekly report (2026-12-06 23:00).",
-   "color": "pink",
-   "files": []
-  },
-  {
    "session": "Obsidian Build",
    "project": "PhD Mindmap (Obsidian canvas, AlGaN UV-C LED / laser diode literature)",
    "updated": "2026-12-04 01:37",
@@ -1401,32 +1405,32 @@
     "state": "ok"
    },
    "latest": {
-    "summary": "2026-12-03: 6 findings across 3 themes",
+    "summary": "2026-12-03: 8 findings across 2 themes",
     "days": [
      {
       "day": "2026-11-24",
-      "entries": 6,
-      "sessions": 3
-     },
-     {
-      "day": "2026-11-25",
-      "entries": 2,
+      "entries": 8,
       "sessions": 2
      },
      {
+      "day": "2026-11-25",
+      "entries": 8,
+      "sessions": 3
+     },
+     {
       "day": "2026-11-26",
-      "entries": 1,
+      "entries": 2,
       "sessions": 1
      },
      {
       "day": "2026-11-30",
-      "entries": 2,
-      "sessions": 1
+      "entries": 7,
+      "sessions": 2
      },
      {
       "day": "2026-12-01",
-      "entries": 12,
-      "sessions": 5
+      "entries": 10,
+      "sessions": 4
      },
      {
       "day": "2026-12-02",
@@ -1435,28 +1439,19 @@
      },
      {
       "day": "2026-12-03",
-      "entries": 6,
-      "sessions": 3
+      "entries": 8,
+      "sessions": 2
      }
     ]
    },
    "files": [
     {
-     "title": "Research TL;DR: tldr-2026-12-02",
-     "href": "files/task-diary/research-tl-dr-tldr-2026-12-02-96df36.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 16:06",
-     "size": 10266,
-     "group": ""
-    },
-    {
      "title": "Research TL;DR: tldr-2026-12-03",
      "href": "files/task-diary/research-tl-dr-tldr-2026-12-03-af1892.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-04 14:19",
-     "size": 7900,
+     "updated": "2026-12-04 16:51",
+     "size": 8802,
      "group": ""
     },
     {
@@ -1464,8 +1459,8 @@
      "href": "files/task-diary/research-tl-dr-tldr-2026-12-01-fa7038.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-04 14:12",
-     "size": 12000,
+     "updated": "2026-12-04 16:48",
+     "size": 8799,
      "group": ""
     },
     {
@@ -1473,8 +1468,8 @@
      "href": "files/task-diary/research-tl-dr-tldr-2026-11-30-cd352e.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-04 14:06",
-     "size": 5745,
+     "updated": "2026-12-04 16:40",
+     "size": 7889,
      "group": ""
     },
     {
@@ -1482,8 +1477,8 @@
      "href": "files/task-diary/research-tl-dr-tldr-2026-11-26-478264.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-04 14:03",
-     "size": 4778,
+     "updated": "2026-12-04 16:36",
+     "size": 5925,
      "group": ""
     },
     {
@@ -1491,8 +1486,8 @@
      "href": "files/task-diary/research-tl-dr-tldr-2026-11-25-604e03.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-04 14:02",
-     "size": 5704,
+     "updated": "2026-12-04 16:34",
+     "size": 6664,
      "group": ""
     },
     {
@@ -1500,8 +1495,17 @@
      "href": "files/task-diary/research-tl-dr-tldr-2026-11-24-6e789b.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-04 14:00",
-     "size": 8428,
+     "updated": "2026-12-04 16:32",
+     "size": 8598,
+     "group": ""
+    },
+    {
+     "title": "Research TL;DR: tldr-2026-12-02",
+     "href": "files/task-diary/research-tl-dr-tldr-2026-12-02-96df36.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-04 16:06",
+     "size": 10266,
      "group": ""
     }
    ]

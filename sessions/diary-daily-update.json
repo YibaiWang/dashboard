@@ -1,10 +1,14 @@
 {
   "session": "读博日记 + daily update",
   "project": "PhD diary log and daily update emails",
-  "updated": "2026-12-04 14:35",
+  "updated": "2026-12-04 16:52",
   "status": "active",
-  "conclusion": "Every night an unattended run turns the previous day into a short TL;DR of the research questions asked (one line per question, two-sentence answer, evidence tag), Codex-checked. Every Sunday night a longer verified weekly report covers the week. Daily update emails are drafted on request and left for the user to review and send.",
+  "conclusion": "Every night an unattended run summarises the previous day of research: the day in brief, the findings extracted by theme, what was built and what is still open, Codex-checked. Every Sunday night a longer verified weekly report covers the week. Daily update emails are drafted on request and left for the user to review and send.",
   "done": [
+    {
+      "time": "2026-12-04 16:52",
+      "item": "Diary TL;DR reworked into a summary of each day (day in brief, findings by theme, what was built, open threads) instead of a question list; all days regenerated"
+    },
     {
       "time": "2026-12-04 14:35",
       "item": "Diary switched from a question log to a nightly research TL;DR (non-research and gibberish dropped); all past days regenerated, plus the 11-16 weekly report"
