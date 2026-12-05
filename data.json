@@ -1,5 +1,5 @@
 {
- "built": "2026-12-05 11:35",
+ "built": "2026-12-05 11:39",
  "tz": "CT",
  "recent": [
   {
@@ -786,6 +786,15 @@
    "color": "yellow",
    "files": [
     {
+     "title": "Mindmap: PhD mindmap (UV-C AlGaN)",
+     "href": "files/literature-reading/mindmap-phd-mindmap-uv-c-algan-4bc8e5.canvas.enc",
+     "kind": "canvas",
+     "locked": true,
+     "updated": "2026-12-05 11:38",
+     "size": 22440,
+     "group": "Mindmaps (locked)"
+    },
+    {
      "title": "Answer: research directions from the fastLEDtestv2 mask",
      "href": "files/literature-reading/answer-research-directions-from-the-fastledtestv2-mask-23206b.html.enc",
      "kind": "html",
@@ -811,15 +820,6 @@
      "updated": "2026-12-04 15:58",
      "size": 14994,
      "group": "Research answers"
-    },
-    {
-     "title": "Mindmap: PhD mindmap (UV-C AlGaN)",
-     "href": "files/literature-reading/mindmap-phd-mindmap-uv-c-algan-4bc8e5.canvas.enc",
-     "kind": "canvas",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 21973,
-     "group": "Mindmaps (locked)"
     },
     {
      "title": "Reading report: Cho 2020, uvc ncontact twostep",
@@ -1572,11 +1572,11 @@
     "state": "ok"
    },
    "latest": {
-    "summary": "2026-12-04: 6 ranked questions, 8 more",
+    "summary": "2026-12-05: 7 ranked questions, 8 more",
     "items": [
-     "The long-pulse and DC fit values still look odd after clamp detection: is it self-heating, the fit-window choice, or a real change in the device?",
-     "With the batch TLM page ready, is there any current range in which p-TLM values on this wafer can be reported, given the leaky junction under the pads?",
-     "If a visible peak shows up in UV-C spectra, is it real emission or second-order diffraction from the grating, and what quick test settles it?"
+     "On the new test mask, which measurement comes first, and does the light leave through the substrate or the top? What does each answer change about how the mask is tested?",
+     "Is it valid to subtract one constant shorted-probe resistance from high-voltage SMU TLM data, and how would you test whether the agreement with the high-current SMU depends on current?",
+     "Before refitting the long-pulse and DC runs, what written rule will decide that a fit window is acceptable?"
     ],
     "link": "questions.html"
    },
