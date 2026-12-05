@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-05",
+  "covers": "2026-12-04",
+  "built": "2026-12-05 00:02",
+  "intro": "Yesterday centred on the final test mask, a fixed series-resistance correction for the high-voltage SMU in TLM, and the pre-metal clean question. Ranked by what they unblock: open items waiting on you first, then the next lab or analysis step, then the learning plan.",
+  "questions": [
+    {
+      "id": "q01",
+      "rank": 1,
+      "type": "decision",
+      "objective": "F5",
+      "sessions": [
+        "Literature Reading",
+        "Mask Design"
+      ],
+      "q": "On the new test mask, which measurement comes first, and does the light leave through the substrate or the top? What does each answer change about how the mask is tested?",
+      "why": "Both questions are open and waiting on you; they decide the measurement order and the emission set-up before the mask is processed.",
+      "followups": [
+        "If emission is through the substrate, can the probe station collect light from below, or does the test need a different mount?",
+        "Should TLM and I-V come before electroluminescence so the electrical numbers are ready to normalise the optical data?",
+        "What first result would make you change the process before measuring the full size and offset series?"
+      ]
+    },
+    {
+      "id": "q02",
+      "rank": 2,
+      "type": "analysis",
+      "objective": "C1",
+      "sessions": [
+        "Literature Reading",
+        "Laser Diode + LED"
+      ],
+      "q": "Is it valid to subtract one constant shorted-probe resistance from high-voltage SMU TLM data, and how would you test whether the agreement with the high-current SMU depends on current?",
+      "why": "It tests whether the proposed correction makes the high-voltage unit suitable for low-current TLM, one of the checks before any p-TLM value is reported.",
+      "followups": [
+        "Is the shorted-probe resistance the same at several currents and measurement ranges, or does it change with them?",
+        "Would a true four-wire (Kelvin) TLM on the high-current unit remove the need for any correction?",
+        "Separately, what linearity and leakage checks on the low-bias sweeps would support reporting a p-TLM value?"
+      ]
+    },
+    {
+      "id": "q03",
+      "rank": 3,
+      "type": "analysis",
+      "objective": "C5",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "Before refitting the long-pulse and DC runs, what written rule will decide that a fit window is acceptable?",
+      "why": "Accepting these fit windows is waiting on you and is the plan's focus for the week of Dec 7; a fixed rule makes the window choice reproducible, and shifting the window tests how sensitive the fit is.",
+      "followups": [
+        "Which criteria go in the rule: residual pattern, R-squared, a fixed current-density range, or stability when the window shifts?",
+        "If the accepted windows still give different values for long pulses and DC, which pulse series comes next to test for heating?"
+      ]
+    },
+    {
+      "id": "q04",
+      "rank": 4,
+      "type": "experiment",
+      "objective": "F1",
+      "sessions": [
+        "Project Manager",
+        "Mask Design"
+      ],
+      "q": "What alignment accuracy and line resolution does your lithography actually reach, and will the tightest offsets on the mask (1 um r2p, 2 um laser r2n) and the thin strokes of the small labels survive?",
+      "why": "The mask's next step is the mask shop; knowing the real overlay and resolution tells you which devices in the offset series will be usable.",
+      "followups": [
+        "What misalignment do the verniers on a current sample show, in x and y?",
+        "If misalignment is larger than the smallest r2p, which side of a square LED loses the gap first, and how would it show in the I-V?",
+        "Could the line-width stripes double as the dose test that finds the smallest width that prints cleanly?"
+      ]
+    },
+    {
+      "id": "q05",
+      "rank": 5,
+      "type": "decision",
+      "objective": "F4",
+      "sessions": [
+        "Literature Reading"
+      ],
+      "q": "Do you need an HF/BOE dip before ohmic metal deposition, and what split on your own samples would settle it?",
+      "why": "You asked this yesterday; planning the split now means it is ready for the next metal deposition.",
+      "followups": [
+        "Is the answer different for n-contacts on high-Al AlGaN and p-contacts on p-GaN?",
+        "Do the surface-clean reports support adding an O2 descum before the acid dip, and in which order?",
+        "How long can samples wait between the clean and loading into the evaporator?"
+      ]
+    },
+    {
+      "id": "q06",
+      "rank": 6,
+      "type": "analysis",
+      "objective": "C2",
+      "sessions": [
+        "Mask Design",
+        "Literature Reading"
+      ],
+      "q": "When the r2n series is measured, does the slope of series resistance against r2n give the same n-layer sheet resistance as the n-TLMs?",
+      "why": "This is the analysis the mask was designed for; deciding now how to read it (resistance, not voltage at fixed current density) keeps the first data from being misread.",
+      "followups": [
+        "Does the slope halve from the 100 um to the 200 um squares, as the simple lateral model predicts?",
+        "If the r2n-series sheet resistance comes out higher than the TLM value, is the cause etch damage, a thinner layer under the etched region, or the contact?",
+        "What does the zero-r2n intercept contain: contact, vertical and spreading terms?"
+      ]
+    },
+    {
+      "id": "q07",
+      "rank": 7,
+      "type": "literature",
+      "objective": "P6",
+      "sessions": [
+        "Literature Reading"
+      ],
+      "q": "In the LED-efficiency review by Weisbuch et al. that you are reading, which part of the efficiency chain (injection, internal radiative efficiency, light extraction) limits UV-C LEDs most, and which of your own measurements could separate them?",
+      "why": "The deep read is ready for your review, and your new reading prompt asks of every paper what the evidence can tell apart among the efficiency mechanisms.",
+      "followups": [
+        "Does the review define turn-on voltage and series resistance, and if so, does that match how the analyzers extract them?",
+        "Which design changes in typical UV-C papers are varied together, so that the gain cannot be traced to one change?"
+      ]
+    }
+  ],
+  "more": [
+    {
+      "id": "m01",
+      "type": "experiment",
+      "objective": "F5",
+      "q": "For the equal-area round and square LEDs, what controls or measurements would tell a current-path effect apart from other shape effects (corners, edge length) and from device spread?"
+    },
+    {
+      "id": "m02",
+      "type": "decision",
+      "objective": "C2",
+      "q": "For the laser r2n x r2p grid, which plot (resistance against r2n at each r2p, or a map) would show which offset dominates, and is the analyzer view worth building?"
+    },
+    {
+      "id": "m03",
+      "type": "analysis",
+      "objective": "C6",
+      "q": "How many repeats of the fixed design are needed to resolve the expected r2p trend above the spread between devices?"
+    },
+    {
+      "id": "m04",
+      "type": "literature",
+      "objective": "P3",
+      "q": "Do the sources behind the Mg activation and p-AlGaN mobility values in the series-resistance workbook match the Al content of your layers?"
+    },
+    {
+      "id": "m05",
+      "type": "experiment",
+      "objective": "C4",
+      "q": "Where will the fibre or detector sit for top versus substrate emission, and how will output power be calibrated on the new mask?"
+    },
+    {
+      "id": "m06",
+      "type": "experiment",
+      "objective": "M2",
+      "q": "What check shows the diced bulk AlN pieces are clean enough to process, including residue at the dicing edges?"
+    },
+    {
+      "id": "m07",
+      "type": "concept",
+      "objective": "F3",
+      "q": "With the n-metal only a few microns from the ridge sidewall, could etch damage or metal reaching the sidewall create a leakage path, and would passivation be needed?"
+    },
+    {
+      "id": "m08",
+      "type": "concept",
+      "objective": "P1",
+      "q": "In a diode-equation fit, which part of the I-V curve fixes the ideality factor and which fixes the series resistance, and how do the two trade off when the window moves?"
+    }
+  ]
+}
