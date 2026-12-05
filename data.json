@@ -1,7 +1,13 @@
 {
- "built": "2026-12-04 16:53",
+ "built": "2026-12-05 11:35",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-05 11:35",
+   "session": "Project Manager",
+   "item": "Dashboard moved to its new address yibaiwang.github.io/dashboard (repository renamed at the user's request; the old address no longer works)",
+   "color": "orange"
+  },
   {
    "time": "2026-12-04 16:52",
    "session": "读博日记 + daily update",
@@ -355,73 +361,20 @@
    "session": "Literature Reading",
    "item": "p-GaN deep reads of four key papers (Kumar, Huang 2025, Duraz 2025, Jadhav 2022): Codex-checked draft HTML reports, deep-read cards and figures added to the p-GaN mind map",
    "color": "yellow"
-  },
-  {
-   "time": "2026-12-02 13:59",
-   "session": "Writing",
-   "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)",
-   "color": "cyan"
   }
  ],
  "sessions": [
   {
-   "session": "读博日记 + daily update",
-   "project": "PhD diary log and daily update emails",
-   "updated": "2026-12-04 16:52",
-   "status": "active",
-   "conclusion": "Every night an unattended run summarises the previous day of research: the day in brief, the findings extracted by theme, what was built and what is still open, Codex-checked. Every Sunday night a longer verified weekly report covers the week. Daily update emails are drafted on request and left for the user to review and send.",
-   "done": [
-    {
-     "time": "2026-12-04 16:52",
-     "item": "Diary TL;DR reworked into a summary of each day (day in brief, findings by theme, what was built, open threads) instead of a question list; all days regenerated"
-    },
-    {
-     "time": "2026-12-04 14:35",
-     "item": "Diary switched from a question log to a nightly research TL;DR (non-research and gibberish dropped); all past days regenerated, plus the 11-16 weekly report"
-    },
-    {
-     "time": "2026-12-04 01:01",
-     "item": "Weekly research report automated: every Sunday night an unattended run writes a Codex-verified Q&A report for the week; first report (week of 11-23) delivered"
-    },
-    {
-     "time": "2026-12-02 13:58",
-     "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
-    },
-    {
-     "item": "Nightly diary run up to date",
-     "time": "2026-12-02"
-    },
-    {
-     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Diary builder and daily scheduled task set up",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Daily-update email format set up; drafts are never sent automatically",
-     "time": "2026-12-01"
-    }
-   ],
-   "findings": [],
-   "open": [
-    {
-     "text": "First scheduled weekly run is Sunday 2026-12-06 23:00; review its To-confirm list",
-     "waits": "user"
-    }
-   ],
-   "next": "Check the first scheduled nightly TL;DR (2026-12-05 02:00) and weekly report (2026-12-06 23:00).",
-   "color": "pink",
-   "files": []
-  },
-  {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-04 16:52",
+   "updated": "2026-12-05 11:35",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
    "done": [
+    {
+     "time": "2026-12-05 11:35",
+     "item": "Dashboard moved to its new address yibaiwang.github.io/dashboard (repository renamed at the user's request; the old address no longer works)"
+    },
     {
      "time": "2026-12-04 16:52",
      "item": "Dashboard: diary and weekly file lists now run newest date first (by the date in the file name), so regenerated days no longer jump to the top"
@@ -530,6 +483,57 @@
    "next": "Other sessions can list their own output files for their cards (public or locked).",
    "today": "Built the Today tab, 24 h TL;DR strips and readable output files (public + passphrase-locked).",
    "color": "orange",
+   "files": []
+  },
+  {
+   "session": "读博日记 + daily update",
+   "project": "PhD diary log and daily update emails",
+   "updated": "2026-12-04 16:52",
+   "status": "active",
+   "conclusion": "Every night an unattended run summarises the previous day of research: the day in brief, the findings extracted by theme, what was built and what is still open, Codex-checked. Every Sunday night a longer verified weekly report covers the week. Daily update emails are drafted on request and left for the user to review and send.",
+   "done": [
+    {
+     "time": "2026-12-04 16:52",
+     "item": "Diary TL;DR reworked into a summary of each day (day in brief, findings by theme, what was built, open threads) instead of a question list; all days regenerated"
+    },
+    {
+     "time": "2026-12-04 14:35",
+     "item": "Diary switched from a question log to a nightly research TL;DR (non-research and gibberish dropped); all past days regenerated, plus the 11-16 weekly report"
+    },
+    {
+     "time": "2026-12-04 01:01",
+     "item": "Weekly research report automated: every Sunday night an unattended run writes a Codex-verified Q&A report for the week; first report (week of 11-23) delivered"
+    },
+    {
+     "time": "2026-12-02 13:58",
+     "item": "Diary builder kept on the local workspace after the brief Drive move; nightly task repointed and test-run OK"
+    },
+    {
+     "item": "Nightly diary run up to date",
+     "time": "2026-12-02"
+    },
+    {
+     "item": "First research summary (Q&A digest per theme, formulas typeset, evidence-tagged), Codex-verified",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Diary builder and daily scheduled task set up",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Daily-update email format set up; drafts are never sent automatically",
+     "time": "2026-12-01"
+    }
+   ],
+   "findings": [],
+   "open": [
+    {
+     "text": "First scheduled weekly run is Sunday 2026-12-06 23:00; review its To-confirm list",
+     "waits": "user"
+    }
+   ],
+   "next": "Check the first scheduled nightly TL;DR (2026-12-05 02:00) and weekly report (2026-12-06 23:00).",
+   "color": "pink",
    "files": []
   },
   {
@@ -1402,20 +1406,15 @@
    "status": "active",
    "what": "Unattended Claude run that writes a TL;DR of the previous day's research questions (non-research and gibberish dropped), Codex-checked, synced to Drive; catches up after sleep.",
    "output": "diary",
-   "next": "2026-12-05 02:00",
+   "next": "2026-12-06 02:00",
    "n": 1,
    "last": {
-    "time": "2026-12-04 12:23",
+    "time": "2026-12-05 02:00",
     "state": "ok"
    },
    "latest": {
-    "summary": "2026-12-03: 8 findings across 2 themes",
+    "summary": "2026-12-04: 11 findings across 3 themes",
     "days": [
-     {
-      "day": "2026-11-24",
-      "entries": 8,
-      "sessions": 2
-     },
      {
       "day": "2026-11-25",
       "entries": 8,
@@ -1445,10 +1444,24 @@
       "day": "2026-12-03",
       "entries": 8,
       "sessions": 2
+     },
+     {
+      "day": "2026-12-04",
+      "entries": 11,
+      "sessions": 3
      }
     ]
    },
    "files": [
+    {
+     "title": "Research TL;DR: tldr-2026-12-04",
+     "href": "files/task-diary/research-tl-dr-tldr-2026-12-04-9cb8eb.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-05 02:07",
+     "size": 9573,
+     "group": ""
+    },
     {
      "title": "Research TL;DR: tldr-2026-12-03",
      "href": "files/task-diary/research-tl-dr-tldr-2026-12-03-af1892.html.enc",
@@ -1502,15 +1515,6 @@
      "updated": "2026-12-04 16:34",
      "size": 6664,
      "group": ""
-    },
-    {
-     "title": "Research TL;DR: tldr-2026-11-24",
-     "href": "files/task-diary/research-tl-dr-tldr-2026-11-24-6e789b.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 16:32",
-     "size": 8598,
-     "group": ""
     }
    ]
   },
@@ -1561,11 +1565,11 @@
    "status": "active",
    "what": "Unattended Claude run that writes the day's study questions across all sessions for the dashboard's questions page, checked against the public-page rules; catches up after sleep. Pushed on the next Github Manager pass.",
    "output": "questions",
-   "next": "2026-12-05 00:00",
+   "next": "2026-12-06 00:00",
    "n": 3,
    "last": {
-    "time": "",
-    "state": "not run on schedule yet"
+    "time": "2026-12-05 00:00",
+    "state": "ok"
    },
    "latest": {
     "summary": "2026-12-04: 6 ranked questions, 8 more",
