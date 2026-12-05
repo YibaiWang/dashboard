@@ -1,7 +1,13 @@
 {
- "built": "2026-12-05 11:39",
+ "built": "2026-12-05 11:42",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-05 11:41",
+   "session": "Obsidian Build",
+   "item": "New LD-LED Literature Mindmap canvas (36 cards, 4 question branches, 30 verified sources) from the Laser Diode + LED session's literature reviews; DOIs checked on Crossref, Codex verified all six checks after fixes; linked from the PhD Mindmap hub",
+   "color": "purple"
+  },
   {
    "time": "2026-12-05 11:35",
    "session": "Project Manager",
@@ -355,15 +361,113 @@
    "session": "Laser Diode + LED",
    "item": "TLM analyzer version comparison: one I-V + TLM row per version again, Fig. 1-style current cursor, two copyable tables (with / without uncertainties), two-image figure export, report-current row at the bottom of the summary tables, Methods folded",
    "color": "green"
-  },
-  {
-   "time": "2026-12-02 14:05",
-   "session": "Literature Reading",
-   "item": "p-GaN deep reads of four key papers (Kumar, Huang 2025, Duraz 2025, Jadhav 2022): Codex-checked draft HTML reports, deep-read cards and figures added to the p-GaN mind map",
-   "color": "yellow"
   }
  ],
  "sessions": [
+  {
+   "session": "Obsidian Build",
+   "project": "PhD Mindmap (Obsidian canvas, AlGaN UV-C LED / laser diode literature)",
+   "updated": "2026-12-05 11:41",
+   "status": "active",
+   "conclusion": "Built the UV-C-focused \"PhD Mindmap\" Obsidian canvas into the hub of the vault: Growth / Fabrication / Characterization branches with verified paper cards, green-check marks on read or approved deep-read papers, and LaTeX formulas. It links every research canvas from the Literature Reading session and a new LD-LED Literature Mindmap built from the Laser Diode + LED session's verified literature reviews (DPD hole density, extra series resistance, forward-voltage reference current, p-TLM junction isolation). Every edit is checked by a Codex verify worker, and the maps hold only paper-backed topics, never the user's own experiments.",
+   "done": [
+    {
+     "time": "2026-12-05 11:41",
+     "item": "New LD-LED Literature Mindmap canvas (36 cards, 4 question branches, 30 verified sources) from the Laser Diode + LED session's literature reviews; DOIs checked on Crossref, Codex verified all six checks after fixes; linked from the PhD Mindmap hub"
+    },
+    {
+     "time": "2026-12-04 01:37",
+     "item": "Hub collaboration with Literature Reading: linked its 4 research canvases from the PhD Mindmap, added the 4 approved deep reads as ✅ cards under Etch Chemistry and 5 duty-cycle / pulse-width sources under Pulsed I–V (Codex-verified, fixes applied)"
+    },
+    {
+     "item": "Converted all card formulas to LaTeX (inline and display); 38 expressions render in KaTeX with no errors; Codex confirmed the math is unchanged",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Added Fabrication → Water Bonding with two papers (Masteika et al. 2014 hydrophilic wafer bonding review; Plößl 1999 wafer direct bonding)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Removed experiment-plan cards at the user's request; the map now holds only paper-backed topics and paper cards",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Added Pulsed I–V Measurements papers: Reed et al. 2008 (deep-UV LED self-heating vs pulse width / duty cycle) and Xi et al. 2005 (junction temperature in deep-UV LEDs)",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Synced the Guo & Schubert current-crowding card from the literature-review slides (keywords, L_s model, conclusions) and marked it read with ✅; citation corrected to the SPIE version",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Deleted a duplicate TLM paper card",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Added citations and DOIs to the current-spreading cards (Kim et al. 2002; Guo & Schubert 2001) and restored a card lost to a sync overwrite",
+     "time": "2026-11-26"
+    },
+    {
+     "item": "Added TLM (Berger 1972) and the Lambert-W exact diode solution (Banwell & Jayakumar 2000) under Characterization",
+     "time": "2026-11-23"
+    },
+    {
+     "item": "Added Nagoya University under Fabrication, worded for AlGaN UV-C devices",
+     "time": "2026-11-23"
+    },
+    {
+     "item": "Created the Optics Mindmap canvas and a copy (later renamed PhD Mindmap), then added the current-spreading branch with two papers",
+     "time": "2026-11-23"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Undoped graded (DPD) AlGaN at high Al content gives roughly 1e18 cm^-3 holes by C–V (Schilling 2026, Agrawal 2024, Jamil 2025); a measured mobility for such undoped grades was not verified",
+     "tag": "sourced"
+    },
+    {
+     "text": "Pulse-width and duty-cycle literature: duty cycle sets average heating, while longer pulses at the same duty still heat the junction more within each pulse (Hulett vendor slides; Zong et al. 2021)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Current crowds at the mesa edge nearest the n-contact; a thick, low-resistivity n-layer (long current-spreading length) reduces crowding (Guo & Schubert 2001)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Deep-UV LED output falls as pulse width and duty cycle rise and approaches DC at 50 % duty, pointing to self-heating (Reed et al. 2008)",
+     "tag": "sourced"
+    },
+    {
+     "text": "Forward-voltage method is the most accurate junction-temperature probe for deep-UV LEDs (Xi et al. 2005)",
+     "tag": "sourced"
+    },
+    {
+     "text": "No paper found that specifically tests water-film mounting of small samples for lithography; only general hydrophilic-bonding reviews",
+     "tag": "open"
+    },
+    {
+     "text": "A canvas save that came from Obsidian Sync or a stale window once overwrote newer edits; read the canvas before every edit",
+     "tag": "derived here"
+    }
+   ],
+   "open": [
+    {
+     "text": "Add the 8 pending p-GaN and surface-clean deep reads as ✅ cards once the user approves them",
+     "waits": "session"
+    },
+    {
+     "text": "Plößl 1999 card has citation only: abstract not accessible",
+     "waits": "user"
+    },
+    {
+     "text": "Whether to build a Laser Diode papers branch from the 12 UV-C laser-diode papers on the literature-review slides",
+     "waits": "user"
+    }
+   ],
+   "next": "Link each new research canvas as it is reported, add green-check cards as deep reads are approved, and extend the LD-LED map when the Laser Diode + LED session adds reviews.",
+   "color": "purple",
+   "files": []
+  },
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
@@ -1048,106 +1152,6 @@
      "group": "Specs"
     }
    ]
-  },
-  {
-   "session": "Obsidian Build",
-   "project": "PhD Mindmap (Obsidian canvas, AlGaN UV-C LED / laser diode literature)",
-   "updated": "2026-12-04 01:37",
-   "status": "active",
-   "conclusion": "Built the UV-C-focused \"PhD Mindmap\" Obsidian canvas into the hub of the vault: Growth / Fabrication / Characterization branches with verified paper cards, ✅ marks on papers the user has read or approved as deep reads, and LaTeX formulas. In collaboration with the Literature Reading session it now links every research-loop canvas (etch chemistry, p-GaN activation, pre-metal surface clean, spectrometer grating) and carries 39 cards. Every edit is checked by a Codex verify worker, and the map holds only paper-backed topics, never the user's own experiment plans.",
-   "done": [
-    {
-     "time": "2026-12-04 01:37",
-     "item": "Hub collaboration with Literature Reading: linked its 4 research canvases from the PhD Mindmap, added the 4 approved deep reads as ✅ cards under Etch Chemistry and 5 duty-cycle / pulse-width sources under Pulsed I–V (Codex-verified, fixes applied)"
-    },
-    {
-     "item": "Converted all card formulas to LaTeX (inline and display); 38 expressions render in KaTeX with no errors; Codex confirmed the math is unchanged",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Added Fabrication → Water Bonding with two papers (Masteika et al. 2014 hydrophilic wafer bonding review; Plößl 1999 wafer direct bonding)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Removed experiment-plan cards at the user's request; the map now holds only paper-backed topics and paper cards",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Added Pulsed I–V Measurements papers: Reed et al. 2008 (deep-UV LED self-heating vs pulse width / duty cycle) and Xi et al. 2005 (junction temperature in deep-UV LEDs)",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Synced the Guo & Schubert current-crowding card from the literature-review slides (keywords, L_s model, conclusions) and marked it read with ✅; citation corrected to the SPIE version",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Deleted a duplicate TLM paper card",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Added citations and DOIs to the current-spreading cards (Kim et al. 2002; Guo & Schubert 2001) and restored a card lost to a sync overwrite",
-     "time": "2026-11-26"
-    },
-    {
-     "item": "Added TLM (Berger 1972) and the Lambert-W exact diode solution (Banwell & Jayakumar 2000) under Characterization",
-     "time": "2026-11-23"
-    },
-    {
-     "item": "Added Nagoya University under Fabrication, worded for AlGaN UV-C devices",
-     "time": "2026-11-23"
-    },
-    {
-     "item": "Created the Optics Mindmap canvas and a copy (later renamed PhD Mindmap), then added the current-spreading branch with two papers",
-     "time": "2026-11-23"
-    }
-   ],
-   "findings": [
-    {
-     "text": "Pulse-width and duty-cycle literature: duty cycle sets average heating, while longer pulses at the same duty still heat the junction more within each pulse (Hulett vendor slides; Zong et al. 2021)",
-     "tag": "sourced"
-    },
-    {
-     "text": "Current crowds at the mesa edge nearest the n-contact; a thick, low-resistivity n-layer (long current-spreading length) reduces crowding (Guo & Schubert 2001)",
-     "tag": "sourced"
-    },
-    {
-     "text": "Deep-UV LED output falls as pulse width and duty cycle rise and approaches DC at 50 % duty, pointing to self-heating (Reed et al. 2008)",
-     "tag": "sourced"
-    },
-    {
-     "text": "Forward-voltage method is the most accurate junction-temperature probe for deep-UV LEDs (Xi et al. 2005)",
-     "tag": "sourced"
-    },
-    {
-     "text": "No paper found that specifically tests water-film mounting of small samples for lithography; only general hydrophilic-bonding reviews",
-     "tag": "open"
-    },
-    {
-     "text": "A canvas save that came from Obsidian Sync or a stale window once overwrote newer edits; read the canvas before every edit",
-     "tag": "derived here"
-    }
-   ],
-   "open": [
-    {
-     "text": "Add the 8 pending p-GaN and surface-clean deep reads as ✅ cards once the user approves them",
-     "waits": "session"
-    },
-    {
-     "text": "Approved deep-read exports still show a stale DRAFT banner; reported for re-export",
-     "waits": "session"
-    },
-    {
-     "text": "Plößl 1999 card has citation only: abstract not accessible",
-     "waits": "user"
-    },
-    {
-     "text": "Whether to build a Laser Diode papers branch from the 12 UV-C laser-diode papers on the literature-review slides",
-     "waits": "user"
-    }
-   ],
-   "next": "Link each new research canvas when Literature Reading reports it, and add ✅ cards as deep reads are approved.",
-   "color": "purple",
-   "files": []
   },
   {
    "session": "Laser Diode + LED",
