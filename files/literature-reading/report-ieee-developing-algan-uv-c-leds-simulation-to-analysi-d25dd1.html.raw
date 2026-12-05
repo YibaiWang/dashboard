@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developing AlGaN UV-C LEDs: from simulation to analysis (IEEE-style review)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+:root { --ink:#1a1a1a; --mute:#555; --rule:#c9ced6; --accent:#1f3b57; --key:#eef4fa; }
+body { font-family: "Times New Roman", Times, Georgia, serif; max-width: 860px; margin: 28px auto; padding: 0 18px;
+       font-size: 12pt; line-height: 1.5; color: var(--ink); background: #fff; }
+h1 { font-size: 21pt; text-align: center; line-height: 1.2; margin: 0 0 6px; font-weight: normal; }
+.byline { text-align: center; color: var(--mute); font-size: 10.5pt; margin-bottom: 18px; }
+.abstract { font-size: 10.5pt; text-align: justify; margin: 0 0 6px; }
+.abstract b, .terms b { font-style: italic; }
+.terms { font-size: 10.5pt; margin-bottom: 18px; }
+h2 { font-size: 12pt; font-variant: small-caps; letter-spacing: .04em; text-align: center; margin: 28px 0 8px; font-weight: bold; }
+h3 { font-size: 12pt; font-style: italic; font-weight: normal; margin: 16px 0 4px; }
+p { text-align: justify; margin: 6px 0; }
+.key { background: var(--key); border-left: 4px solid var(--accent); padding: 6px 12px; margin: 10px 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; }
+.key b { color: var(--accent); }
+a.cite { color: #0b4f8a; text-decoration: none; white-space: nowrap; }
+a.cite:hover { text-decoration: underline; }
+table { border-collapse: collapse; margin: 6px auto 14px; font-size: 10pt; width: 100%; }
+td, th { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 4px 7px; vertical-align: top; text-align: left; }
+th { border-top: 2px solid #333; border-bottom: 1.5px solid #333; font-weight: bold; }
+.tcap { text-align: center; font-variant: small-caps; font-size: 10pt; margin-top: 14px; }
+.tcap span { display: block; font-variant: normal; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; justify-content: center; margin: 10px 0 4px; font-family: "Segoe UI", Arial, sans-serif; font-size: 9.5pt; }
+.flow .st { flex: 1 1 120px; max-width: 135px; border: 1.5px solid var(--accent); border-radius: 6px; padding: 6px; background: #fafcff; }
+.flow .st b { display: block; color: var(--accent); font-size: 10pt; margin-bottom: 2px; }
+.flow .ar { align-self: center; color: var(--accent); font-size: 14pt; }
+.fcap { text-align: center; font-size: 10pt; color: var(--mute); margin-bottom: 12px; }
+ol.refs { list-style: none; padding-left: 0; font-size: 10pt; }
+ol.refs li { margin: 4px 0 4px 2.6em; text-indent: -2.6em; }
+ol.refs .rn { display: inline-block; width: 2.4em; text-indent: 0; }
+.method { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.5pt; color: var(--mute); border-top: 1px solid var(--rule); margin-top: 22px; padding-top: 8px; }
+ul.check li { margin: 3px 0; }
+</style></head><body>
+
+<h1>Developing AlGaN Deep-Ultraviolet Light-Emitting Diodes: A Stage-by-Stage Review from Simulation to Analysis</h1>
+<div class="byline">Literature review &middot; 2026-12-05 &middot; 26 sources, literature claims cited to a PDF page</div>
+
+<p class="abstract"><b>Abstract</b>&mdash;This review explains how an AlGaN deep-ultraviolet (UV-C) light-emitting diode (LED) is developed. It follows the research flow simulation &rarr; epitaxial design &rarr; growth &rarr; fabrication &rarr; measurement &rarr; analysis. For each stage it gives the governing physics, the standard method, typical reported values and the common failure modes. The central problem is efficiency. In the 2020 UV emitter roadmap, commercial LEDs near $280\ \text{nm}$ reached a wall-plug efficiency of only a few percent <a class="cite" href="#ref1">[1, pp. 5&ndash;6]</a>, <a class="cite" href="#ref1">[1, p. 34]</a>. In conventional UV-C designs the main limits are light extraction <a class="cite" href="#ref1">[1, pp. 34&ndash;35]</a> and the p-side of the diode, that is, hole conductivity, the p-contact and p-layer absorption <a class="cite" href="#ref2">[2, p. 2]</a>. The text separates what the sources report from what they only suggest.</p>
+<p class="terms"><b>Index Terms</b>&mdash;AlGaN, deep ultraviolet, light-emitting diode, wall-plug efficiency, polarization doping, Mg activation, ohmic contact, transfer length method, junction temperature, reliability.</p>
+
+<h2>I. Introduction</h2>
+<div class="key"><b>Key point.</b> An LED's efficiency is a product of factors. A low value in any one factor caps the whole device, so each development stage targets one or more of these factors.</div>
+<p>The figure of merit of an LED is the wall-plug efficiency (WPE). WPE is the optical output power divided by the electrical input power. It factors into the external quantum efficiency (EQE) and an electrical efficiency $\eta_\text{el}$ <a class="cite" href="#ref1">[1, pp. 5&ndash;6]</a>:</p>
+$$\eta_\text{WPE}=\frac{P_\text{out}}{I\,V}=\text{EQE}\cdot\frac{\hbar\omega}{eV}=\text{EQE}\cdot\eta_\text{el},\qquad(1)$$
+$$\text{EQE}=\eta_\text{rad}\,\eta_\text{inj}\,\eta_\text{ext}=\eta_\text{IQE}\,\eta_\text{ext}.\qquad(2)$$
+<p>Here $\eta_\text{rad}$ is the radiative recombination efficiency, $\eta_\text{inj}$ the carrier injection efficiency and $\eta_\text{ext}$ the light extraction efficiency (LEE). Their product $\eta_\text{rad}\eta_\text{inj}$ is usually called the internal quantum efficiency (IQE) <a class="cite" href="#ref1">[1, pp. 5&ndash;6]</a>.</p>
+<p>UV-A LEDs (emission longer than $315\ \text{nm}$) exceed $50\%$ EQE. UV-B and UV-C devices lag far behind. Record EQEs above $20\%$ near $275\ \text{nm}$ have been reported, but commercial devices were still in the single-digit percent range when the 2020 roadmap was written <a class="cite" href="#ref1">[1, p. 5]</a>.</p>
+<p>The roadmap gives two estimates of where the losses lie:</p>
+<ul>
+<li>For commercial $280\ \text{nm}$ LEDs with EQE $\approx 6.4\%$ and WPE $\approx 4.1\%$, it estimates $\eta_\text{rad}\approx 40\%$, $\eta_\text{ext}\approx 20\%$ and $\eta_\text{el}\approx 64\%$ <a class="cite" href="#ref1">[1, pp. 5&ndash;6]</a>.</li>
+<li>A separate section treats a $280\ \text{nm}$ flip-chip LED delivering $50\ \text{mW}$ at $350\ \text{mA}$ and $5.5$&ndash;$7\ \text{V}$. It gives WPE $\approx 2$&ndash;$3\%$, IQE $\approx 60\%$, $\eta_\text{el}\approx 80\%$ and LEE $\approx 6$&ndash;$8\%$ <a class="cite" href="#ref1">[1, p. 34]</a>.</li>
+</ul>
+<p>The two breakdowns differ in detail. Both make LEE the smallest factor. Table I maps each factor to its physical origin and to the stage that addresses it. Fig. 1 shows the research flow used in the rest of this review.</p>
+
+<div class="tcap">Table I<span>Efficiency factors, their main UV-C limitation, and where they are addressed</span></div>
+<table>
+<tr><th>Factor</th><th>Main UV-C limitation (source)</th><th>Stage</th></tr>
+<tr><td>$\eta_\text{rad}$</td><td>Threading dislocations act as non-radiative centres. A threading dislocation density of $10^{8}$&ndash;$10^{10}\ \text{cm}^{-2}$ corresponds to IQE from a few percent to over $60\%$ <a class="cite" href="#ref1">[1, p. 6]</a>.</td><td>Growth (IV)</td></tr>
+<tr><td>$\eta_\text{inj}$</td><td>Few holes are available: Mg acceptors are deep and holes have low mobility. The typical p-AlGaN EBL that blocks electron overflow adds a voltage penalty <a class="cite" href="#ref3">[3, p. 14]</a>.</td><td>Epi design (III)</td></tr>
+<tr><td>$\eta_\text{ext}$</td><td>The p-GaN contact layer absorbs UV-C light. High-Al quantum wells tend to emit TM-polarized light, which travels in the plane <a class="cite" href="#ref1">[1, p. 34]</a>, <a class="cite" href="#ref4">[4, p. 2]</a>.</td><td>Simulation (II), epi (III)</td></tr>
+<tr><td>$\eta_\text{el}$</td><td>Resistive Al-rich n- and p-layers and their contacts <a class="cite" href="#ref1">[1, pp. 32&ndash;33]</a>.</td><td>Fabrication (V)</td></tr>
+</table>
+
+<div class="flow">
+<div class="st"><b>1 Simulation</b>efficiency budget, polarization, recombination, current spreading</div><div class="ar">&rarr;</div>
+<div class="st"><b>2 Epi design</b>layer stack, hole-injection scheme</div><div class="ar">&rarr;</div>
+<div class="st"><b>3 Growth</b>AlN template or substrate, MOCVD/MBE, Mg activation</div><div class="ar">&rarr;</div>
+<div class="st"><b>4 Fabrication</b>mesa etch, damage removal, n- and p-contacts</div><div class="ar">&rarr;</div>
+<div class="st"><b>5 Measurement</b>TLM, I&ndash;V, junction temperature, spectra</div><div class="ar">&rarr;</div>
+<div class="st"><b>6 Analysis</b>voltage budget, efficiency decomposition, droop, degradation</div>
+</div>
+<div class="fcap">Fig. 1. Research flow followed in Sections II&ndash;VII. Results from analysis feed back into the next simulation and design cycle.</div>
+
+<h2>II. Simulation and Design Targets</h2>
+<div class="key"><b>Key point.</b> Simulation turns (1)&ndash;(2) into targets. Its models have known blind spots, such as non-unique recombination fits <a class="cite" href="#ref5">[5, pp. 4&ndash;5]</a>, <a class="cite" href="#ref5">[5, p. 7]</a>. Use them for trends and design choices, not as proof of a loss mechanism.</div>
+
+<h3>A. Optical polarization and light extraction</h3>
+<p>In wurtzite AlGaN the valence band splits into heavy-hole (HH), light-hole (LH) and crystal-field split-off (CH) subbands. Transitions to the HH band predominantly produce transverse-electric (TE) light, with the electric field perpendicular to the $c$-axis. Transitions to the CH band predominantly produce transverse-magnetic (TM) light, with the field parallel to the $c$-axis, which propagates in the plane <a class="cite" href="#ref4">[4, p. 2]</a>. High-Al quantum wells (QWs) tend to emit mainly TM light, although strain and well design can shift the balance toward TE (below). The TM component travels laterally toward the sidewalls, so most of it cannot leave through the top or bottom face of a $c$-plane device <a class="cite" href="#ref4">[4, p. 2]</a>, <a class="cite" href="#ref3">[3, pp. 2&ndash;3]</a>.</p>
+<p>The degree of polarization (DOP) can be tuned in design:</p>
+<ul>
+<li>Raising the in-plane compressive strain from the AlN template increased the DOP from $41.5\%$ to $61.9\%$ <a class="cite" href="#ref4">[4, pp. 3&ndash;4]</a>.</li>
+<li>Staggered QWs with a step-function Al profile raised the DOP from $20.8\%$ to $40.2\%$ <a class="cite" href="#ref4">[4, pp. 3&ndash;4]</a>.</li>
+</ul>
+<p>The TE fraction is therefore a simulation target in its own right.</p>
+
+<h3>B. Recombination model</h3>
+<p>The common "ABC" model writes the QW recombination rate and the radiative efficiency (RE) as <a class="cite" href="#ref5">[5, pp. 4&ndash;5]</a></p>
+$$R(n)=An+Bn^{2}+Cn^{3},\qquad j=q\,d\,R(n),\qquad \text{RE}(n)=\frac{Bn^{2}}{An+Bn^{2}+Cn^{3}},\qquad(3)$$
+<p>Here $n$ is the QW carrier density, $d$ the total active thickness, and $A$, $B$, $C$ the defect (Shockley&ndash;Read&ndash;Hall, SRH), radiative and Auger coefficients <a class="cite" href="#ref5">[5, pp. 4&ndash;5]</a>. The model has two limits:</p>
+<ul>
+<li>The QW carrier density is usually unknown. Different $(A,B,C)$ sets give the same measured RE($j$) curve <a class="cite" href="#ref5">[5, pp. 4&ndash;5]</a>.</li>
+<li>The only term that rises faster than $Bn^{2}$ is $Cn^{3}$. Any ABC fit therefore assigns the efficiency droop to Auger recombination, whatever its real cause <a class="cite" href="#ref5">[5, p. 7]</a>.</li>
+</ul>
+<p>SRH recombination dominates only at low current or in material with many defects <a class="cite" href="#ref5">[5, p. 5]</a>. Calculated electron leakage is extremely sensitive to the band offset and the polarization of the electron-blocking layer (EBL) <a class="cite" href="#ref5">[5, pp. 4&ndash;5]</a>. For InGaN emitters, Auger recombination is now widely accepted as able to cause droop. Its large size is attributed to compositional fluctuations <a class="cite" href="#ref6">[6, p. 6]</a>.</p>
+
+<h3>C. Current spreading</h3>
+<p>UV-C LEDs on insulating substrates are lateral devices. Current enters the p-mesa and leaves through a buried n-layer, so it crowds near the mesa edge. A circuit model that includes the p-contact resistance and the n- and p-layer resistances was derived for GaInN/GaN LEDs on sapphire. With approximations valid for typical GaInN/GaN parameters, it gives a junction current density that falls exponentially with distance $x$ from the mesa edge <a class="cite" href="#ref7">[7, pp. 1&ndash;2]</a>, <a class="cite" href="#ref7">[7, pp. 3&ndash;5]</a>:</p>
+$$J(x)\propto\exp\!\left(-x/L_\text{s}\right).\qquad(4)$$
+<p>In a GaInN/GaN stripe LED the measured emission profile matched $L_\text{s}=550\ \mu\text{m}$ <a class="cite" href="#ref7">[7, pp. 3&ndash;5]</a>. A ring-shaped p-mesa saturated at higher current than a square mesa. The authors attribute the reduced crowding to the shorter lateral path in the n-layer; the ring also doubled the mesa sidewall area, which improves lateral light extraction <a class="cite" href="#ref7">[7, pp. 5&ndash;6]</a>. Before using (4) for an AlGaN device, check that the approximation still holds, then compute $L_\text{s}$ from that device's layer thicknesses and its layer and contact resistivities.</p>
+<p>In UV-C LEDs both the n-AlGaN layer and the n-contact are more resistive than in GaN LEDs, so interdigitated n-electrodes are usually used <a class="cite" href="#ref1">[1, p. 18]</a>. Poorly conducting p-layers also shorten the current spreading length and cause self-heating <a class="cite" href="#ref3">[3, p. 14]</a>. Mesa and electrode geometry should therefore be simulated together with the layer resistivities.</p>
+
+<h2>III. Epitaxial Structure Design</h2>
+<div class="key"><b>Key point.</b> A central design problem is the p-side: getting holes into the wells without absorbing the light <a class="cite" href="#ref2">[2, p. 2]</a>, <a class="cite" href="#ref8">[8, pp. 2&ndash;3]</a>. The n-side of Al-rich devices still has open resistivity and contact problems <a class="cite" href="#ref1">[1, pp. 32&ndash;33]</a>.</div>
+
+<h3>A. A reference layer stack</h3>
+<p>Table II lists a recent design: a $268\ \text{nm}$ LED grown by plasma-assisted molecular beam epitaxy (MBE) on bulk AlN <a class="cite" href="#ref9">[9, p. 1]</a>, <a class="cite" href="#ref9">[9, p. 3]</a>. The table assigns each layer its function in plain terms. A closely related $265\ \text{nm}$ edge-emitting LED from the same group shares the nominal layer dimensions but uses a $6\ \text{nm}$ InGaN cap. Its graded layer gives an estimated mobile hole density of $\approx6\times10^{17}\ \text{cm}^{-3}$. In that sample an unintended $\approx70\ \text{nm}$ AlN interlayer formed at the waveguide/graded-layer interface (Section IV-B). Its asymmetric waveguide gives an optical confinement factor $\Gamma\approx 6\%$ at $270\ \text{nm}$ <a class="cite" href="#ref10">[10, pp. 1&ndash;2]</a>, <a class="cite" href="#ref10">[10, p. 2]</a>.</p>
+<div class="tcap">Table II<span>Example $268\ \text{nm}$ LED stack on bulk AlN, from substrate to surface <a class="cite" href="#ref9">[9, p. 3]</a></span></div>
+<table>
+<tr><th>Layer</th><th>Thickness</th><th>Purpose</th></tr>
+<tr><td>Bulk AlN, metal-polar $[0001]$</td><td>&mdash;</td><td>Low-dislocation template</td></tr>
+<tr><td>Undoped AlN buffer</td><td>$500\ \text{nm}$</td><td>Clean growth start</td></tr>
+<tr><td>n$^{+}$-Al$_{0.76}$Ga$_{0.24}$N, $[\text{Si}]\approx 10^{19}\ \text{cm}^{-3}$</td><td>$400\ \text{nm}$</td><td>Electron supply, n-contact layer</td></tr>
+<tr><td>Undoped Al$_{0.66}$Ga$_{0.34}$N waveguide (n-side)</td><td>$50\ \text{nm}$</td><td>Optical confinement</td></tr>
+<tr><td>Al$_{0.53}$Ga$_{0.47}$N single QW</td><td>$9\ \text{nm}$</td><td>Recombination (light)</td></tr>
+<tr><td>Undoped Al$_{0.66}$Ga$_{0.34}$N waveguide (p-side)</td><td>$70\ \text{nm}$</td><td>Optical confinement</td></tr>
+<tr><td>Graded AlGaN, AlN $\rightarrow$ Al$_{0.65}$Ga$_{0.35}$N (polarization-doped; nominal endpoints from the text, a device figure labels $95\%\rightarrow68\%$ Al)</td><td>$300\ \text{nm}$</td><td>Holes without Mg: estimated $\approx 5.7\times10^{17}\ \text{cm}^{-3}$</td></tr>
+<tr><td>p-GaN, capped by p-In$_{0.05}$Ga$_{0.95}$N</td><td>$10\ \text{nm}$ + $7\ \text{nm}$</td><td>p-contact layer</td></tr>
+</table>
+
+<h3>B. The p-side dilemma</h3>
+<p>Mg is the only known viable p-type dopant for III-nitrides, and its activation energy $E_A$ is large <a class="cite" href="#ref3">[3, p. 13]</a>. $E_A$ in Al$_x$Ga$_{1-x}$N is believed to rise from about $120$&ndash;$200\ \text{meV}$ in GaN to about $500\ \text{meV}$ in AlN; one source describes the rise as linear <a class="cite" href="#ref8">[8, pp. 2&ndash;3]</a>, another as monotonic <a class="cite" href="#ref1">[1, pp. 20&ndash;21]</a>. A third source quotes $465$&ndash;$758\ \text{meV}$ for AlN <a class="cite" href="#ref3">[3, p. 13]</a>. Even in GaN, with $E_A\approx180\ \text{meV}$, only $1$&ndash;$5\%$ of the incorporated Mg gives free holes at room temperature <a class="cite" href="#ref9">[9, p. 3]</a>.</p>
+<p>For this reason a thin p-GaN layer is usually added on top for the p-contact. Its band gap is smaller than the photon energy, so it absorbs the emitted light and lowers EQE <a class="cite" href="#ref8">[8, pp. 2&ndash;3]</a>, <a class="cite" href="#ref1">[1, p. 34]</a>. A second problem is carrier transport: hole mobility is about ten times lower than electron mobility. Electrons then overflow the active region. A p-AlGaN EBL is used to block them, at the cost of a higher operating voltage <a class="cite" href="#ref3">[3, p. 14]</a>.</p>
+
+<h3>C. Hole-injection options</h3>
+<div class="tcap">Table III<span>Ways to supply holes, with the trade-off each makes</span></div>
+<table>
+<tr><th>Option</th><th>What it does</th><th>Cost or open issue</th></tr>
+<tr><td>p-GaN contact layer</td><td>Commonly used to make ohmic p-contact formation easier <a class="cite" href="#ref8">[8, pp. 2&ndash;3]</a></td><td>Absorbs UV-C and lowers LEE <a class="cite" href="#ref8">[8, pp. 2&ndash;3]</a>, <a class="cite" href="#ref1">[1, p. 34]</a></td></tr>
+<tr><td>p-InGaN cap</td><td>An earlier study cited by the authors found that Mg-doped In$_{0.16}$Ga$_{0.84}$N takes up $30\times$ more Mg than GaN at the same growth temperature, and $E_A$ falls as In content rises. Both raise the hole density and lower $\rho_c$ <a class="cite" href="#ref9">[9, p. 3]</a></td><td>In one process the p-InGaN degraded during the $600$&ndash;$800\ ^\circ\text{C}$ n-contact anneal, and a SiO$_2$ cap reduced this <a class="cite" href="#ref9">[9, pp. 3&ndash;5]</a></td></tr>
+<tr><td>Short-period superlattice</td><td>Polarization fields lower the effective $E_A$. In Al$_{0.2}$Ga$_{0.8}$N/GaN, $2.6\times10^{18}\ \text{cm}^{-3}$ holes were reached with an effective $E_A=16\ \text{meV}$ <a class="cite" href="#ref3">[3, p. 13]</a></td><td>Needs tight control of thickness and composition <a class="cite" href="#ref8">[8, p. 3]</a></td></tr>
+<tr><td>Polarization (graded) doping</td><td>Grading the Al content along $[0001]$ leaves a bound 3D charge that creates a mobile 3D hole gas. About $2\times10^{18}\ \text{cm}^{-3}$ was first reported in 2009 <a class="cite" href="#ref3">[3, pp. 13&ndash;14]</a></td><td>Needs precise grading <a class="cite" href="#ref8">[8, p. 3]</a></td></tr>
+<tr><td>Tunnel junction</td><td>Replaces the p-contact with an interband tunnelling contact. This cuts absorption by p-GaN and p-metal and improves hole injection. A $257\ \text{nm}$ device was demonstrated <a class="cite" href="#ref2">[2, p. 2]</a>, <a class="cite" href="#ref2">[2, pp. 2&ndash;3]</a></td><td>Needs low-resistance n-type contacts on both sides; one design grades the top contact layer to low Al at the metal <a class="cite" href="#ref2">[2, pp. 2&ndash;3]</a></td></tr>
+<tr><td>Direct contact to p-AlGaN (film-level evidence)</td><td>Film characterization, not an LED demonstration: $E_A\approx65\ \text{meV}$ was extracted from AC Hall data on Mg-doped Al$_{0.7}$Ga$_{0.3}$N films <a class="cite" href="#ref8">[8, p. 3]</a></td><td>Low hole mobility and poor contacts make Hall data hard to measure <a class="cite" href="#ref8">[8, p. 3]</a></td></tr>
+</table>
+<p>The roadmap names tunnel junctions and p-Si nanomembranes as routes that may resolve the "transparency&ndash;conductivity dilemma" below $250\ \text{nm}$ <a class="cite" href="#ref1">[1, pp. 34&ndash;35]</a>.</p>
+<p>On the n-side, the resistivity of AlGaN:Si rises with Al fraction. The causes given are a higher donor ionization energy, DX-centre formation and compensating point defects <a class="cite" href="#ref1">[1, pp. 32&ndash;33]</a>.</p>
+
+<h2>IV. Growth</h2>
+<div class="key"><b>Key point.</b> Growth affects $\eta_\text{rad}$, in part through the dislocation density <a class="cite" href="#ref1">[1, p. 6]</a>, and the p-side through Mg incorporation, hydrogen passivation and compensation <a class="cite" href="#ref11">[11, pp. 1&ndash;2]</a>, <a class="cite" href="#ref12">[12, pp. 1&ndash;2]</a>.</div>
+
+<h3>A. Substrate and AlN template</h3>
+<p>Most UV LEDs are grown on sapphire. Many threading dislocations form at the AlN/sapphire interface <a class="cite" href="#ref1">[1, p. 6]</a>. Two approaches are used to reduce them:</p>
+<ul>
+<li><b>Lateral overgrowth on patterned sapphire.</b> A crack-free $10.6\ \mu\text{m}$ AlN layer was grown on pyramidal patterned sapphire, with X-ray rocking-curve widths of $165/185\ \text{arcsec}$ for $(002)/(102)$ <a class="cite" href="#ref3">[3, p. 5]</a>.</li>
+<li><b>High-temperature annealing.</b> An $800\ \text{nm}$ fully coalesced AlN layer was made on nanopatterned sapphire by annealing at $1680\ ^\circ\text{C}$ <a class="cite" href="#ref3">[3, p. 5]</a>.</li>
+</ul>
+<p>Bulk AlN substrates have a low dislocation density, which raises IQE, carrier injection efficiency and device lifetime <a class="cite" href="#ref10">[10, p. 1]</a>. They can, however, absorb below the band gap because of impurities incorporated during their growth <a class="cite" href="#ref1">[1, pp. 32&ndash;33]</a>.</p>
+
+<h3>B. MOCVD versus MBE</h3>
+<p>Metal-organic chemical vapour deposition (MOCVD) and MBE are the two main growth methods <a class="cite" href="#ref10">[10, p. 1]</a>:</p>
+<ul>
+<li><b>MOCVD</b> is scalable and commercially relevant <a class="cite" href="#ref10">[10, p. 1]</a>.</li>
+<li><b>MBE</b> grows in ultra-high vacuum without hydrogen, from elemental sources. Its films have low C, H, Si and O content. Its lower growth temperatures also reduce passivating defects <a class="cite" href="#ref10">[10, p. 1]</a>.</li>
+</ul>
+<p>MBE has its own pitfall. In metal-rich growth Al is incorporated in preference to Ga. The authors observed an unintended AlN interlayer of about $70\ \text{nm}$ and attribute it to a likely overshoot of the Al flux. This layer blocked electrons, which is useful, but it also impeded hole injection and raised the on-resistance <a class="cite" href="#ref10">[10, pp. 2&ndash;3]</a>. In the same sample the O level was higher in AlGaN than in AlN, because AlGaN is grown at a lower temperature <a class="cite" href="#ref10">[10, pp. 2&ndash;3]</a>.</p>
+
+<h3>C. Mg activation (MOCVD)</h3>
+<p>Hydrogen passivates Mg in MOCVD-grown p-GaN. Activation means breaking the Mg&ndash;H complex <a class="cite" href="#ref11">[11, p. 2]</a>. One study compared $900\ ^\circ\text{C}$ rapid thermal annealing in O$_2$:N$_2$ (1:1) with annealing in pure N$_2$ <a class="cite" href="#ref11">[11, p. 1]</a>, <a class="cite" href="#ref11">[11, p. 3]</a>:</p>
+<ul>
+<li>O$_2$:N$_2$ removed more hydrogen.</li>
+<li>Pure N$_2$ still gave the highest hole density and mobility, because oxygen diffusing in acted as a compensating donor.</li>
+</ul>
+<p>Typical results after O$_2$:N$_2$ annealing were a hole density of $4$&ndash;$5\times10^{17}\ \text{cm}^{-3}$ and a mobility of $8$&ndash;$9\ \text{cm}^{2}\,\text{V}^{-1}\text{s}^{-1}$ <a class="cite" href="#ref11">[11, pp. 7&ndash;9]</a>.</p>
+<p>Growth pressure also matters. At the same $1.3\%$ Cp$_2$Mg feed, lowering it from $300$ to $150\ \text{mbar}$ raised Mg incorporation about fourfold <a class="cite" href="#ref11">[11, pp. 7&ndash;8]</a>. The lower pressure also raised carbon, which compensated the holes <a class="cite" href="#ref11">[11, p. 1]</a>.</p>
+<p>A layer grown on top of p-GaN can hinder hydrogen out-diffusion. Overgrowth can even re-passivate an already activated layer <a class="cite" href="#ref11">[11, p. 2]</a>. On single-crystal AlN substrates, p-GaN with $E_A<100\ \text{meV}$ and nearly ten times more free holes has been reported <a class="cite" href="#ref1">[1, pp. 20&ndash;21]</a>.</p>
+
+<h3>D. Self-compensation</h3>
+<p>Above about $10^{19}\ \text{cm}^{-3}$ Mg, the hole density in GaN drops off. Hybrid-functional calculations offer a modelled explanation: Mg is amphoteric. It is an acceptor when it substitutes for Ga and a double donor when it sits on an interstitial site. Nitrogen vacancies and Mg interstitials are both candidate compensating donors; only the interstitial model naturally explains the abrupt onset <a class="cite" href="#ref12">[12, p. 1]</a>, <a class="cite" href="#ref12">[12, pp. 1&ndash;2]</a>. More Mg is therefore not always better, and the doping level must be tuned against growth conditions.</p>
+
+<h2>V. Device Fabrication</h2>
+<div class="key"><b>Key point.</b> Etch and anneal steps change the semiconductor surface under the contacts <a class="cite" href="#ref13">[13, p. 4]</a>, <a class="cite" href="#ref1">[1, p. 18]</a>. In one measured device, the contacts and the n-layer carried a large share of the parasitic voltage <a class="cite" href="#ref10">[10, p. 4]</a>.</div>
+<p>The process used for the related $265\ \text{nm}$ device of Section III-A runs as follows <a class="cite" href="#ref10">[10, pp. 2&ndash;3]</a>:</p>
+<ol>
+<li>Mesa etch about $100\ \text{nm}$ into the n-AlGaN by chlorine-based inductively coupled plasma reactive-ion etching (ICP-RIE).</li>
+<li>Ridge etch about $200\ \text{nm}$ into the polarization-doped layer to define the current aperture.</li>
+<li>Deposit the n-contact metal, V/Al/Ni/Au ($20/80/40/100\ \text{nm}$).</li>
+</ol>
+
+<h3>A. Mesa etch</h3>
+<p>Sapphire does not conduct, so the buried n-layer must be exposed by plasma etching <a class="cite" href="#ref1">[1, p. 18]</a>. Etching AlGaN smoothly is hard for two reasons. AlCl$_x$ is less volatile than GaCl$_x$, and the Al&ndash;N bond is stronger than the Ga&ndash;N bond <a class="cite" href="#ref14">[14, pp. 2&ndash;3]</a>.</p>
+<p>The authors propose that adding BCl$_3$ removes the surface Al oxide during the etch <a class="cite" href="#ref14">[14, pp. 10&ndash;11]</a>:</p>
+<ul>
+<li>The etch rate of a sputtered Al$_2$O$_3$ test film rose from $2.4\ \text{nm/min}$ at $0\%$ BCl$_3$ to about $10\ \text{nm/min}$ at $10\%$, and to about $25\ \text{nm/min}$ at $100\%$. Percentages are the BCl$_3$ share of the chlorine-containing gases; this rate series used $5\ \text{sccm}$ Ar in $45\ \text{sccm}$ total flow.</li>
+<li>Separately, a $60\ \text{s}$ BCl$_3$ plasma pre-treatment raised the AlN etch rate in Cl$_2$ from $52.5$ to $131.5\ \text{nm/min}$.</li>
+</ul>
+
+<h3>B. Plasma damage and its removal</h3>
+<p>Ion bombardment creates nitrogen vacancies, changes the surface stoichiometry and introduces deep compensating centres <a class="cite" href="#ref13">[13, p. 4]</a>. In Al-rich AlGaN these defects pin the Fermi level and raise the Schottky barrier height <a class="cite" href="#ref1">[1, p. 18]</a>. Two remedies are reported:</p>
+<ul>
+<li><b>Two-step plasma etch.</b> Etch fast at $2.1\ \text{nm/s}$ in BCl$_3$/Cl$_2$, then finish slowly at $0.3\ \text{nm/s}$ with a low RF power of $15\ \text{W}$ and an ICP power of $100\ \text{W}$ <a class="cite" href="#ref13">[13, p. 4]</a>.</li>
+<li><b>Wet etch.</b> ICP etching alone does not give smooth sidewalls. A tetramethylammonium hydroxide (TMAH) etch afterwards smooths the sidewalls and reduces their tilt <a class="cite" href="#ref15">[15, pp. 1&ndash;2]</a>. TMAH is chemically more stable than KOH and attacks SiO$_2$ masks less <a class="cite" href="#ref15">[15, p. 2]</a>. Hydroxide ions react with dangling bonds to form Al(OH)$_3$ or Al$_2$O$_3$, which dissolve in the alkaline solution <a class="cite" href="#ref16">[16, p. 3]</a>.</li>
+</ul>
+
+<h3>C. n-contact</h3>
+<p>Reported anneal temperatures depend on the metal stack and the Al fraction:</p>
+<ul>
+<li><b>Ti/Al/Ti/Au.</b> The best contact on GaN reached $3.8\times10^{-5}\ \Omega\,\text{cm}^{2}$ after a $900\ ^\circ\text{C}$ anneal. On the swept Al$_{0.1}$Ga$_{0.9}$N and Al$_{0.3}$Ga$_{0.7}$N samples the resistance kept falling up to $1000\ ^\circ\text{C}$, reaching the $10^{-5}\ \Omega\,\text{cm}^{2}$ range; Al$_{0.5}$Ga$_{0.5}$N contacts were still rectifying after $900\ ^\circ\text{C}$ <a class="cite" href="#ref17">[17, pp. 2&ndash;3]</a>. The authors expect a higher Al fraction to need a higher temperature to undo plasma damage <a class="cite" href="#ref17">[17, pp. 2&ndash;3]</a>.</li>
+<li><b>V/Al-based stacks.</b> In one high-Al LED process (V/Al/Ni/Au), the n-contact needed $600$&ndash;$800\ ^\circ\text{C}$ to lower $\rho_c$. The proposed mechanism is that Al draws nitrogen out of the semiconductor and forms a thin AlN interlayer. The nitrogen vacancies left behind act as donors and allow tunnelling <a class="cite" href="#ref9">[9, p. 4]</a>. Values of $\rho_c\le5\times10^{-4}\ \Omega\,\text{cm}^{2}$ have been reported for $x>0.7$ <a class="cite" href="#ref9">[9, p. 4]</a>.</li>
+</ul>
+<p>Ti-based contacts have a known failure mode. Ti replaces Ga and forms voids and TiN islands along dislocations, so the contact area is not uniform <a class="cite" href="#ref1">[1, p. 18]</a>. Non-alloyed contacts avoid the anneal. With an O$_2$ descum before metal deposition, Ti contacts gave $R_c\approx2\ \Omega\,\text{mm}$ <a class="cite" href="#ref18">[18, pp. 4&ndash;5]</a>.</p>
+
+<h3>D. Surface preparation and p-contact</h3>
+<p>Wet cleans differ in what they remove:</p>
+<ul>
+<li>Earlier GaN wet-clean comparisons, as summarised in one study, found HCl best at lowering surface oxygen and HF best at lowering carbon. Cl left by HCl occupies dangling bonds and slows re-oxidation <a class="cite" href="#ref19">[19, p. 1]</a>.</li>
+<li>On UV/O$_3$-oxidised GaN, Auger C/N ratios were $0.23$ after 1:1 HCl:H$_2$O and $0.10$ after 10:1 HF. HCl also left Cl on the surface <a class="cite" href="#ref20">[20, pp. 7&ndash;8]</a>.</li>
+<li>Annealing in NH$_3$ or using an H plasma cleans the surface but can compensate p-type layers with hydrogen <a class="cite" href="#ref20">[20, pp. 12&ndash;13]</a>.</li>
+</ul>
+<p>A documented Ni/Au p-GaN process runs as follows <a class="cite" href="#ref21">[21, p. 2]</a>:</p>
+<ol>
+<li>HCl clean, then a $1\ \text{min}$ dip in $10\%$ HF. This keeps the native Ga oxide below about $0.3\ \text{nm}$ for $10\ \text{min}$.</li>
+<li>Load the sample into the evaporator immediately.</li>
+<li>Deposit $20\ \text{nm}$ Ni and $200\ \text{nm}$ Au.</li>
+<li>Anneal in pure O$_2$.</li>
+</ol>
+<p>Process order matters when both contacts are made on one wafer. The high-temperature n-contact anneal must not damage the p-InGaN layer <a class="cite" href="#ref9">[9, p. 3]</a>.</p>
+
+<h2>VI. Measurement</h2>
+<div class="key"><b>Key point.</b> Each measurement rests on an assumption. Examples are linear contacts <a class="cite" href="#ref18">[18, pp. 4&ndash;5]</a>, negligible self-heating <a class="cite" href="#ref22">[22, p. 4]</a> and a stray-light-free spectrometer <a class="cite" href="#ref23">[23, p. 2]</a>. State the assumption, and check it where possible.</div>
+
+<h3>A. Contacts: transfer length method (TLM)</h3>
+<p>In an ideal planar (linear) TLM with identical pads of width $W$, the resistance between two pads separated by a gap $d$ is (it is the series sum of the two pad resistances and the semiconductor gap, $R_\text{sh}d/W$; standard textbook relation, not taken from the cited sources)</p>
+$$R_\text{T}(d)=2R_c+\frac{R_\text{sh}\,d}{W}.\qquad(5)$$
+<p>Here $R_c$ is the resistance of one pad, in ohms. The intercept gives $2R_c$ and the slope gives $R_\text{sh}/W$. For long contacts, and assuming the sheet resistance under the contact equals $R_\text{sh}$, the width-normalized contact resistance is $R_cW\approx R_\text{sh}L_t$ in $\Omega\,\text{mm}$, where $L_t$ is the transfer length (same textbook caveat). One study reports its contacts in this $R_\text{sh}L_t$ form, using a circular TLM (C-TLM) with its own geometry-dependent expression <a class="cite" href="#ref18">[18, pp. 4&ndash;5]</a>.</p>
+<p>The analysis assumes linear I&ndash;V curves. Circular TLM (C-TLM) data were therefore analysed only in the current range where the curves were linear ($\pm5\ \text{mA}$). The current-density-dependent method cannot be applied to C-TLM, because the inner and outer contacts carry different current densities <a class="cite" href="#ref18">[18, pp. 4&ndash;5]</a>.</p>
+<p>When the contacts are not linear, one approach evaluates $V/I$ at fixed current and reports an apparent $\rho_c$ as a function of current density. The authors call this a rough analysis, because the current-dependent transfer length used for the contact area is uncertain. In one UV-C LED <a class="cite" href="#ref10">[10, pp. 3&ndash;4]</a>:</p>
+<ul>
+<li>The n-contact $\rho_c$ fell from $28\ \text{m}\Omega\,\text{cm}^{2}$ at $50\ \text{A/cm}^{2}$ to $4.3\ \text{m}\Omega\,\text{cm}^{2}$ at $500\ \text{A/cm}^{2}$.</li>
+<li>The p-contact $\rho_c$ fell from about $2$ to $0.9\ \text{m}\Omega\,\text{cm}^{2}$ over the same range.</li>
+</ul>
+<p>A useful cross-check compares the TLM sheet resistance with the value expected from the layer itself <a class="cite" href="#ref10">[10, pp. 3&ndash;4]</a>:</p>
+$$R_\text{sh}=\frac{1}{q\,\mu\,n\,t}.\qquad(6)$$
+<p>With $\mu=30\ \text{cm}^{2}\text{V}^{-1}\text{s}^{-1}$, $n=10^{19}\ \text{cm}^{-3}$ and $t=300\ \text{nm}$, (6) gives $\approx690\ \Omega/\square$; the mobility is an estimate and full donor ionization is assumed. The TLM gave $\approx640\ \Omega/\square$, which is consistent with high donor ionization under those assumptions <a class="cite" href="#ref10">[10, pp. 3&ndash;4]</a>.</p>
+
+<h3>B. Current&ndash;voltage characteristics</h3>
+<p>Two quantities are read from the linear high-current part of the forward I&ndash;V curve. The apparent series resistance is the inverse slope $dV/dI$. The cut-in voltage is the voltage-axis intercept of the fitted line <a class="cite" href="#ref22">[22, pp. 3&ndash;4]</a>.</p>
+<p>In a $7\ \text{K}$ study of InGaAsP LEDs, duty cycles from $5\%$ to $95\%$ affected only the first of these. At high duty cycle the device heated itself, which made the apparent resistance artificially low. The cut-in voltage stayed the same within uncertainty <a class="cite" href="#ref22">[22, p. 4]</a>.</p>
+
+<h3>C. Junction temperature and pulsed operation</h3>
+<p>The forward-voltage method has two steps <a class="cite" href="#ref24">[24, pp. 4&ndash;5]</a>:</p>
+<ol>
+<li>Calibrate: record $V_f$ against heat-sink temperature using short current pulses.</li>
+<li>Measure: drive the LED with a DC current equal to the calibration pulse amplitude, and adjust the heat sink until $V_f$ matches the calibrated value. The junction temperature then equals the calibration temperature for that voltage.</li>
+</ol>
+<p>Even short pulses heat the junction by a few kelvin. Extrapolating back to the start of the pulse was therefore added to the method, which is documented in CIE 225:2017 <a class="cite" href="#ref24">[24, pp. 4&ndash;5]</a>.</p>
+<p>Two alternatives exist:</p>
+<ul>
+<li><b>Duty-cycle extrapolation.</b> Spectra are measured at several pulse duty cycles and extrapolated to $0\%$ <a class="cite" href="#ref24">[24, p. 5]</a>.</li>
+<li><b>Spectral fitting.</b> The temperature is fitted from the electroluminescence (EL) spectrum shape. The standard deviation from reference temperatures was $2.4\ \text{K}$ for red AlGaInP LEDs and $11.2\ \text{K}$ for blue InGaN LEDs; calibrating each blue LED separately reduced it to $3.5\ \text{K}$ <a class="cite" href="#ref24">[24, p. 10]</a>.</li>
+</ul>
+<p>A practical test for thermal effects: if output saturation weakens at low duty cycle, that supports a thermal contribution <a class="cite" href="#ref7">[7, pp. 3&ndash;5]</a>.</p>
+
+<h3>D. Spectra and optical power</h3>
+<p>For single-grating instruments measuring LEDs, spectral stray light is often the dominant source of uncertainty <a class="cite" href="#ref23">[23, p. 2]</a>. Calibration lamps are incandescent and peak in the red and near-infrared. When the test source has a very different spectrum, the stray-light errors of calibration and measurement do not cancel <a class="cite" href="#ref23">[23, p. 2]</a>. Blue and UV sources are examples of such a mismatch <a class="cite" href="#ref23">[23, p. 8]</a>.</p>
+<p>A correction matrix can be built from the instrument's response to a set of monochromatic lasers. In a broadband validation measurement on the tested CCD-array instrument, it reduced stray light by 1&ndash;2 orders of magnitude, to about $10^{-5}$ <a class="cite" href="#ref23">[23, p. 1]</a>, <a class="cite" href="#ref23">[23, p. 8]</a>.</p>
+<p>The spectrum also shows defects. Low-current EL spectra of $265\ \text{nm}$ LEDs show parasitic peaks and bands; the authors associated each with a device region where it could originate <a class="cite" href="#ref25">[25, p. 2]</a>. UV-B LEDs likewise often show several emission bands <a class="cite" href="#ref26">[26, p. 1]</a>.</p>
+
+<h2>VII. Analysis</h2>
+<div class="key"><b>Key point.</b> Analysis closes the loop. It estimates selected losses under stated assumptions, and that estimate guides the next design cycle. EQE-only fits are not unique <a class="cite" href="#ref5">[5, pp. 4&ndash;5]</a>.</div>
+
+<h3>A. Voltage budget</h3>
+<p>Combining TLM results with the diode I&ndash;V gives a partial voltage budget. One study estimated the parasitic drops across the n-contact, the n-AlGaN layer and the p-contact as functions of current density, and noted further heterojunction and layer barriers <a class="cite" href="#ref10">[10, pp. 3&ndash;4]</a>. The largest part points to the next fix.</p>
+<p>Below $250\ \text{nm}$, the roadmap states that both the AlGaN:Si layer resistivity and the n-contact resistivity must fall. With rising Al fraction the n-contact changes from ohmic to Schottky behaviour <a class="cite" href="#ref1">[1, pp. 32&ndash;33]</a>.</p>
+
+<h3>B. Efficiency decomposition</h3>
+<p>EQE($J$) curves can be fitted with a recombination model to estimate how selected efficiency factors may have changed, under the model's assumptions. In one stressed $265\ \text{nm}$ LED (the $1.4\ \text{nm}$-QW device, QW14), EQE curves before and after $20\,000\ \text{min}$ of stress were fitted with $B$ and $C$ held fixed while $A$ and the injection efficiency varied. The fit was consistent with a fall in injection efficiency and a rise in non-radiative recombination <a class="cite" href="#ref25">[25, p. 2]</a>, <a class="cite" href="#ref25">[25, pp. 5&ndash;6]</a>.</p>
+<p>Because ABC fits are not unique, the assumptions and any independent data (carrier density, IQE) should be reported with the fit <a class="cite" href="#ref5">[5, pp. 4&ndash;5]</a>.</p>
+
+<h3>C. Thermal droop</h3>
+<p>UV LEDs convert most of their input power to heat. The resulting thermal droop can be as large as the current-induced droop. It has been attributed to carriers escaping the active region or to defect-related non-radiative recombination <a class="cite" href="#ref26">[26, p. 1]</a>. Hot-electron experiments on LEDs with an AlGaN EBL established carrier escape as a major component <a class="cite" href="#ref6">[6, p. 8]</a>. Temperature-dependent L&ndash;I&ndash;V data are therefore part of a complete analysis.</p>
+
+<h3>D. Degradation</h3>
+<p>Under constant current, several effects appear together <a class="cite" href="#ref1">[1, p. 42]</a>:</p>
+<ul>
+<li>optical power falls, fast in the first hundred hours and then slowly;</li>
+<li>operating voltage shifts;</li>
+<li>leakage current rises;</li>
+<li>spectral purity changes;</li>
+<li>some devices fail suddenly.</li>
+</ul>
+<p>Degradation is typically accelerated by operating current and temperature <a class="cite" href="#ref1">[1, p. 42]</a>. Proposed causes include current- and temperature-driven generation of defects (new SRH centres), migration of H or Al, and charge build-up at interfaces <a class="cite" href="#ref1">[1, p. 42]</a>.</p>
+<p>One study stressed $265\ \text{nm}$ LEDs with QW widths of $1.4$&ndash;$9\ \text{nm}$ at $100\ \text{A/cm}^{2}$. Optical power partly recovered during the stress. The authors linked the recovery to negative charge forming near the active region, which raised injection efficiency <a class="cite" href="#ref25">[25, p. 2]</a>.</p>
+<p>As of the 2020 roadmap, commercial UV-B and near-UV-C LEDs reached L70 lifetimes of about $10\,000\ \text{h}$, while lifetimes below $250\ \text{nm}$ were still short <a class="cite" href="#ref1">[1, p. 42]</a>.</p>
+
+<h2>VIII. Conclusion: A Stage Checklist</h2>
+<ul class="check">
+<li><b>Simulation.</b> Budget (1)&ndash;(2). Simulate the TE/TM ratio <a class="cite" href="#ref4">[4, p. 2]</a> and current spreading with the real layer resistivities <a class="cite" href="#ref7">[7, pp. 1&ndash;2]</a>. Treat ABC parameters as non-unique <a class="cite" href="#ref5">[5, pp. 4&ndash;5]</a>.</li>
+<li><b>Epi design.</b> Choose the hole-injection scheme first (Table III). Account for the absorption of any p-GaN layer <a class="cite" href="#ref8">[8, pp. 2&ndash;3]</a> and the voltage cost of the EBL <a class="cite" href="#ref3">[3, p. 14]</a>.</li>
+<li><b>Growth.</b> Minimise the dislocation density <a class="cite" href="#ref1">[1, p. 6]</a>. Check for unintended interlayers <a class="cite" href="#ref10">[10, pp. 2&ndash;3]</a>. Optimise Mg activation for hole density, not for hydrogen removal alone <a class="cite" href="#ref11">[11, p. 1]</a>.</li>
+<li><b>Fabrication.</b> Consider BCl$_3$, which the authors propose clears surface oxide <a class="cite" href="#ref14">[14, pp. 10&ndash;11]</a>, and a low-RF-power finishing etch in Cl$_2$ or BCl$_3$/Cl$_2$ <a class="cite" href="#ref13">[13, p. 4]</a>. Smooth sidewalls with TMAH <a class="cite" href="#ref15">[15, p. 2]</a>; on patterned AlN sidewalls, TMAH also mitigated dry-etch damage <a class="cite" href="#ref16">[16, p. 3]</a>. Order the anneals so the p-side survives <a class="cite" href="#ref9">[9, p. 3]</a>.</li>
+<li><b>Measurement.</b> Report an apparent $\rho_c$ against current density when contacts are non-linear, and state the transfer-length uncertainty <a class="cite" href="#ref10">[10, pp. 3&ndash;4]</a>. Control self-heating <a class="cite" href="#ref22">[22, p. 4]</a>, <a class="cite" href="#ref24">[24, pp. 4&ndash;5]</a>. Correct the spectrometer for stray light <a class="cite" href="#ref23">[23, p. 1]</a>.</li>
+<li><b>Analysis.</b> Build the voltage budget <a class="cite" href="#ref10">[10, pp. 3&ndash;4]</a>, separate thermal from current droop <a class="cite" href="#ref26">[26, p. 1]</a>, and track degradation modes under stress <a class="cite" href="#ref1">[1, p. 42]</a>, <a class="cite" href="#ref25">[25, p. 2]</a>.</li>
+</ul>
+
+<h2>References</h2>
+<ol class="refs">
+<li id="ref1"><span class="rn">[1]</span> H. Amano <i>et al.</i>, &ldquo;The 2020 UV emitter roadmap,&rdquo; <i>J. Phys. D: Appl. Phys.</i>, vol. 53, no. 50, Art. no. 503001, 2020, doi: <a href="https://doi.org/10.1088/1361-6463/aba64c">10.1088/1361-6463/aba64c</a>.</li>
+<li id="ref2"><span class="rn">[2]</span> Y. Zhang <i>et al.</i>, &ldquo;Tunnel-injected sub-260 nm ultraviolet light emitting diodes,&rdquo; <i>Appl. Phys. Lett.</i>, vol. 110, no. 20, Art. no. 201102, 2017, doi: <a href="https://doi.org/10.1063/1.4983352">10.1063/1.4983352</a>.</li>
+<li id="ref3"><span class="rn">[3]</span> J. Li <i>et al.</i>, &ldquo;Multiple fields manipulation on nitride material structures in ultraviolet light-emitting diodes,&rdquo; <i>Light Sci. Appl.</i>, vol. 10, Art. no. 129, 2021, doi: <a href="https://doi.org/10.1038/s41377-021-00563-0">10.1038/s41377-021-00563-0</a>.</li>
+<li id="ref4"><span class="rn">[4]</span> D.-X. Zhu, G. Wang, and Y.-F. Li, &ldquo;Advances in enhancing the light extraction efficiency of AlGaN-based deep ultraviolet light-emitting diodes via optical polarization,&rdquo; <i>Front. Phys.</i>, vol. 13, Art. no. 1718751, 2025, doi: <a href="https://doi.org/10.3389/fphy.2025.1718751">10.3389/fphy.2025.1718751</a>.</li>
+<li id="ref5"><span class="rn">[5]</span> J. Piprek, &ldquo;Efficiency Models for GaN-based Light-Emitting Diodes: Status and Challenges,&rdquo; <i>arXiv</i>:2011.05167, 2020.</li>
+<li id="ref6"><span class="rn">[6]</span> C. Weisbuch, &ldquo;Review—On The Search for Efficient Solid State Light Emitters: Past, Present, Future,&rdquo; <i>ECS J. Solid State Sci. Technol.</i>, vol. 9, no. 1, Art. no. 016022, 2020, doi: <a href="https://doi.org/10.1149/2.0392001JSS">10.1149/2.0392001JSS</a>.</li>
+<li id="ref7"><span class="rn">[7]</span> X. Guo, E. F. Schubert, and J. Jahns, &ldquo;Current crowding and optical saturation effects in GaInN/GaN LEDs grown on insulating substrates,&rdquo; <i>Proc. SPIE</i>, vol. 4278, p. 133, 2001, doi: <a href="https://doi.org/10.1117/12.426843">10.1117/12.426843</a>.</li>
+<li id="ref8"><span class="rn">[8]</span> A. Jadhav <i>et al.</i>, &ldquo;On electrical analysis of Al-rich p-AlGaN films for III-nitride UV light emitters,&rdquo; <i>Semicond. Sci. Technol.</i>, vol. 37, no. 1, Art. no. 015003, 2022, doi: <a href="https://doi.org/10.1088/1361-6641/ac3710">10.1088/1361-6641/ac3710</a>.</li>
+<li id="ref9"><span class="rn">[9]</span> H.-W. S. Huang, S. Agrawal, D. Bhattacharya, V. Protasenko, H. G. Xing, and D. Jena, &ldquo;Low p-contact resistance InGaN-capped AlGaN-based DUV LEDs on bulk AlN substrates,&rdquo; <i>Appl. Phys. Lett.</i>, vol. 127, no. 19, Art. no. 193305, 2025, doi: <a href="https://doi.org/10.1063/5.0297626">10.1063/5.0297626</a>.</li>
+<li id="ref10"><span class="rn">[10]</span> S. Agrawal <i>et al.</i>, &ldquo;Edge emission from 265 nm UV-C LEDs grown by MBE on bulk AlN,&rdquo; <i>arXiv</i>:2512.23896, 2025.</li>
+<li id="ref11"><span class="rn">[11]</span> A. Kumar <i>et al.</i>, &ldquo;Acceptor activation of Mg-doped GaN—Effects of N2/O2 vs N2 as ambient gas during annealing,&rdquo; <i>J. Appl. Phys.</i>, vol. 134, no. 3, Art. no. 035701, 2023, doi: <a href="https://doi.org/10.1063/5.0139114">10.1063/5.0139114</a>.</li>
+<li id="ref12"><span class="rn">[12]</span> G. Miceli and A. Pasquarello, &ldquo;Self-compensation due to point defects in Mg-doped GaN,&rdquo; <i>arXiv</i>:1607.08353, 2016.</li>
+<li id="ref13"><span class="rn">[13]</span> H. K. Cho <i>et al.</i>, &ldquo;Low resistance n-contact for UVC LEDs by a two-step plasma etching process,&rdquo; <i>Semicond. Sci. Technol.</i>, vol. 35, no. 9, Art. no. 095019, 2020, doi: <a href="https://doi.org/10.1088/1361-6641/ab9ea7">10.1088/1361-6641/ab9ea7</a>.</li>
+<li id="ref14"><span class="rn">[14]</span> E. A. Douglas, C. Sanchez, R. Kaplar, A. Allerman, and A. Baca, &ldquo;Inductively coupled BCl3/Cl2/Ar plasma etching of Al-rich AlGaN,&rdquo; <i>J. Vac. Sci. Technol. A</i>, vol. 35, no. 2, Art. no. 021305, 2017, doi: <a href="https://doi.org/10.1116/1.4971245">10.1116/1.4971245</a>.</li>
+<li id="ref15"><span class="rn">[15]</span> A. Ghosh, A. Dominic Merwin Xavier, S. Rajan, and S. Arafin, &ldquo;Smooth and Vertical Sidewall Formation for AlGaN-Based Electronic and Optoelectronic Devices,&rdquo; <i>ECS J. Solid State Sci. Technol.</i>, vol. 13, no. 8, Art. no. 084006, 2024, doi: <a href="https://doi.org/10.1149/2162-8777/ad6f43">10.1149/2162-8777/ad6f43</a>.</li>
+<li id="ref16"><span class="rn">[16]</span> G. Gao <i>et al.</i>, &ldquo;Boost in internal quantum efficiency of AlGaN-based deep ultraviolet multiple quantum wells by using multifaceted localization structures,&rdquo; <i>Appl. Phys. Express</i>, vol. 18, no. 5, Art. no. 055501, 2025, doi: <a href="https://doi.org/10.35848/1882-0786/adcd1f">10.35848/1882-0786/adcd1f</a>.</li>
+<li id="ref17"><span class="rn">[17]</span> X. A. Cao, H. Piao, S. F. LeBoeuf, J. Li, J. Y. Lin, and H. X. Jiang, &ldquo;Effects of plasma treatment on the Ohmic characteristics of Ti/Al/Ti/Au contacts to n-AlGaN,&rdquo; <i>Appl. Phys. Lett.</i>, vol. 89, no. 8, Art. no. 082109, 2006, doi: <a href="https://doi.org/10.1063/1.2338434">10.1063/1.2338434</a>.</li>
+<li id="ref18"><span class="rn">[18]</span> J. E. Dill <i>et al.</i>, &ldquo;Low Resistance Non-Alloyed Ohmic Contacts to High Al Composition n-type AlGaN,&rdquo; <i>arXiv</i>:2512.08871, 2025.</li>
+<li id="ref19"><span class="rn">[19]</span> D. Majchrzak, M. Grodzicki, P. Ciechanowicz, J. G. Rousset, E. Piskorska-Hommel, and D. Hommel, &ldquo;The Influence of Oxygen and Carbon Contaminants on the Valence Band of p-GaN(0001),&rdquo; <i>Acta Phys. Pol. A</i>, vol. 136, no. 4, pp. 585&ndash;588, 2019, doi: <a href="https://doi.org/10.12693/APhysPolA.136.585">10.12693/APhysPolA.136.585</a>.</li>
+<li id="ref20"><span class="rn">[20]</span> S. W. King <i>et al.</i>, &ldquo;Cleaning of AlN and GaN surfaces,&rdquo; <i>J. Appl. Phys.</i>, vol. 84, no. 9, pp. 5248&ndash;5260, 1998, doi: <a href="https://doi.org/10.1063/1.368814">10.1063/1.368814</a>.</li>
+<li id="ref21"><span class="rn">[21]</span> J. Duraz <i>et al.</i>, &ldquo;On the importance of Ni-Au-Ga interdiffusion in the formation of a Ni-Au / p-GaN ohmic contact,&rdquo; <i>arXiv</i>:2412.11887v2, 2025.</li>
+<li id="ref22"><span class="rn">[22]</span> M. Ghaith <i>et al.</i>, &ldquo;Cryogenic Optoelectronic Characterization of InGaAsP LEDs for Low-Energy Detector Calibration,&rdquo; <i>arXiv</i>:2611.01776, 2026.</li>
+<li id="ref23"><span class="rn">[23]</span> Y. Zong, S. W. Brown, B. C. Johnson, K. R. Lykke, and Y. Ohno, &ldquo;Simple spectral stray light correction method for array spectroradiometers,&rdquo; <i>Appl. Opt.</i>, vol. 45, no. 6, pp. 1111&ndash;1119, 2006, doi: <a href="https://doi.org/10.1364/AO.45.001111">10.1364/AO.45.001111</a>.</li>
+<li id="ref24"><span class="rn">[24]</span> A. Vaskuri <i>et al.</i>, &ldquo;Relationships between junction temperature, electroluminescence spectrum and ageing of light-emitting diodes,&rdquo; <i>Metrologia</i>, vol. 55, no. 2, pp. S86&ndash;S95, 2018, doi: <a href="https://doi.org/10.1088/1681-7575/aaaed2">10.1088/1681-7575/aaaed2</a>.</li>
+<li id="ref25"><span class="rn">[25]</span> F. Piva <i>et al.</i>, &ldquo;Investigation of degradation dynamics of 265 nm LEDs assisted by EL measurements and numerical simulations,&rdquo; <i>Semicond. Sci. Technol.</i>, vol. 39, no. 7, Art. no. 075025, 2024, doi: <a href="https://doi.org/10.1088/1361-6641/ad54e9">10.1088/1361-6641/ad54e9</a>.</li>
+<li id="ref26"><span class="rn">[26]</span> C. De Santi <i>et al.</i>, &ldquo;Recombination mechanisms and thermal droop in AlGaN-based UV-B LEDs,&rdquo; <i>Photon. Res.</i>, vol. 5, no. 2, Art. no. A44, 2017, doi: <a href="https://doi.org/10.1364/PRJ.5.000A44">10.1364/PRJ.5.000A44</a>.</li>
+</ol>
+
+<div class="method"><b>How this review was made.</b> The corpus listed 61 local PDFs (reviews, device papers and metrology papers); 60 were indexed with PaperQA2 (Future-House, v2026.8.12), and one was skipped by the indexer as a duplicate of an indexed copy. The index used a local sentence-transformer embedding and split the PDFs into 1,565 page-tagged passages. For each research stage, the top passages were retrieved and used to draft the text. Some pinpoints were then added or corrected by reading the PDFs directly during verification. In-text pinpoints such as "p. 5" refer to the page number within the PDF file, which can differ from the journal page. Statements without a citation are definitions, standard relations (marked), connecting text, or short summaries of claims cited in the surrounding section. Claims were checked against the cited PDF pages in two independent verification passes.</div>
+</body></html>

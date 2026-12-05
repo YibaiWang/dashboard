@@ -1,7 +1,13 @@
 {
- "built": "2026-12-05 12:33",
+ "built": "2026-12-05 14:02",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-05 14:01",
+   "session": "Project Manager",
+   "item": "Literature: installed PaperQA2 (local index of 60 papers) and wrote an IEEE-style review of UV-C LED development (simulation, epi, growth, fabrication, measurement, analysis; 26 references with page-level citations); public on Literature Reading's Files page under 'Reports (IEEE)'; checked by Codex over five rounds",
+   "color": "orange"
+  },
   {
    "time": "2026-12-05 12:33",
    "session": "Laser Diode + LED",
@@ -355,15 +361,134 @@
    "session": "Laser Diode + LED",
    "item": "TLM analyzer: current sliders moved just beneath their figures (stay in view while scrolling); version comparison shows all versions' TLM fits in one gray-scale panel next to per-version I-V plots",
    "color": "green"
-  },
-  {
-   "time": "2026-12-02 14:12",
-   "session": "Literature Reading",
-   "item": "p-GaN loop e: typical TLM sheet resistance and contact resistivity for p-GaN / p-AlGaN contact layers, added to the answer page and mind map (Claude-verified; Codex throttled)",
-   "color": "yellow"
   }
  ],
  "sessions": [
+  {
+   "session": "Project Manager",
+   "project": "Workspace management and the Codex-workers kit",
+   "updated": "2026-12-05 14:01",
+   "status": "active",
+   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
+   "done": [
+    {
+     "time": "2026-12-05 14:01",
+     "item": "Literature: installed PaperQA2 (local index of 60 papers) and wrote an IEEE-style review of UV-C LED development (simulation, epi, growth, fabrication, measurement, analysis; 26 references with page-level citations); public on Literature Reading's Files page under 'Reports (IEEE)'; checked by Codex over five rounds"
+    },
+    {
+     "time": "2026-12-05 11:35",
+     "item": "Dashboard moved to its new address yibaiwang.github.io/dashboard (repository renamed at the user's request; the old address no longer works)"
+    },
+    {
+     "time": "2026-12-04 16:52",
+     "item": "Dashboard: diary and weekly file lists now run newest date first (by the date in the file name), so regenerated days no longer jump to the top"
+    },
+    {
+     "time": "2026-12-04 16:10",
+     "item": "Dashboard: the PhD diary card follows the new daily-summary format (findings and themes per day, counts only, read with a proper HTML parser; older pages still counted), at the diary session's request; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 16:06",
+     "item": "Dashboard: the four lab analyzers (LED, TLM, TLM batch, laser-diode IV) are on the Laser Diode + LED card, locked; after the passphrase each opens as a full working page (folder picking, saved settings, downloads); refreshed from the deployed copies on every build; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 16:01",
+     "item": "Dashboard: file publishing now re-checks each published copy against its own record, so a rebuild in a fresh copy can no longer keep an outdated locked file (found while checking Mask Design's new laser-diode spec, which is live and correct); Codex-checked"
+    },
+    {
+     "time": "2026-12-04 13:44",
+     "item": "Dashboard: the PhD diary task now shows the daily research TL;DR (research questions and themes per day, counts only) and its locked TL;DR pages; the old question logs are off the page, at the diary session's request; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 13:30",
+     "item": "Dashboard: the five Literature Reading mindmaps are now locked (encrypted, open with the user's passphrase); research answers stay public"
+    },
+    {
+     "time": "2026-12-04 13:17",
+     "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice"
+    },
+    {
+     "time": "2026-12-04 12:57",
+     "item": "Timed tasks tab now shows each task's last run (ok / failed / not run yet) and its latest output: prompts logged per day over the last week, the weekly report's theme and question counts, and the day's top questions; only counts and already-public questions are shown; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:49",
+     "item": "Dashboard: tab bar and heading now sit at exactly the same height on every page (the board's own card-menu styling was pushing them down); twelve more styles (Paper notebook, E-ink, Nordic minimal, Risograph print, Memphis, Magazine cover, Oscilloscope, Lab notebook, Data terminal, Neumorphic, Pastel cards, Aurora), eighteen in all, each in light and dark; checked by screenshots (Codex unavailable, skipped at the user's request)"
+    },
+    {
+     "time": "2026-12-04 01:41",
+     "item": "Dashboard: Blueprint style removed at the user's request (six styles left; a saved Blueprint choice falls back to the default Board look)"
+    },
+    {
+     "time": "2026-12-04 01:38",
+     "item": "Dashboard: one tab bar and Display menu on every page (board, learning map, today's questions), so the chosen style, width and tabs stay the same when switching pages; three more styles (Blueprint, Journal, Glass), seven in all; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:25",
+     "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:13",
+     "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 00:59",
+     "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
+    },
+    {
+     "time": "2026-12-02 15:28",
+     "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
+    },
+    {
+     "time": "2026-12-02 14:09",
+     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
+    },
+    {
+     "time": "2026-12-02 13:57",
+     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
+    },
+    {
+     "time": "2026-12-02",
+     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
+    },
+    {
+     "time": "2026-12-02 13:04",
+     "item": "Dashboard made public on GitHub Pages and checked live"
+    },
+    {
+     "time": "2026-12-02 12:34",
+     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
+    },
+    {
+     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Workspace rule added: git and GitHub writes only through the Github Manager session",
+     "time": "2026-11-21"
+    }
+   ],
+   "findings": [
+    {
+     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
+     "tag": "my data"
+    }
+   ],
+   "open": [
+    {
+     "text": "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog)",
+     "waits": "user"
+    }
+   ],
+   "next": "Apply the IEEE report format to the other literature reports once the user approves the LED example.",
+   "today": "Built the Today tab, 24 h TL;DR strips and readable output files (public + passphrase-locked).",
+   "color": "orange",
+   "files": []
+  },
   {
    "session": "Laser Diode + LED",
    "project": "1116AL LED/LD series-R study",
@@ -680,127 +805,6 @@
    "files": []
   },
   {
-   "session": "Project Manager",
-   "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-05 11:35",
-   "status": "active",
-   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
-   "done": [
-    {
-     "time": "2026-12-05 11:35",
-     "item": "Dashboard moved to its new address yibaiwang.github.io/dashboard (repository renamed at the user's request; the old address no longer works)"
-    },
-    {
-     "time": "2026-12-04 16:52",
-     "item": "Dashboard: diary and weekly file lists now run newest date first (by the date in the file name), so regenerated days no longer jump to the top"
-    },
-    {
-     "time": "2026-12-04 16:10",
-     "item": "Dashboard: the PhD diary card follows the new daily-summary format (findings and themes per day, counts only, read with a proper HTML parser; older pages still counted), at the diary session's request; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 16:06",
-     "item": "Dashboard: the four lab analyzers (LED, TLM, TLM batch, laser-diode IV) are on the Laser Diode + LED card, locked; after the passphrase each opens as a full working page (folder picking, saved settings, downloads); refreshed from the deployed copies on every build; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 16:01",
-     "item": "Dashboard: file publishing now re-checks each published copy against its own record, so a rebuild in a fresh copy can no longer keep an outdated locked file (found while checking Mask Design's new laser-diode spec, which is live and correct); Codex-checked"
-    },
-    {
-     "time": "2026-12-04 13:44",
-     "item": "Dashboard: the PhD diary task now shows the daily research TL;DR (research questions and themes per day, counts only) and its locked TL;DR pages; the old question logs are off the page, at the diary session's request; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 13:30",
-     "item": "Dashboard: the five Literature Reading mindmaps are now locked (encrypted, open with the user's passphrase); research answers stay public"
-    },
-    {
-     "time": "2026-12-04 13:17",
-     "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice"
-    },
-    {
-     "time": "2026-12-04 12:57",
-     "item": "Timed tasks tab now shows each task's last run (ok / failed / not run yet) and its latest output: prompts logged per day over the last week, the weekly report's theme and question counts, and the day's top questions; only counts and already-public questions are shown; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 01:49",
-     "item": "Dashboard: tab bar and heading now sit at exactly the same height on every page (the board's own card-menu styling was pushing them down); twelve more styles (Paper notebook, E-ink, Nordic minimal, Risograph print, Memphis, Magazine cover, Oscilloscope, Lab notebook, Data terminal, Neumorphic, Pastel cards, Aurora), eighteen in all, each in light and dark; checked by screenshots (Codex unavailable, skipped at the user's request)"
-    },
-    {
-     "time": "2026-12-04 01:41",
-     "item": "Dashboard: Blueprint style removed at the user's request (six styles left; a saved Blueprint choice falls back to the default Board look)"
-    },
-    {
-     "time": "2026-12-04 01:38",
-     "item": "Dashboard: one tab bar and Display menu on every page (board, learning map, today's questions), so the chosen style, width and tabs stay the same when switching pages; three more styles (Blueprint, Journal, Glass), seven in all; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 01:25",
-     "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 01:13",
-     "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 00:59",
-     "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
-    },
-    {
-     "time": "2026-12-02 15:28",
-     "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
-    },
-    {
-     "time": "2026-12-02 14:09",
-     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
-    },
-    {
-     "time": "2026-12-02 13:57",
-     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
-    },
-    {
-     "time": "2026-12-02",
-     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
-    },
-    {
-     "time": "2026-12-02 13:04",
-     "item": "Dashboard made public on GitHub Pages and checked live"
-    },
-    {
-     "time": "2026-12-02 12:34",
-     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
-    },
-    {
-     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Workspace rule added: git and GitHub writes only through the Github Manager session",
-     "time": "2026-11-21"
-    }
-   ],
-   "findings": [
-    {
-     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
-     "tag": "my data"
-    }
-   ],
-   "open": [
-    {
-     "text": "Codex-workers: set up the Gemini, Colab and Kaggle lanes on Windows when wanted (backlog)",
-     "waits": "user"
-    }
-   ],
-   "next": "Other sessions can list their own output files for their cards (public or locked).",
-   "today": "Built the Today tab, 24 h TL;DR strips and readable output files (public + passphrase-locked).",
-   "color": "orange",
-   "files": []
-  },
-  {
    "session": "读博日记 + daily update",
    "project": "PhD diary log and daily update emails",
    "updated": "2026-12-04 16:52",
@@ -1100,6 +1104,15 @@
    "next": "Get the user's approval of the LED-review deep read and the earlier draft deep reads; forward the mask answers to Mask Design.",
    "color": "yellow",
    "files": [
+    {
+     "title": "Report (IEEE): developing AlGaN UV-C LEDs, simulation to analysis",
+     "href": "files/literature-reading/report-ieee-developing-algan-uv-c-leds-simulation-to-analysi-d25dd1.html.raw",
+     "kind": "html",
+     "locked": false,
+     "updated": "2026-12-05 14:01",
+     "size": 52850,
+     "group": "Reports (IEEE)"
+    },
     {
      "title": "Mindmap: PhD mindmap (UV-C AlGaN)",
      "href": "files/literature-reading/mindmap-phd-mindmap-uv-c-algan-4bc8e5.canvas.enc",
