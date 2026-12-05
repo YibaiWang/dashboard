@@ -1,7 +1,13 @@
 {
- "built": "2026-12-05 14:02",
+ "built": "2026-12-05 15:48",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-05 15:47",
+   "session": "Project Manager",
+   "item": "Literature: IEEE-style critical reading of the first UV-C laser diode paper (Zhang et al. 2019): research flow, demonstrated-vs-inferred claims, comparison with later UV-B/UV-C lasers; 10 references, page-cited; locked on Literature Reading's Files page under 'Reports (IEEE)'; Codex-checked over three rounds",
+   "color": "orange"
+  },
   {
    "time": "2026-12-05 14:01",
    "session": "Project Manager",
@@ -355,22 +361,20 @@
    "session": "Laser Diode + LED",
    "item": "TLM analyzer: one-click slide export in the user's deck style (template, figure, native table), copy-table design matching the slides, main figure opens at the report current",
    "color": "green"
-  },
-  {
-   "time": "2026-12-02 14:14",
-   "session": "Laser Diode + LED",
-   "item": "TLM analyzer: current sliders moved just beneath their figures (stay in view while scrolling); version comparison shows all versions' TLM fits in one gray-scale panel next to per-version I-V plots",
-   "color": "green"
   }
  ],
  "sessions": [
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-05 14:01",
+   "updated": "2026-12-05 15:47",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch in step with main (synced 2026-12-02; Google/Kaggle lanes are backlog). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job.",
    "done": [
+    {
+     "time": "2026-12-05 15:47",
+     "item": "Literature: IEEE-style critical reading of the first UV-C laser diode paper (Zhang et al. 2019): research flow, demonstrated-vs-inferred claims, comparison with later UV-B/UV-C lasers; 10 references, page-cited; locked on Literature Reading's Files page under 'Reports (IEEE)'; Codex-checked over three rounds"
+    },
     {
      "time": "2026-12-05 14:01",
      "item": "Literature: installed PaperQA2 (local index of 60 papers) and wrote an IEEE-style review of UV-C LED development (simulation, epi, growth, fabrication, measurement, analysis; 26 references with page-level citations); public on Literature Reading's Files page under 'Reports (IEEE)'; checked by Codex over five rounds"
@@ -1104,6 +1108,15 @@
    "next": "Get the user's approval of the LED-review deep read and the earlier draft deep reads; forward the mask answers to Mask Design.",
    "color": "yellow",
    "files": [
+    {
+     "title": "Report (IEEE): critical reading of the first UV-C laser diode paper (Zhang et al., 2019)",
+     "href": "files/literature-reading/report-ieee-critical-reading-of-the-first-uv-c-laser-diode-p-7711ee.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-05 15:47",
+     "size": 32365,
+     "group": "Reports (IEEE)"
+    },
     {
      "title": "Report (IEEE): developing AlGaN UV-C LEDs, simulation to analysis",
      "href": "files/literature-reading/report-ieee-developing-algan-uv-c-leds-simulation-to-analysi-d25dd1.html.raw",
