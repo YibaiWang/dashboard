@@ -1,7 +1,13 @@
 {
- "built": "2026-12-05 11:43",
+ "built": "2026-12-05 12:15",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-05 12:15",
+   "session": "Laser Diode + LED",
+   "item": "Research loop on population inversion in UV-C AlGaN laser diodes (how injected electron-hole pairs reach the well, build gain and lead to lasing): four source-verified literature loops, a new mind map with deep-read cards and figures, a typeset answer page, and four draft deep reads of key papers (gain measurement, rate equations and clamping, room-temperature CW UV-C laser diode, stripe-length gain method); every step checked by Codex (draft reports awaiting approval)",
+   "color": "green"
+  },
   {
    "time": "2026-12-05 11:41",
    "session": "Obsidian Build",
@@ -355,15 +361,198 @@
    "session": "Project Manager",
    "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed",
    "color": "orange"
-  },
-  {
-   "time": "2026-12-02 14:06",
-   "session": "Laser Diode + LED",
-   "item": "TLM analyzer version comparison: one I-V + TLM row per version again, Fig. 1-style current cursor, two copyable tables (with / without uncertainties), two-image figure export, report-current row at the bottom of the summary tables, Methods folded",
-   "color": "green"
   }
  ],
  "sessions": [
+  {
+   "session": "Laser Diode + LED",
+   "project": "1116AL LED/LD series-R study",
+   "updated": "2026-12-05 12:15",
+   "status": "active",
+   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis; all changes are tested headless and reviewed by Codex.",
+   "done": [
+    {
+     "time": "2026-12-05 12:15",
+     "item": "Research loop on population inversion in UV-C AlGaN laser diodes (how injected electron-hole pairs reach the well, build gain and lead to lasing): four source-verified literature loops, a new mind map with deep-read cards and figures, a typeset answer page, and four draft deep reads of key papers (gain measurement, rate equations and clamping, room-temperature CW UV-C laser diode, stripe-length gain method); every step checked by Codex (draft reports awaiting approval)"
+    },
+    {
+     "time": "2026-12-04 01:25",
+     "item": "Daily questions compacted: about six ranked priority questions per day with a one-line reason each (items waiting on the user first, then the next experiment or decision, then learning), the rest folded under 'More'; today's batch, the page, the nightly prompt and its checker updated, checked by Codex"
+    },
+    {
+     "time": "2026-12-04 01:25",
+     "item": "Learning map (tracks of objectives with status and a twelve-week plan) and a daily question batch page for this dashboard, with a nightly 00:00 job that writes the next day's researcher questions from all sessions; first batch and the nightly run checked by Codex"
+    },
+    {
+     "time": "2026-12-03 22:33",
+     "item": "LED analyzer updated for the new square-LED test mask: geometry from the mask spec (square and round devices), optional current density on the p-contact area, shape-aware tables and exports, left/right die halves, old and new masks loaded side by side, and a new size/perimeter and ring-offset figure (area vs perimeter current, series resistance vs size); checked against the previous version on real data, against synthetic devices with known values, and reviewed by Codex"
+    },
+    {
+     "time": "2026-12-03 10:54",
+     "item": "Fixed drag-and-drop of several folders at once in both TLM pages (it silently loaded nothing when the page was opened from disk); batch I-V and TLM panels now show only the largest chosen current with a valid fit; tested with real browser drops and reviewed by Codex"
+    },
+    {
+     "time": "2026-12-03 10:38",
+     "item": "TLM batch page: values at a list of currents with selectable quantities (contact resistivity, sheet resistance, transfer length, RcW), summary and per-sample figure rows with include boxes, ZIP and slide-deck export (overview table plus two figure rows per slide), and several subfolders added at once; checked against single-current runs and reviewed by Codex"
+    },
+    {
+     "time": "2026-12-03 10:14",
+     "item": "TLM batch page: open several folders or CSV files together (add, replace, clear), each kept apart by name"
+    },
+    {
+     "time": "2026-12-03 09:21",
+     "item": "New TLM batch page: one folder of samples (with or without versions) → TLM values of every data set at one chosen current, same analysis as the TLM analyzer; independently re-computed and confirmed by Codex"
+    },
+    {
+     "time": "2026-12-02 15:55",
+     "item": "TLM analyzer: all-I–V figure export refitted (legend outside the plot, wide image)"
+    },
+    {
+     "time": "2026-12-02 15:52",
+     "item": "TLM analyzer: new bottom figure overlaying the I–V curves of every loaded data set, one distinct colour per data set"
+    },
+    {
+     "time": "2026-12-02 15:12",
+     "item": "TLM slide deck: summary table shows values only (no uncertainties)"
+    },
+    {
+     "time": "2026-12-02 15:07",
+     "item": "TLM slide deck: summary slide titled only with the report current"
+    },
+    {
+     "time": "2026-12-02 14:54",
+     "item": "TLM analyzer: slide deck export per sample folder (one slide per version plus a summary slide with both comparison figures and the concluding table); figure export split into two buttons so both images download"
+    },
+    {
+     "time": "2026-12-02 14:43",
+     "item": "TLM analyzer: one-click slide export in the user's deck style (template, figure, native table), copy-table design matching the slides, main figure opens at the report current"
+    },
+    {
+     "time": "2026-12-02 14:14",
+     "item": "TLM analyzer: current sliders moved just beneath their figures (stay in view while scrolling); version comparison shows all versions' TLM fits in one gray-scale panel next to per-version I-V plots"
+    },
+    {
+     "time": "2026-12-02 14:06",
+     "item": "TLM analyzer version comparison: one I-V + TLM row per version again, Fig. 1-style current cursor, two copyable tables (with / without uncertainties), two-image figure export, report-current row at the bottom of the summary tables, Methods folded"
+    }
+   ],
+   "findings": [
+    {
+     "text": "Low-current p-TLM on p-on-n epi is published practice (Maaskant 2002; Lewis 2007)",
+     "tag": "sourced"
+    },
+    {
+     "text": "This wafer shows heavy junction leakage and non-ohmic contacts",
+     "tag": "my data"
+    },
+    {
+     "text": "So low-current p-TLM here gives only a rough bound",
+     "tag": "derived here"
+    },
+    {
+     "text": "Contact resistivity from TLM is Rsh*LT^2 (Berger 1972); dividing by pad area underestimates the TLM contact resistance for long contacts",
+     "tag": "sourced"
+    },
+    {
+     "text": "The current-spreading length shrinks as current density rises; the workbook uses its high-current limit, so its crowding term is a worst case",
+     "tag": "derived here"
+    },
+    {
+     "text": "Laser-diode resistance is dominated by the vertical path; the LED's extra resistance comes from lateral and perimeter terms",
+     "tag": "derived here"
+    },
+    {
+     "text": "Repeated pulsed sweeps at rising current limit: some devices improve with each sweep (burn-in-like), one drifts up at high current",
+     "tag": "my data"
+    },
+    {
+     "text": "In pulsed mode the source clamps below the set compliance, so earlier compliance checks missed those points",
+     "tag": "my data"
+    },
+    {
+     "text": "Clamp detection leaves the long-pulse (750 µs) and CW fit values unchanged, so they are not clamp artefacts",
+     "tag": "my data"
+    },
+    {
+     "text": "Cause of the odd long-pulse / CW fit values",
+     "tag": "open"
+    }
+   ],
+   "open": [
+    {
+     "text": "Approve or revise the four draft deep reads from the population-inversion loop",
+     "waits": "user"
+    },
+    {
+     "text": "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison",
+     "waits": "data"
+    },
+    {
+     "text": "Go-ahead to analyse the low-bias pTLM sweeps for linearity below about 1 V",
+     "waits": "user"
+    },
+    {
+     "text": "Refit and accept fit windows for the long-pulse and CW LED runs before reading pulse trends",
+     "waits": "user"
+    },
+    {
+     "text": "Verify remaining workbook sources: Mg activation and p-AlGaN mobility references",
+     "waits": "user"
+    },
+    {
+     "text": "Duty-cycle-series folders are not yet tested with real data",
+     "waits": "data"
+    },
+    {
+     "text": "Measure the new square-LED mask and load it with its spec into the LED analyzer",
+     "waits": "data"
+    },
+    {
+     "text": "Allow the nightly question job to push its own batch, or keep pushes through Github Manager",
+     "waits": "user"
+    }
+   ],
+   "next": "Run the batch page on the full sample folder at the wanted currents and review the overview slides.",
+   "color": "green",
+   "files": [
+    {
+     "title": "LED analyzer",
+     "href": "files/ld-engineering/led-analyzer-560393.tool.html.enc",
+     "kind": "tool",
+     "locked": true,
+     "updated": "2026-12-03 22:33",
+     "size": 184437,
+     "group": "Analyzers"
+    },
+    {
+     "title": "TLM analyzer",
+     "href": "files/ld-engineering/tlm-analyzer-2f56b0.tool.html.enc",
+     "kind": "tool",
+     "locked": true,
+     "updated": "2026-12-03 10:54",
+     "size": 461112,
+     "group": "Analyzers"
+    },
+    {
+     "title": "TLM batch analyzer",
+     "href": "files/ld-engineering/tlm-batch-analyzer-eb720d.tool.html.enc",
+     "kind": "tool",
+     "locked": true,
+     "updated": "2026-12-03 10:54",
+     "size": 416914,
+     "group": "Analyzers"
+    },
+    {
+     "title": "Laser-diode IV analyzer",
+     "href": "files/ld-engineering/laser-diode-iv-analyzer-0e4371.tool.html.enc",
+     "kind": "tool",
+     "locked": true,
+     "updated": "2026-11-30 23:30",
+     "size": 95915,
+     "group": "Analyzers"
+    }
+   ]
+  },
   {
    "session": "Obsidian Build",
    "project": "PhD Mindmap (Obsidian canvas, AlGaN UV-C LED / laser diode literature)",
@@ -1150,187 +1339,6 @@
      "updated": "2026-12-04 15:59",
      "size": 3636,
      "group": "Specs"
-    }
-   ]
-  },
-  {
-   "session": "Laser Diode + LED",
-   "project": "1116AL LED/LD series-R study",
-   "updated": "2026-12-04 01:25",
-   "status": "active",
-   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis; all changes are tested headless and reviewed by Codex.",
-   "done": [
-    {
-     "time": "2026-12-04 01:25",
-     "item": "Daily questions compacted: about six ranked priority questions per day with a one-line reason each (items waiting on the user first, then the next experiment or decision, then learning), the rest folded under 'More'; today's batch, the page, the nightly prompt and its checker updated, checked by Codex"
-    },
-    {
-     "time": "2026-12-04 01:25",
-     "item": "Learning map (tracks of objectives with status and a twelve-week plan) and a daily question batch page for this dashboard, with a nightly 00:00 job that writes the next day's researcher questions from all sessions; first batch and the nightly run checked by Codex"
-    },
-    {
-     "time": "2026-12-03 22:33",
-     "item": "LED analyzer updated for the new square-LED test mask: geometry from the mask spec (square and round devices), optional current density on the p-contact area, shape-aware tables and exports, left/right die halves, old and new masks loaded side by side, and a new size/perimeter and ring-offset figure (area vs perimeter current, series resistance vs size); checked against the previous version on real data, against synthetic devices with known values, and reviewed by Codex"
-    },
-    {
-     "time": "2026-12-03 10:54",
-     "item": "Fixed drag-and-drop of several folders at once in both TLM pages (it silently loaded nothing when the page was opened from disk); batch I-V and TLM panels now show only the largest chosen current with a valid fit; tested with real browser drops and reviewed by Codex"
-    },
-    {
-     "time": "2026-12-03 10:38",
-     "item": "TLM batch page: values at a list of currents with selectable quantities (contact resistivity, sheet resistance, transfer length, RcW), summary and per-sample figure rows with include boxes, ZIP and slide-deck export (overview table plus two figure rows per slide), and several subfolders added at once; checked against single-current runs and reviewed by Codex"
-    },
-    {
-     "time": "2026-12-03 10:14",
-     "item": "TLM batch page: open several folders or CSV files together (add, replace, clear), each kept apart by name"
-    },
-    {
-     "time": "2026-12-03 09:21",
-     "item": "New TLM batch page: one folder of samples (with or without versions) → TLM values of every data set at one chosen current, same analysis as the TLM analyzer; independently re-computed and confirmed by Codex"
-    },
-    {
-     "time": "2026-12-02 15:55",
-     "item": "TLM analyzer: all-I–V figure export refitted (legend outside the plot, wide image)"
-    },
-    {
-     "time": "2026-12-02 15:52",
-     "item": "TLM analyzer: new bottom figure overlaying the I–V curves of every loaded data set, one distinct colour per data set"
-    },
-    {
-     "time": "2026-12-02 15:12",
-     "item": "TLM slide deck: summary table shows values only (no uncertainties)"
-    },
-    {
-     "time": "2026-12-02 15:07",
-     "item": "TLM slide deck: summary slide titled only with the report current"
-    },
-    {
-     "time": "2026-12-02 14:54",
-     "item": "TLM analyzer: slide deck export per sample folder (one slide per version plus a summary slide with both comparison figures and the concluding table); figure export split into two buttons so both images download"
-    },
-    {
-     "time": "2026-12-02 14:43",
-     "item": "TLM analyzer: one-click slide export in the user's deck style (template, figure, native table), copy-table design matching the slides, main figure opens at the report current"
-    },
-    {
-     "time": "2026-12-02 14:14",
-     "item": "TLM analyzer: current sliders moved just beneath their figures (stay in view while scrolling); version comparison shows all versions' TLM fits in one gray-scale panel next to per-version I-V plots"
-    },
-    {
-     "time": "2026-12-02 14:06",
-     "item": "TLM analyzer version comparison: one I-V + TLM row per version again, Fig. 1-style current cursor, two copyable tables (with / without uncertainties), two-image figure export, report-current row at the bottom of the summary tables, Methods folded"
-    }
-   ],
-   "findings": [
-    {
-     "text": "Low-current p-TLM on p-on-n epi is published practice (Maaskant 2002; Lewis 2007)",
-     "tag": "sourced"
-    },
-    {
-     "text": "This wafer shows heavy junction leakage and non-ohmic contacts",
-     "tag": "my data"
-    },
-    {
-     "text": "So low-current p-TLM here gives only a rough bound",
-     "tag": "derived here"
-    },
-    {
-     "text": "Contact resistivity from TLM is Rsh*LT^2 (Berger 1972); dividing by pad area underestimates the TLM contact resistance for long contacts",
-     "tag": "sourced"
-    },
-    {
-     "text": "The current-spreading length shrinks as current density rises; the workbook uses its high-current limit, so its crowding term is a worst case",
-     "tag": "derived here"
-    },
-    {
-     "text": "Laser-diode resistance is dominated by the vertical path; the LED's extra resistance comes from lateral and perimeter terms",
-     "tag": "derived here"
-    },
-    {
-     "text": "Repeated pulsed sweeps at rising current limit: some devices improve with each sweep (burn-in-like), one drifts up at high current",
-     "tag": "my data"
-    },
-    {
-     "text": "In pulsed mode the source clamps below the set compliance, so earlier compliance checks missed those points",
-     "tag": "my data"
-    },
-    {
-     "text": "Clamp detection leaves the long-pulse (750 µs) and CW fit values unchanged, so they are not clamp artefacts",
-     "tag": "my data"
-    },
-    {
-     "text": "Cause of the odd long-pulse / CW fit values",
-     "tag": "open"
-    }
-   ],
-   "open": [
-    {
-     "text": "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison",
-     "waits": "data"
-    },
-    {
-     "text": "Go-ahead to analyse the low-bias pTLM sweeps for linearity below about 1 V",
-     "waits": "user"
-    },
-    {
-     "text": "Refit and accept fit windows for the long-pulse and CW LED runs before reading pulse trends",
-     "waits": "user"
-    },
-    {
-     "text": "Verify remaining workbook sources: Mg activation and p-AlGaN mobility references",
-     "waits": "user"
-    },
-    {
-     "text": "Duty-cycle-series folders are not yet tested with real data",
-     "waits": "data"
-    },
-    {
-     "text": "Measure the new square-LED mask and load it with its spec into the LED analyzer",
-     "waits": "data"
-    },
-    {
-     "text": "Allow the nightly question job to push its own batch, or keep pushes through Github Manager",
-     "waits": "user"
-    }
-   ],
-   "next": "Run the batch page on the full sample folder at the wanted currents and review the overview slides.",
-   "color": "green",
-   "files": [
-    {
-     "title": "LED analyzer",
-     "href": "files/ld-engineering/led-analyzer-560393.tool.html.enc",
-     "kind": "tool",
-     "locked": true,
-     "updated": "2026-12-03 22:33",
-     "size": 184437,
-     "group": "Analyzers"
-    },
-    {
-     "title": "TLM analyzer",
-     "href": "files/ld-engineering/tlm-analyzer-2f56b0.tool.html.enc",
-     "kind": "tool",
-     "locked": true,
-     "updated": "2026-12-03 10:54",
-     "size": 461112,
-     "group": "Analyzers"
-    },
-    {
-     "title": "TLM batch analyzer",
-     "href": "files/ld-engineering/tlm-batch-analyzer-eb720d.tool.html.enc",
-     "kind": "tool",
-     "locked": true,
-     "updated": "2026-12-03 10:54",
-     "size": 416914,
-     "group": "Analyzers"
-    },
-    {
-     "title": "Laser-diode IV analyzer",
-     "href": "files/ld-engineering/laser-diode-iv-analyzer-0e4371.tool.html.enc",
-     "kind": "tool",
-     "locked": true,
-     "updated": "2026-11-30 23:30",
-     "size": 95915,
-     "group": "Analyzers"
     }
    ]
   }

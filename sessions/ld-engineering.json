@@ -1,10 +1,14 @@
 {
   "session": "Laser Diode + LED",
   "project": "1116AL LED/LD series-R study",
-  "updated": "2026-12-04 01:25",
+  "updated": "2026-12-05 12:15",
   "status": "active",
   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis; all changes are tested headless and reviewed by Codex.",
   "done": [
+    {
+      "time": "2026-12-05 12:15",
+      "item": "Research loop on population inversion in UV-C AlGaN laser diodes (how injected electron-hole pairs reach the well, build gain and lead to lasing): four source-verified literature loops, a new mind map with deep-read cards and figures, a typeset answer page, and four draft deep reads of key papers (gain measurement, rate equations and clamping, room-temperature CW UV-C laser diode, stripe-length gain method); every step checked by Codex (draft reports awaiting approval)"
+    },
     {
       "time": "2026-12-04 01:25",
       "item": "Daily questions compacted: about six ranked priority questions per day with a one-line reason each (items waiting on the user first, then the next experiment or decision, then learning), the rest folded under 'More'; today's batch, the page, the nightly prompt and its checker updated, checked by Codex"
@@ -109,6 +113,7 @@
     }
   ],
   "open": [
+    "Approve or revise the four draft deep reads from the population-inversion loop (user)",
     "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison (data)",
     "Go-ahead to analyse the low-bias pTLM sweeps for linearity below about 1 V (user)",
     "Refit and accept fit windows for the long-pulse and CW LED runs before reading pulse trends (user)",
