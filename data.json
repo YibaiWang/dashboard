@@ -1,5 +1,5 @@
 {
- "built": "2026-12-05 11:42",
+ "built": "2026-12-05 11:43",
  "tz": "CT",
  "recent": [
   {
@@ -890,6 +890,15 @@
    "color": "yellow",
    "files": [
     {
+     "title": "Mindmap: PhD mindmap (UV-C AlGaN)",
+     "href": "files/literature-reading/mindmap-phd-mindmap-uv-c-algan-4bc8e5.canvas.enc",
+     "kind": "canvas",
+     "locked": true,
+     "updated": "2026-12-05 11:38",
+     "size": 22440,
+     "group": "Mindmaps (locked)"
+    },
+    {
      "title": "Answer: research directions from the fastLEDtestv2 mask",
      "href": "files/literature-reading/answer-research-directions-from-the-fastledtestv2-mask-23206b.html.enc",
      "kind": "html",
@@ -915,15 +924,6 @@
      "updated": "2026-12-04 15:58",
      "size": 14994,
      "group": "Research answers"
-    },
-    {
-     "title": "Mindmap: PhD mindmap (UV-C AlGaN)",
-     "href": "files/literature-reading/mindmap-phd-mindmap-uv-c-algan-4bc8e5.canvas.enc",
-     "kind": "canvas",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 21973,
-     "group": "Mindmaps (locked)"
     },
     {
      "title": "Reading report: Cho 2020, uvc ncontact twostep",
