@@ -21,7 +21,7 @@ Get it with: `date "+%Y-%m-%d %H:%M"` (Git Bash) or `Get-Date -Format "yyyy-MM-d
 3. Ask Github Manager to commit and push: files `sessions/<slug>.json` and `data.json`,
    message `Dashboard: <session> — <job> (YYYY-MM-DD HH:MM CT)`.
 
-## Public-page rules (the site is PUBLIC: https://yibaiwang.github.io/sessions-dashboard/)
+## Public-page rules (the site is PUBLIC: https://yibaiwang.github.io/dashboard/)
 - No passwords, emails, personal names other than published authors, household/finance items, or full local paths
   (say "LD workspace", "vault").
 - Keep raw unpublished measurement numbers out unless the user approved; describe the trend instead.
