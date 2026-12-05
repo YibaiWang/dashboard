@@ -1,7 +1,13 @@
 {
- "built": "2026-12-05 12:15",
+ "built": "2026-12-05 12:33",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-05 12:33",
+   "session": "Laser Diode + LED",
+   "item": "Population-inversion answer page and mind map added to the Files page (locked)",
+   "color": "green"
+  },
   {
    "time": "2026-12-05 12:15",
    "session": "Laser Diode + LED",
@@ -355,22 +361,20 @@
    "session": "Literature Reading",
    "item": "p-GaN loop e: typical TLM sheet resistance and contact resistivity for p-GaN / p-AlGaN contact layers, added to the answer page and mind map (Claude-verified; Codex throttled)",
    "color": "yellow"
-  },
-  {
-   "time": "2026-12-02 14:09",
-   "session": "Project Manager",
-   "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed",
-   "color": "orange"
   }
  ],
  "sessions": [
   {
    "session": "Laser Diode + LED",
    "project": "1116AL LED/LD series-R study",
-   "updated": "2026-12-05 12:15",
+   "updated": "2026-12-05 12:33",
    "status": "active",
    "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis; all changes are tested headless and reviewed by Codex.",
    "done": [
+    {
+     "time": "2026-12-05 12:33",
+     "item": "Population-inversion answer page and mind map added to the Files page (locked)"
+    },
     {
      "time": "2026-12-05 12:15",
      "item": "Research loop on population inversion in UV-C AlGaN laser diodes (how injected electron-hole pairs reach the well, build gain and lead to lasing): four source-verified literature loops, a new mind map with deep-read cards and figures, a typeset answer page, and four draft deep reads of key papers (gain measurement, rate equations and clamping, room-temperature CW UV-C laser diode, stripe-length gain method); every step checked by Codex (draft reports awaiting approval)"
@@ -515,6 +519,24 @@
    "next": "Run the batch page on the full sample folder at the wanted currents and review the overview slides.",
    "color": "green",
    "files": [
+    {
+     "title": "Answer: population inversion and lasing in UV-C AlGaN laser diodes",
+     "href": "files/ld-engineering/answer-population-inversion-and-lasing-in-uv-c-algan-laser-d-9370ff.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-05 12:14",
+     "size": 15803,
+     "group": "Research answers"
+    },
+    {
+     "title": "Mindmap: population inversion (UV-C AlGaN)",
+     "href": "files/ld-engineering/mindmap-population-inversion-uv-c-algan-12d054.canvas.enc",
+     "kind": "canvas",
+     "locked": true,
+     "updated": "2026-12-05 12:14",
+     "size": 22028,
+     "group": "Mindmaps (locked)"
+    },
     {
      "title": "LED analyzer",
      "href": "files/ld-engineering/led-analyzer-560393.tool.html.enc",
