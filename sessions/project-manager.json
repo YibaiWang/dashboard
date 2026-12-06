@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-05 21:26",
+  "updated": "2026-12-05 22:32",
   "status": "active",
-  "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Currently converting the literature files to IEEE-style reports.",
+  "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. The conversion of the literature files to IEEE-style reports is complete.",
   "done": [
+    {
+      "time": "2026-12-05 22:32",
+      "item": "Literature: the remaining files converted to IEEE style: four research-loop answers rewritten as page-cited topic reviews (pre-metal HCl/HF cleans, p-GaN Mg activation, etching of AlN/AlGaN/GaN, grating spectrometers for UV-C spectra; public), a new beginner's guide to UV-C LED development (replaces the old guide; locked), and two technical notes (series resistor in the high-voltage SMU path for TLMs; research directions from the LED test mask; locked); all on Literature Reading's Files page under 'Reports (IEEE)' or 'Guides and explainers'; each Codex-checked until it passed (two to four rounds); the population-inversion answer handed to the Laser Diode + LED session"
+    },
     {
       "time": "2026-12-05 21:26",
       "item": "Literature: five more single-paper readings rewritten as IEEE-style critical reviews (two-step plasma etch for UV-C n-contacts, ICP etching of Al-rich AlGaN, dry + TMAH sidewalls, current crowding in mesa LEDs, deep-UV laser facet mirror loss): research flow, demonstrated-vs-inferred tables, figure-text checks, page-cited; locked on Literature Reading's Files page under 'Reports (IEEE)'; each Codex-checked until it passed (three to four rounds); a typesetting slip in the earlier UV-C laser reading fixed"
@@ -124,6 +128,6 @@
     "Codex-workers: decide how Gemini shares the checking work with Codex (user)",
     "phd-reader: how to merge the user's uncommitted skill edits with the new upstream patch (user)"
   ],
-  "next": "Convert the research-loop answers (surface clean, p-GaN activation, etch chemistry, spectrometer grating) to IEEE topic reviews, then the new LED guide and the two remaining reports.",
-  "today": "Six single-paper readings now in IEEE style, all Codex-checked."
+  "next": "Wait for the user's decisions on the Gemini/Codex checking split and the phd-reader merge; the population-inversion conversion sits with the Laser Diode + LED session.",
+  "today": "All literature files now in IEEE style: six readings, four topic reviews, a beginner's guide and two technical notes, each Codex-checked."
 }
