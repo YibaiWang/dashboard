@@ -1,10 +1,14 @@
 {
  "session": "Literature Reading",
  "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
- "updated": "2026-12-08 05:38",
+ "updated": "2026-12-08 12:27",
  "status": "waiting-on-user",
  "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Latest: the V-based n-contact review was rewritten in depth. Four layers do four jobs: V gives a lower barrier than Ti because it nitridizes less, Al pulls N from the AlGaN to form a thin AlN layer and a donor-rich interface, Ni is meant to keep Au and Al apart but is consumed into Ni-Al near 800-850 C, and Au stops oxidation and lowers sheet resistance. Near x = 0.7 an ohmic contact around 1e-4 ohm cm2 has precedents, but only with heavy doping (about 1e19 cm-3 or more) and a clean, low-damage surface; no source derives the V/Al thickness ratio from theory.",
  "done": [
+  {
+   "time": "2026-12-08 12:27",
+   "item": "Independent Claude review of the 13 per-paper V-contact readings against the papers and figures: all pass after 17 small fixes; two problems found in the papers themselves (an impossible analysing crystal in one, a figure-table mismatch in a thesis) added to the critiques."
+  },
   {
    "time": "2026-12-08 05:38",
    "item": "V-based n-contact review rewritten for a new researcher: three new research loops (barrier physics and doping, contact metallurgy with phase diagrams and thickness-ratio arithmetic, benchmarks near x = 0.7), a question-led brief with TLM figures, an in-page highlighter, and 13 per-paper IEEE critical readings of the papers it uses (drafts); all checked by Codex workers. Eight earlier deep reads approved and exported."
@@ -60,10 +64,6 @@
   {
    "time": "2026-12-02 14:05",
    "item": "p-GaN deep reads of four key papers (Kumar, Huang 2025, Duraz 2025, Jadhav 2022): Codex-checked draft HTML reports, deep-read cards and figures added to the p-GaN mind map"
-  },
-  {
-   "time": "2026-12-02 13:58",
-   "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page"
   }
  ],
  "findings": [
@@ -141,8 +141,7 @@
   }
  ],
  "open": [
-  "13 per-paper V-contact readings await the user's approval",
-  "Leakage and V-contact dashboard pushes await Github Manager",
+  "13 per-paper V-contact readings await the user's approval (a Gemini review is still missing until its budget resets)",
   "Mask Design questions still need the user's answers"
  ],
  "next": "Morning deep reads of papers the user sends (Gemini weekly budget nearly used, so Codex reads and checks).",
