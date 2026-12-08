@@ -1,10 +1,18 @@
 {
  "session": "Literature Reading",
  "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
- "updated": "2026-12-05 22:16",
+ "updated": "2026-12-08 05:38",
  "status": "waiting-on-user",
- "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Latest: a four-loop review of vanadium-based n-contacts to Al-rich AlGaN. V-based stacks reach low contact resistivity up to about 65-75 % AlN, the reason V beats Ti is still debated, and edge spreading depends on peak temperature and on the barrier layer. The long IEEE reports now carry every figure of the papers they read, with verbatim captions and a guided reading. Earlier topics include current crowding, etch chemistry, p-GaN activation, pre-metal cleaning and an LED development guide.",
+ "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Latest: the V-based n-contact review was rewritten in depth. Four layers do four jobs: V gives a lower barrier than Ti because it nitridizes less, Al pulls N from the AlGaN to form a thin AlN layer and a donor-rich interface, Ni is meant to keep Au and Al apart but is consumed into Ni-Al near 800-850 C, and Au stops oxidation and lowers sheet resistance. Near x = 0.7 an ohmic contact around 1e-4 ohm cm2 has precedents, but only with heavy doping (about 1e19 cm-3 or more) and a clean, low-damage surface; no source derives the V/Al thickness ratio from theory.",
  "done": [
+  {
+   "time": "2026-12-08 05:38",
+   "item": "V-based n-contact review rewritten for a new researcher: three new research loops (barrier physics and doping, contact metallurgy with phase diagrams and thickness-ratio arithmetic, benchmarks near x = 0.7), a question-led brief with TLM figures, an in-page highlighter, and 13 per-paper IEEE critical readings of the papers it uses (drafts); all checked by Codex workers. Eight earlier deep reads approved and exported."
+  },
+  {
+   "time": "2026-12-06 22:10",
+   "item": "Research loop on leakage paths and turn-on voltage shifts in nitride p-n devices and UV-C LEDs (four loops: leakage paths, what raises or lowers the voltage, reducing sidewall leakage, how the literature tells them apart): IEEE-style review with 20 paper figures and an inference section on a p-metal inset series, a short brief, a new Obsidian mindmap, and three draft deep reads (nanopipe leakage, 240 nm micro-LED size vs edge effect, a 265 nm LED voltage budget); checked by Codex over three rounds, last wording fixes Claude-verified"
+  },
   {
    "time": "2026-12-05 22:16",
    "item": "Every paper figure is now inside the long IEEE reports (13 reports, about 260 figures): each with its verbatim caption, page citation and a short 'what to look at' reading, less important figures shown smaller. Figure readings checked by Codex in up to three rounds; all pass. Reports with paper figures are now locked on the Files page, and the vanadium n-contact report gained a short brief"
@@ -56,21 +64,21 @@
   {
    "time": "2026-12-02 13:58",
    "item": "p-GaN research loop (a-d): Mg activation and anneal ambient, buried p-layers and DUV-LED contacts, laser activation and plasma damage, what to measure; Codex-verified mind map and answer page"
-  },
-  {
-   "date": "2026-12-02",
-   "item": "Four etch-chemistry deep-read reports approved and exported as self-contained HTML"
-  },
-  {
-   "date": "2026-12-02",
-   "item": "Quick research loop (a-d) on spectrometer gratings: blaze wavelength, second-order (2x wavelength) artifacts, stray light and calibration, broad defect bands in UV LEDs; answer page plus new mind map"
-  },
-  {
-   "date": "2026-12-02",
-   "item": "Session handoff written (rules, skills, finished topics, open items)"
   }
  ],
  "findings": [
+  {
+   "text": "Nanopipe leakage in a 270 nm LED: about 1100 vs 10 nanopipes per device gave an effective turn-on of 2 V vs 3.25 V; conductive AFM shows rectifying nanopipes under p-GaN (Moseley, Sandia)",
+   "tag": "sourced"
+  },
+  {
+   "text": "In a 265 nm LED budget at 200 A/cm2 and 10 V, about 2 V sat in the n-contact and 0.21 V in the p-contact, with 2.5 V unexplained (Agrawal 2025); in 240 nm micro-LED arrays a p-contact share falling from 81 % to 36 % did not raise the voltage (Lu 2024)",
+   "tag": "sourced"
+  },
+  {
+   "text": "Lu 2024 says a circular mesa has the longest perimeter for a given area; a circle has the shortest",
+   "tag": "derived here"
+  },
   {
    "text": "TLM with a 2-wire SMU: a constant series R adds to every point, so sheet resistance (slope) is unchanged but contact resistivity scales as (1 + Rs/2Rc)^2; Keysight documents subtracting Rs*I (B1505A connection guide)",
    "tag": "sourced"
@@ -133,15 +141,10 @@
   }
  ],
  "open": [
-  "Approve the draft deep reads (V n-contacts: Cho 2022, Haidet 2017, Wang & Kim 2012, Yan 2012) and the Weisbuch 2020 report (user)",
-  "Which mask measurement comes first, and does light leave through the substrate or the top (user)",
-  "Draft deep read of the 2020 LED-efficiency review awaiting approval (user)",
-  "Four surface-clean deep-read reports are drafts awaiting approval (user)",
-  "Four p-GaN deep-read reports are drafts awaiting approval (user)",
-  "phd-reader skill changes are not committed yet (Github Manager)",
-  "Water-film mount: which carrier side (polished/unpolished) was used (user)",
-  "Spectrometer topic: grating model and blaze wavelength, and whether a ~530 nm peak is seen from 265 nm devices (user)"
+  "13 per-paper V-contact readings await the user's approval",
+  "Leakage and V-contact dashboard pushes await Github Manager",
+  "Mask Design questions still need the user's answers"
  ],
- "next": "Wait for approval of the draft deep reads; write short briefs beside the other IEEE reports (only the vanadium n-contact report has one so far); optional loop e on V-based contacts.",
+ "next": "Morning deep reads of papers the user sends (Gemini weekly budget nearly used, so Codex reads and checks).",
  "today": "V-based n-contact research loop finished (IEEE answer, mindmap, four draft deep reads, all Codex-checked); Weisbuch review report passed verification and awaits approval."
 }
