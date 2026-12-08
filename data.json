@@ -1,7 +1,13 @@
 {
- "built": "2026-12-08 13:22",
+ "built": "2026-12-08 13:30",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-08 13:30",
+   "session": "Writing",
+   "item": "Draft asking cleanroom staff about access to a wet bench after training (unsent)",
+   "color": "cyan"
+  },
   {
    "time": "2026-12-08 13:22",
    "session": "Project Manager",
@@ -355,15 +361,79 @@
    "session": "Literature Reading",
    "item": "Research loop (a-d) on HCl / HF surface cleans before ohmic metal on GaN / AlGaN, with four phd-reader deep reads (King 1998, Dill 2025, Majchrzak 2019, Hamdaoui 2024): Codex-verified answer page, new mind map, and a conclusion on whether an HF dip is needed",
    "color": "yellow"
-  },
-  {
-   "time": "2026-12-04 01:01",
-   "session": "读博日记 + daily update",
-   "item": "Weekly research report automated: every Sunday night an unattended run writes a Codex-verified Q&A report for the week; first report (week of 11-23) delivered",
-   "color": "pink"
   }
  ],
  "sessions": [
+  {
+   "session": "Writing",
+   "project": "Emails, daily updates and small analyzer requests",
+   "updated": "2026-12-08 13:30",
+   "status": "active",
+   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
+   "done": [
+    {
+     "time": "2026-12-08 13:30",
+     "item": "Draft asking cleanroom staff about access to a wet bench after training (unsent)"
+    },
+    {
+     "time": "2026-12-08 03:08",
+     "item": "Personal admin email draft, unsent"
+    },
+    {
+     "time": "2026-12-08 02:59",
+     "item": "Daily update for 12/04–12/07 with two planning questions, saved as an unsent reply draft"
+    },
+    {
+     "time": "2026-12-04 16:48",
+     "item": "Draft asking a lab mate to shift a Saturday tool reservation (unsent draft)"
+    },
+    {
+     "time": "2026-12-04 00:55",
+     "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
+    },
+    {
+     "time": "2026-12-04 00:40",
+     "item": "Daily update for 12/03 added to the same unsent reply draft"
+    },
+    {
+     "time": "2026-12-03 09:09",
+     "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
+    },
+    {
+     "time": "2026-12-02 15:11",
+     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
+    },
+    {
+     "time": "2026-12-02 13:59",
+     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
+    },
+    {
+     "time": "2026-12-02 13:20",
+     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
+    },
+    {
+     "time": "2026-12-02 12:50",
+     "item": "Draft asking facility staff to transfer a laser-writer booking"
+    },
+    {
+     "time": "2026-12-02 00:20",
+     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
+    },
+    {
+     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
+     "time": "2026-12-01"
+    }
+   ],
+   "findings": [],
+   "open": [],
+   "next": "Draft the next daily update or email when asked.",
+   "color": "cyan",
+   "files": []
+  },
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
@@ -1179,72 +1249,6 @@
      "group": "Reading reports (locked: contain paper figures)"
     }
    ]
-  },
-  {
-   "session": "Writing",
-   "project": "Emails, daily updates and small analyzer requests",
-   "updated": "2026-12-08 03:08",
-   "status": "active",
-   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
-   "done": [
-    {
-     "time": "2026-12-08 03:08",
-     "item": "Personal admin email draft, unsent"
-    },
-    {
-     "time": "2026-12-08 02:59",
-     "item": "Daily update for 12/04–12/07 with two planning questions, saved as an unsent reply draft"
-    },
-    {
-     "time": "2026-12-04 16:48",
-     "item": "Draft asking a lab mate to shift a Saturday tool reservation (unsent draft)"
-    },
-    {
-     "time": "2026-12-04 00:55",
-     "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
-    },
-    {
-     "time": "2026-12-04 00:40",
-     "item": "Daily update for 12/03 added to the same unsent reply draft"
-    },
-    {
-     "time": "2026-12-03 09:09",
-     "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
-    },
-    {
-     "time": "2026-12-02 15:11",
-     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
-    },
-    {
-     "time": "2026-12-02 13:59",
-     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
-    },
-    {
-     "time": "2026-12-02 13:20",
-     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
-    },
-    {
-     "time": "2026-12-02 12:50",
-     "item": "Draft asking facility staff to transfer a laser-writer booking"
-    },
-    {
-     "time": "2026-12-02 00:20",
-     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
-    },
-    {
-     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
-     "time": "2026-12-01"
-    }
-   ],
-   "findings": [],
-   "open": [],
-   "next": "Draft the next daily update or email when asked.",
-   "color": "cyan",
-   "files": []
   },
   {
    "session": "Laser Diode + LED",
