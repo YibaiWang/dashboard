@@ -127,6 +127,8 @@ summary:hover{color:var(--ink)}
 .files a{color:var(--ink);text-decoration:none;flex:1}
 .files a:hover{text-decoration:underline}
 .files .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.files .pairl{font-size:12px;white-space:nowrap;color:var(--muted)}
+.files .pairl a{color:var(--muted);flex:none}
 .files .g{font-size:12px;color:var(--muted);font-weight:600;padding-top:6px;border-top:0}
 .tgrid .files{margin-top:6px}
 .today{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px;list-style:none;margin:0;padding:0}
@@ -252,12 +254,19 @@ const ctMs = t => { const m = String(t || "").match(/^(\d{4})-(\d{2})-(\d{2})(?:
   return d.getUTCDate() === +m[3] && d.getUTCMonth() === +m[2] - 1 && +(m[4] || 0) < 24 && +(m[5] || 0) < 60 ? x : NaN; };
 const within24 = t => { const x = ctMs(t), n = ctNow(); return x <= n && n - x <= 864e5; };
 const shortItem = s => { s = String(s || ""); const c = s.search(/[;:(]/); s = c > 12 ? s.slice(0, c) : s; return s.length > 80 ? s.slice(0, 78) + "…" : s; };
+const OKF = h => /^files\/[a-z0-9-]+\/[A-Za-z0-9._-]+$/.test(h || "");
+const vlink = (f, extra) => `view.html?f=${encodeURIComponent(f.href)}&amp;t=${encodeURIComponent(f.title || "")}${extra || ""}`;
 const fileList = (fs, grouped) => { if (!Array.isArray(fs) || !fs.length) return "";
+  // Brief + full report pairs: one line, with the brief and a side-by-side view next to the report.
+  const rep = Object.create(null); fs.forEach(f => { if (f.pair && f.role === "report" && OKF(f.href)) rep[f.pair] = f; });
+  const brief = Object.create(null);
+  fs = fs.filter(f => { const r = f.pair && f.role === "brief" && rep[f.pair]; if (r && OKF(f.href)) { brief[f.pair] = f; return false; } return true; });
+  const pl = f => { const b = f.pair && f.role === "report" && brief[f.pair]; return b ? `<span class="pairl"><a href="${vlink(b)}">brief</a> · <a href="${vlink(f, "&amp;b=" + encodeURIComponent(b.href) + "&amp;bt=" + encodeURIComponent(b.title || ""))}">side by side</a></span>` : ""; };
   let g = null;
   return `<ul class="files">${fs.map(f => { const head = grouped && (f.group || "") !== g ? `<li class="g">${esc(f.group || "Files")}</li>` : "";
     if (grouped) g = f.group || "";
     const ok = /^files\/[a-z0-9-]+\/[A-Za-z0-9._-]+$/.test(f.href || "");
-    return head + (ok ? `<li><a href="view.html?f=${encodeURIComponent(f.href)}&amp;t=${encodeURIComponent(f.title || "")}">${f.locked ? "🔒 " : ""}${esc(f.title)}</a><span class="k">${esc(f.kind)} · ${esc(nice(f.updated).day)}</span></li>` : ""); }).join("")}</ul>`; };
+    return head + (ok ? `<li><a href="${vlink(f)}">${f.locked ? "🔒 " : ""}${esc(f.title)}</a>${pl(f)}<span class="k">${esc(f.kind)} · ${esc(nice(f.updated).day)}</span></li>` : ""); }).join("")}</ul>`; };
 const dot = c => `<span class="sdot" style="${sc(c)}" aria-hidden="true"></span>`;
 
 // Views: Board / Rules / Timed tasks by URL hash; HEADS is filled in once data.json has loaded.

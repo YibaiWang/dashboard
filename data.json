@@ -1,7 +1,19 @@
 {
- "built": "2026-12-08 12:37",
+ "built": "2026-12-08 12:46",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-08 12:45",
+   "session": "Project Manager",
+   "item": "Files page and board: each literature brief now sits beside its full report (one row per pair with Brief and Read side by side links); the reader opens both in two panes, brief left and report right, unlocked with one passphrase. Pairs are found automatically when a brief and its report come from the same folder and category. Reviewed once by Codex (six fixes applied, incl. a stricter security policy for report pages) and once by Gemini (no issues)",
+   "color": "orange"
+  },
+  {
+   "time": "2026-12-08 12:30",
+   "session": "Project Manager",
+   "item": "Daily outputs: the night diary now waits for the cloud drive to mount and delivers any TL;DR it missed; the queued daily question batches and diary days were published",
+   "color": "orange"
+  },
   {
    "time": "2026-12-08 12:27",
    "session": "Literature Reading",
@@ -349,18 +361,6 @@
    "session": "Mask Design",
    "item": "Change request to the Laser Diode + LED session delivered and done: LED.html now handles square LEDs, p-contact current density and size / perimeter / ring-offset analysis",
    "color": "blue"
-  },
-  {
-   "time": "2026-12-03 21:30",
-   "session": "Mask Design",
-   "item": "First fastLEDtestv2 layout built; mask builder extended with a larger n probe pad, LED ids on the mask, per-LED r2p series and an LED spec file for the analyzer (older masks rebuild unchanged)",
-   "color": "blue"
-  },
-  {
-   "time": "2026-12-03 10:54",
-   "session": "Laser Diode + LED",
-   "item": "Fixed drag-and-drop of several folders at once in both TLM pages (it silently loaded nothing when the page was opened from disk); batch I-V and TLM panels now show only the largest chosen current with a valid fit; tested with real browser drops and reviewed by Codex",
-   "color": "green"
   }
  ],
  "sessions": [
@@ -644,7 +644,9 @@
      "locked": true,
      "updated": "2026-12-08 05:36",
      "size": 6121900,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "96241b20e6",
+     "role": "report"
     },
     {
      "title": "Brief: vanadium-based n-contacts to Al-rich n-AlGaN (key findings)",
@@ -653,7 +655,9 @@
      "locked": true,
      "updated": "2026-12-08 05:36",
      "size": 1758707,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "96241b20e6",
+     "role": "brief"
     },
     {
      "title": "Report (IEEE): leakage paths and turn-on voltage shifts in nitride p-n devices and UV-C LEDs (topic review)",
@@ -662,7 +666,9 @@
      "locked": true,
      "updated": "2026-12-08 01:22",
      "size": 65719,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "f60bb9fc9e",
+     "role": "report"
     },
     {
      "title": "Brief: leakage paths and turn-on voltage shifts (key findings)",
@@ -671,7 +677,9 @@
      "locked": true,
      "updated": "2026-12-08 01:22",
      "size": 21318,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "f60bb9fc9e",
+     "role": "brief"
     },
     {
      "title": "Mindmap: leakage and turn-on",
@@ -689,7 +697,9 @@
      "locked": true,
      "updated": "2026-12-06 21:15",
      "size": 1603827,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "e0ba94e51a",
+     "role": "report"
     },
     {
      "title": "Brief: p-electrode to ridge or mesa edge gap, series resistance and turn-on voltage (key findings)",
@@ -698,7 +708,9 @@
      "locked": true,
      "updated": "2026-12-06 21:15",
      "size": 1345725,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "e0ba94e51a",
+     "role": "brief"
     },
     {
      "title": "Guide (IEEE): developing UV-C LEDs from the ground up, for beginners",
@@ -1002,10 +1014,18 @@
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-08 04:03",
+   "updated": "2026-12-08 12:45",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
    "done": [
+    {
+     "time": "2026-12-08 12:45",
+     "item": "Files page and board: each literature brief now sits beside its full report (one row per pair with Brief and Read side by side links); the reader opens both in two panes, brief left and report right, unlocked with one passphrase. Pairs are found automatically when a brief and its report come from the same folder and category. Reviewed once by Codex (six fixes applied, incl. a stricter security policy for report pages) and once by Gemini (no issues)"
+    },
+    {
+     "time": "2026-12-08 12:30",
+     "item": "Daily outputs: the night diary now waits for the cloud drive to mount and delivers any TL;DR it missed; the queued daily question batches and diary days were published"
+    },
     {
      "time": "2026-12-08 04:03",
      "item": "phd-reader: the user's local skill edits committed and merged with the upstream patch that runs paper workers through the budget-aware queue; the queue runner now follows the user's lanes (Gemini reads, Codex checks), sends the audit to Claude whenever Codex cannot run it, and was tested against nine simulated situations; Codex-checked over three rounds; a personal path removed from the skill"
@@ -1137,9 +1157,14 @@
      "tag": "my data"
     }
    ],
-   "open": [],
-   "next": "Watch the first paper deep read under the new queue runner (Gemini reads, Codex checks).",
-   "today": "phd-reader merged with the queue patch; deep reads now run Gemini-reads / Codex-checks through the queue.",
+   "open": [
+    {
+     "text": "The weekly research report for the week of 11-30 was not produced (Sunday run failed); not rerun by the user's choice, next report Sunday 12-13",
+     "waits": "session"
+    }
+   ],
+   "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
+   "today": "Briefs and reports now read side by side on the dashboard; daily diary delivery made robust.",
    "color": "orange",
    "files": []
   },

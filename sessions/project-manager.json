@@ -1,10 +1,18 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-08 04:03",
+  "updated": "2026-12-08 12:45",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
   "done": [
+    {
+      "time": "2026-12-08 12:45",
+      "item": "Files page and board: each literature brief now sits beside its full report (one row per pair with Brief and Read side by side links); the reader opens both in two panes, brief left and report right, unlocked with one passphrase. Pairs are found automatically when a brief and its report come from the same folder and category. Reviewed once by Codex (six fixes applied, incl. a stricter security policy for report pages) and once by Gemini (no issues)"
+    },
+    {
+      "time": "2026-12-08 12:30",
+      "item": "Daily outputs: the night diary now waits for the cloud drive to mount and delivers any TL;DR it missed; the queued daily question batches and diary days were published"
+    },
     {
       "time": "2026-12-08 04:03",
       "item": "phd-reader: the user's local skill edits committed and merged with the upstream patch that runs paper workers through the budget-aware queue; the queue runner now follows the user's lanes (Gemini reads, Codex checks), sends the audit to Claude whenever Codex cannot run it, and was tested against nine simulated situations; Codex-checked over three rounds; a personal path removed from the skill"
@@ -136,7 +144,9 @@
       "tag": "my data"
     }
   ],
-  "open": [],
-  "next": "Watch the first paper deep read under the new queue runner (Gemini reads, Codex checks).",
-  "today": "phd-reader merged with the queue patch; deep reads now run Gemini-reads / Codex-checks through the queue."
+  "open": [
+    "The weekly research report for the week of 11-30 was not produced (Sunday run failed); not rerun by the user's choice, next report Sunday 12-13"
+  ],
+  "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
+  "today": "Briefs and reports now read side by side on the dashboard; daily diary delivery made robust."
 }

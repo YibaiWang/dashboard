@@ -24,6 +24,12 @@ h1{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:
 .sub a{color:inherit}
 .top{border-bottom:2px solid var(--rule);padding-bottom:14px;margin-bottom:18px}
 .frame{width:100%;height:78vh;border:1px solid var(--line);border-radius:6px;background:#fff}
+body.pairmode .wrap{max-width:none}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
+.split .pane h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 6px;font-weight:600}
+.split .pane h2 a{font-size:12px;text-transform:none;letter-spacing:0;font-weight:400;margin-left:8px}
+.split .frame{height:84vh}
+@media (max-width:900px){.split{grid-template-columns:1fr}.split .frame{height:70vh}}
 .img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
 .text{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 24px;max-width:100ch;overflow-wrap:anywhere}
 .text h2,.text h3{margin:1.1em 0 .3em}.text h2:first-child{margin-top:0}
@@ -63,6 +69,7 @@ form.lock button{font:inherit;margin-top:10px;padding:7px 14px;border:0;border-r
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const Q = new URLSearchParams(location.search);
 const href = Q.get("f") || "";
+const href2 = Q.get("b") || "";   // optional brief, shown beside the report
 const out = document.getElementById("out");
 const fail = m => { out.innerHTML = `<p class="err">${esc(m)}</p>`; };
 // Only files the build published under files/ can be opened here.
@@ -170,6 +177,20 @@ function renderCanvas(text) {
     s = 0.6; tx = 24 - (root.x - x0) * s; ty = r.height / 2 - (root.y - y0 + root.height / 2) * s; apply(); };
   start();
 }
+// Reports need their own scripts (KaTeX) but get no same-origin access, no network calls and no form posts;
+// pictures only from inside the file. Links open in a new (still sandboxed) tab.
+function htmlFrame(buf, label) {
+  const f = document.createElement("iframe");
+  const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; ` +
+    `style-src 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://cdn.jsdelivr.net https://fonts.gstatic.com data:; ` +
+    `img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">`;
+  let doc = new TextDecoder().decode(buf);
+  // The policy goes before ANY file-controlled markup (after a leading doctype only), so nothing in the file runs first.
+  const dt = doc.match(/^\uFEFF?\s*<!doctype[^>]*>/i);
+  doc = dt ? dt[0] + CSP + doc.slice(dt[0].length) : CSP + doc;
+  f.className = "frame"; f.title = label || title; f.setAttribute("sandbox", "allow-scripts allow-popups"); f.setAttribute("referrerpolicy", "no-referrer");
+  f.srcdoc = doc; return f;
+}
 function show(buf) {
   if (kind === "tool") {
     // Runs as its own page (not in the sandboxed frame): the analyzers need folder pickers, drag-and-drop, saved
@@ -178,18 +199,8 @@ function show(buf) {
     out.innerHTML = `<p><a class="openbtn" href="${url}">Open ${esc(title)}</a></p><p class="sub">Unlocked. The analyzer opens in this tab as a full page; use Back to return here.</p>`;
     return;
   }
-  if (kind === "html") {
-    const f = document.createElement("iframe");
-    // Reports need their own scripts (KaTeX) but get no same-origin access, no network calls and no form posts;
-    // pictures only from inside the file. Links open in a new (still sandboxed) tab.
-    const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; ` +
-      `style-src 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://cdn.jsdelivr.net https://fonts.gstatic.com data:; ` +
-      `img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">`;
-    let doc = new TextDecoder().decode(buf);
-    doc = /<head[^>]*>/i.test(doc) ? doc.replace(/<head[^>]*>/i, m => m + CSP) : CSP + doc;
-    f.className = "frame"; f.setAttribute("sandbox", "allow-scripts allow-popups"); f.setAttribute("referrerpolicy", "no-referrer");
-    f.srcdoc = doc; out.replaceChildren(f);
-  } else if (kind === "pdf" || kind === "image") {
+  if (kind === "html") out.replaceChildren(htmlFrame(buf));
+  else if (kind === "pdf" || kind === "image") {
     const url = URL.createObjectURL(new Blob([buf], {type: MIME[ext] || "application/octet-stream"}));
     if (kind === "pdf") out.innerHTML = `<iframe class="frame" title="${esc(title)}" src="${url}"></iframe>`;
     else out.innerHTML = `<img class="img" alt="${esc(title)}" src="${url}">`;
@@ -200,17 +211,49 @@ function show(buf) {
   else { const url = URL.createObjectURL(new Blob([buf])); out.innerHTML = `<p><a download="${esc(base.split("/").pop())}" href="${url}">Download the file</a></p>`; }
 }
 
-(async () => {
-  let buf;
-  try { const r = await fetch(href, {cache: "no-store"}); if (!r.ok) throw new Error(r.status); buf = await r.arrayBuffer(); }
-  catch (e) { return fail("This file is not available (it may have been replaced by a newer version)."); }
-  if (!locked) return show(buf);
+// Side-by-side reading: ?f=<full report>&b=<brief>. The brief sits on the left, the report on the right (stacked on
+// narrow screens); one passphrase unlocks both. HTML pairs only (each pane sandboxed with the CSP); else the single view.
+const OKH = h => /^files\/[a-z0-9-]+\/[A-Za-z0-9._-]+$/.test(h) && !h.includes("..");
+const baseOf = h => (h.endsWith(".enc") || h.endsWith(".raw")) ? h.slice(0, -4) : h;
+const pairKind = h => ({".html": "html", ".htm": "html"})[(baseOf(h).match(/\.[a-z0-9]+$/i) || [""])[0].toLowerCase()];
+const PAIR = !!href2 && OKH(href2) && OKH(href) && !!pairKind(href) && !!pairKind(href2);
+const btitle = Q.get("bt") || baseOf(href2).split("/").pop();
+const single = h => `view.html?f=${encodeURIComponent(h)}`;
+if (PAIR) {
+  document.body.classList.add("pairmode");
+  document.title = "Brief + report: " + title;
+  document.getElementById("sub").innerHTML = `${(href.endsWith(".enc") || href2.endsWith(".enc")) ? "🔒 Locked files, opened in this browser only · " : ""}` +
+    `Brief on the left, full report on the right · <a href="index.html">Back to the board</a>`;
+}
+function pane(label, alone, node) {
+  const d = document.createElement("section"); d.className = "pane";
+  d.innerHTML = `<h2>${esc(label)} <a href="${alone}">open alone</a></h2>`; d.appendChild(node); return d;
+}
+const frameFor = (h, buf, label) => htmlFrame(buf, label);
+
+async function fetchBuf(h) { const r = await fetch(h, {cache: "no-store"}); if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }
+async function unlock(bufs) {   // bufs: [{h, buf}]; decrypts the locked ones with one passphrase
+  if (!bufs.some(x => x.h.endsWith(".enc"))) return bufs.map(x => x.buf);
   let msg = "";
   for (;;) {
-    let pw = sessionStorage.getItem("dash-pass") || await askPassphrase(msg);
-    try { const key = await keyFrom(pw); const plain = await decrypt(buf, key); sessionStorage.setItem("dash-pass", pw); return show(plain); }
-    catch (e) { sessionStorage.removeItem("dash-pass"); msg = "That passphrase did not unlock the file."; }
+    const pw = sessionStorage.getItem("dash-pass") || await askPassphrase(msg);
+    try {
+      const key = await keyFrom(pw);
+      const plain = await Promise.all(bufs.map(x => x.h.endsWith(".enc") ? decrypt(x.buf, key) : x.buf));
+      sessionStorage.setItem("dash-pass", pw); return plain;
+    } catch (e) { sessionStorage.removeItem("dash-pass"); msg = "That passphrase did not unlock the file."; }
   }
+}
+(async () => {
+  let bufs;
+  try { bufs = await Promise.all((PAIR ? [href2, href] : [href]).map(async h => ({h, buf: await fetchBuf(h)}))); }
+  catch (e) { return fail("This file is not available (it may have been replaced by a newer version)."); }
+  const plain = await unlock(bufs);
+  if (!PAIR) return show(plain[0]);
+  const wrap = document.createElement("div"); wrap.className = "split";
+  wrap.append(pane("Brief", single(href2) + "&t=" + encodeURIComponent(btitle), frameFor(href2, plain[0], btitle)),
+              pane("Full report", single(href) + "&t=" + encodeURIComponent(title), frameFor(href, plain[1], title)));
+  out.replaceChildren(wrap);
 })();
 }
 </script>

@@ -51,6 +51,8 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:v
 .err{color:var(--you)}
 @media(max-width:900px){.top{grid-template-columns:1fr}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
   thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}td{display:inline;border:0;padding:0 8px 0 0}td:first-child{display:block}}
+.pairl{font-size:12.5px;margin-top:3px;color:var(--muted)}
+.pairl a{color:var(--muted)}
 </style>
 <link rel="stylesheet" href="site.css?v=5">
 <script src="site.js?v=5"></script>
@@ -87,6 +89,7 @@ fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r
   (d.sessions || []).forEach(c => (c.files || []).forEach(f => ALL.push({...f, src: c.session, cat: cat(f.group, c.session)})));
   (d.schedules || []).forEach(t => (t.files || []).forEach(f => ALL.push({...f, src: t.name + " (timed task)", cat: cat(f.group, t.name)})));
   ALL = ALL.filter(f => OK(f.href));
+  // Brief + full report pairs (same "pair" id) are merged into one row in draw(), after filtering.
   const uniq = k => [...new Set(ALL.map(f => f[k]))].sort((a, b) => a.localeCompare(b));
   document.getElementById("fs").insertAdjacentHTML("beforeend", uniq("src").map(s => `<option>${esc(s)}</option>`).join(""));
   document.getElementById("fk").insertAdjacentHTML("beforeend", uniq("kind").map(s => `<option>${esc(s)}</option>`).join(""));
@@ -98,11 +101,18 @@ fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r
   draw();
 }).catch(e => { document.getElementById("sub").innerHTML = `<span class="err">Could not load data.json (${esc(e.message || e)})</span>`; });
 
+const pairLinks = f => f.brief && OK(f.brief.href) ? `<div class="pairl"><a href="view.html?f=${encodeURIComponent(f.brief.href)}&amp;t=${encodeURIComponent(f.brief.title || "")}">Brief</a>` +
+  ` · <a href="view.html?f=${encodeURIComponent(f.href)}&amp;t=${encodeURIComponent(f.title || "")}&amp;b=${encodeURIComponent(f.brief.href)}&amp;bt=${encodeURIComponent(f.brief.title || "")}"><b>Read side by side</b></a></div>` : "";
 function draw() {
   const q = document.getElementById("q").value.trim().toLowerCase(), s = document.getElementById("fs").value,
         k = document.getElementById("fk").value, l = document.getElementById("fl").value;
   const fs = ALL.filter(f => (!s || f.src === s) && (!k || f.kind === k) && (!l || String(+!!f.locked) === l) &&
-    (!q || [f.title, f.cat, f.src, f.kind].join(" ").toLowerCase().includes(q)));
+    (!q || [f.title, f.cat, f.src, f.kind].join(" ").toLowerCase().includes(q))).map(f => ({...f, brief: null}));
+  // One row per brief + report pair when both survived the filters; a lone match is shown on its own.
+  const rep = Object.create(null);
+  fs.forEach(f => { if (f.pair && f.role === "report") rep[f.src + "|" + f.pair] = f; });
+  for (let i = fs.length - 1; i >= 0; i--) { const f = fs[i], r = f.pair && f.role === "brief" && rep[f.src + "|" + f.pair];
+    if (r) { r.brief = f; fs.splice(i, 1); } }
   const groups = Object.create(null);
   fs.forEach(f => (groups[f.cat] ||= []).push(f));
   const names = Object.keys(groups).sort((a, b) => a.localeCompare(b));
@@ -112,7 +122,7 @@ function draw() {
   document.getElementById("jump").innerHTML = names.map(n => `<a href="#${ids[n]}">${esc(n)}<span>${groups[n].length}</span></a>`).join("");
   document.getElementById("list").innerHTML = names.length ? names.map(n => `<h2 id="${ids[n]}">${esc(n)} <small>${groups[n].length} file${groups[n].length > 1 ? "s" : ""}</small></h2>
     <table><thead><tr><th>Title</th><th>From</th><th>Type</th><th>Updated</th><th>Access</th></tr></thead><tbody>${groups[n].map(f =>
-      `<tr><td><a href="view.html?f=${encodeURIComponent(f.href)}&amp;t=${encodeURIComponent(f.title || "")}">${esc(f.title)}</a></td>
+      `<tr><td><a href="view.html?f=${encodeURIComponent(f.href)}&amp;t=${encodeURIComponent(f.title || "")}">${esc(f.title)}</a>${pairLinks(f)}</td>
        <td class="s">${esc(f.src)}</td><td class="k">${esc(f.kind)}</td><td class="d">${esc(f.updated)}</td><td class="lock">${f.locked ? "🔒 locked" : "public"}</td></tr>`).join("")}</tbody></table>`).join("")
     : `<p class="empty">No files match.</p>`;
 }

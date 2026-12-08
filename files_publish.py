@@ -210,10 +210,26 @@ class Publisher:
                     f["_k"] = os.path.basename(s) if e.get("order") == "name" else f["updated"]
                     g = e.get("group", "")
                     f["group"] = g if isinstance(g, str) and len(g) <= 80 and self.public_ok(g) else ""
+                    f["_d"] = os.path.normcase(os.path.dirname(os.path.abspath(s)))
                     out.append(f)
         out.sort(key=lambda f: f["_k"], reverse=True)
+        # Brief + full report pairs: a "Brief..." entry and a "Report..." entry whose files sit in the same folder get a
+        # shared "pair" id (a hash of owner + folder, so no path is published) and a "role", so the pages can show them
+        # side by side.
+        by_dir = {}
+        for f in out:
+            by_dir.setdefault(f["_d"], []).append(f)
+        for d, fs in by_dir.items():
+            briefs = [f for f in fs if f["title"].lower().startswith("brief") and f["kind"] == "html"]
+            reports = [f for f in fs if f["title"].lower().startswith("report") and f["kind"] == "html"]
+            # same folder AND same group, exactly one of each: anything ambiguous stays unpaired
+            if len(briefs) == 1 and len(reports) == 1 and briefs[0]["group"] == reports[0]["group"]:
+                pid = hashlib.sha256((owner + "|" + d).encode("utf-8")).hexdigest()[:10]
+                briefs[0]["pair"] = reports[0]["pair"] = pid
+                briefs[0]["role"], reports[0]["role"] = "brief", "report"
         for f in out:
             f.pop("_k", None)
+            f.pop("_d", None)
         return out
 
     def session_files(self, slug):
