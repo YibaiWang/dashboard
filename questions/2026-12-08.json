@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-08",
+  "covers": "2026-12-07",
+  "built": "2026-12-08 00:10",
+  "intro": "Yesterday's research questions were about vanadium-based ohmic n-contacts to n-AlGaN: why V instead of Ti, layer ratios, the role of each metal, and ohmic versus Schottky behaviour. Today's questions turn those into tests on your own contacts, then tie them to this week's diode-equation refit. Ranked, rank 1 first.",
+  "questions": [
+    {
+      "id": "q01",
+      "rank": 1,
+      "type": "experiment",
+      "objective": "F4",
+      "sessions": [
+        "Literature Reading",
+        "Laser Diode + LED"
+      ],
+      "q": "The review reports that V beats Ti at high Al content (Kao et al. could not make Ti ohmic above about x = 0.6) and that V needs a lower anneal temperature. Where does the Al fraction of your n-layer sit on that curve, and would a side-by-side V and Ti stack on pieces of the same wafer, annealed in one run, settle whether V is worth it on your material?",
+      "why": "The n-stack choice and its anneal window decide every later TLM and LED series-resistance number, and the edge-spreading question from last week is still open.",
+      "followups": [
+        "Does an anneal-temperature series on the V stack show a window where contact resistivity is already low but the edges have not yet spread?",
+        "Which pieces and which TLM set on the new mask would carry the comparison, so both stacks see the same etch and clean?"
+      ]
+    },
+    {
+      "id": "q02",
+      "rank": 2,
+      "type": "analysis",
+      "objective": "F4",
+      "sessions": [
+        "Literature Reading"
+      ],
+      "q": "The review lists four proposals for why the barrier is lower with V (less nitride formation per Haidet et al., nitrogen-vacancy donors from an AlN interlayer, a VN interface layer, extra interface states), and no single study separates them. Which measurement you can actually make would point to one of them?",
+      "why": "You asked how V lowers the barrier; the answer is open in the literature, so the useful step is knowing which test could discriminate on your own contacts.",
+      "followups": [
+        "Would temperature-dependent TLM show thermionic-field or field emission, and would the fitted tunnelling energy (E00) imply a heavily doped interface, as the vacancy-donor picture predicts?",
+        "Could cross-section TEM or SIMS of an annealed contact show whether an AlN interlayer or a VN layer forms at the interface?",
+        "In Haidet et al.'s barrier model, how much of the V-versus-Ti difference comes from how much nitride forms rather than from work function?"
+      ]
+    },
+    {
+      "id": "q03",
+      "rank": 3,
+      "type": "analysis",
+      "objective": "C1",
+      "sessions": [
+        "Literature Reading",
+        "Laser Diode + LED"
+      ],
+      "q": "On your own TLM data, what written criterion decides that an n-contact is ohmic and not Schottky: linear I-V through zero over what voltage range, symmetric in both directions, resistance independent of current, or a temperature dependence?",
+      "why": "The ohmic-versus-Schottky question you asked only helps if the TLM analyzer applies a fixed test before it reports contact resistivity.",
+      "followups": [
+        "For a slightly non-linear contact, should contact resistivity be quoted from the differential resistance at a fixed current density so that stacks can be compared fairly?",
+        "How does a constant two-wire series resistance in the set-up bias that judgement near zero bias?"
+      ]
+    },
+    {
+      "id": "q04",
+      "rank": 4,
+      "type": "experiment",
+      "objective": "F4",
+      "sessions": [
+        "Literature Reading"
+      ],
+      "q": "None of the sources in the review optimizes the V/Al/Ni/Au thickness ratios systematically. If you ran your own split to test the ratios, which single ratio would you vary first (V to Al, or Ni thickness), what would you hold fixed, and what result would count as a better contact?",
+      "why": "The review leaves the ratio question open, so a small designed split would test it on your own layers; it could share an anneal with the V-versus-Ti comparison.",
+      "followups": [
+        "With more Al relative to V, does the risk of molten Al balling up at the anneal temperature rise, and could that explain edge spreading?",
+        "Within the split, which outcome would you rank by first: contact resistivity at a fixed current density, surface roughness after anneal, or edge sharpness?"
+      ]
+    },
+    {
+      "id": "q05",
+      "rank": 5,
+      "type": "concept",
+      "objective": "F4",
+      "sessions": [
+        "Literature Reading"
+      ],
+      "q": "For each layer of V/Al/Ni/Au, what role does the review give it (you asked, for example, whether Au is only there against oxidation), and what failure would you expect if that layer were too thin or missing: higher resistivity, a rough surface, an oxidized top, or Au at the interface?",
+      "why": "You asked how each metal contributes; knowing the failure signature of each layer lets you read a bad contact back to the layer that caused it.",
+      "followups": [
+        "Which of those roles does a cited source show directly (a depth profile or cross-section), and which are assumed?",
+        "Which layer could you leave out or thin in one split to test its role on your own contacts?"
+      ]
+    },
+    {
+      "id": "q06",
+      "rank": 6,
+      "type": "analysis",
+      "objective": "C5",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "This week's plan is the refit of the long-pulse and DC runs: does the voltage at one fixed high current drift within a single long pulse, and how large a drift would mean the long-pulse fit is reading a heated junction rather than the series resistance?",
+      "why": "The refit is waiting on you (on the card) and is the week's plan; the residual pattern decides whether to read pulse trends at all.",
+      "followups": [
+        "Can the instrument sample the voltage at several points along one pulse, or does it return only one averaged value per pulse?"
+      ]
+    },
+    {
+      "id": "q07",
+      "rank": 7,
+      "type": "concept",
+      "objective": "P1",
+      "sessions": [
+        "Laser Diode + LED",
+        "Literature Reading"
+      ],
+      "q": "If the n-contact is slightly Schottky, how does it show up in the LED's diode-equation fit: as extra series resistance, as a higher ideality factor, or as a voltage offset, and could it explain part of the voltage the published UV-C budgets leave unexplained?",
+      "why": "It links yesterday's ohmic-versus-Schottky question to this week's diode-equation topic and keeps a contact problem from being misread as a junction property.",
+      "followups": [
+        "Does the LED's extracted series resistance track the n-contact resistivity from the same chip's TLMs across pieces?",
+        "In the 265 nm LED budget of Agrawal et al. the n-contact holds far more voltage than the p-contact: what would your own n-TLM plus LED fit give for that share?"
+      ]
+    }
+  ],
+  "more": [
+    {
+      "id": "m01",
+      "type": "literature",
+      "objective": "F4",
+      "q": "Dill et al. found an O2 descum decided whether Ti contacts on high-Al n-AlGaN were ohmic: is the same pre-metal clean dependence reported for V-based stacks?"
+    },
+    {
+      "id": "m02",
+      "type": "concept",
+      "objective": "M4",
+      "q": "How do Si doping level and self-compensation at high Al content set whether electrons can tunnel through the contact barrier at all?"
+    },
+    {
+      "id": "m03",
+      "type": "analysis",
+      "objective": "P8",
+      "q": "When the turn-on voltage read at a low fixed current shifts, how would you tell a non-ohmic n-contact (which the review says raises it) apart from added low-bias leakage (which lowers a turn-on read that way)?"
+    },
+    {
+      "id": "m04",
+      "type": "experiment",
+      "objective": "F5",
+      "q": "Do the three TLM sets on one die of the new mask give a within-die spread small enough to compare contact stacks between dies?"
+    },
+    {
+      "id": "m05",
+      "type": "experiment",
+      "objective": "P7",
+      "q": "Ahead of next week's self-heating topic: which pulse width and duty cycle keep the junction temperature rise small at the highest current you test, judged by forward-voltage shift?"
+    },
+    {
+      "id": "m06",
+      "type": "experiment",
+      "objective": "F2",
+      "q": "In a controlled exposure test, does mounting on the polished or the unpolished side of the carrier change how well a small sample holds with the water film, or the printed ridge width?"
+    },
+    {
+      "id": "m07",
+      "type": "literature",
+      "objective": "F4",
+      "q": "Do the V-contact deep reads (Cho et al., Haidet et al., Wang and Kim, Yan et al.) quantify surface morphology, such as roughness, in a way that can be compared across their anneal temperatures?"
+    }
+  ]
+}

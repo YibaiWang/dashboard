@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-06",
+  "covers": "2026-12-05",
+  "built": "2026-12-06 00:20",
+  "intro": "Yesterday centred on unexpected edge spreading of an annealed V-based n-contact that used to anneal cleanly, the new review of V-based n-contacts, and the population-inversion and first UV-C laser-diode readings. Ranked by what they unblock: the spreading diagnosis first, then the fit-window work planned for the week of Dec 7, then the learning plan.",
+  "questions": [
+    {
+      "id": "q01",
+      "rank": 1,
+      "type": "experiment",
+      "objective": "F4",
+      "sessions": [
+        "Laser Diode + LED",
+        "Literature Reading"
+      ],
+      "q": "The same V-based n-stack used to anneal with clean edges and now spreads: what changed in the anneal (recipe, temperature trace, carrier, gas), and which matched controls in one anneal run would help tell an anneal change from a deposition or stack problem?",
+      "why": "The exact anneal conditions are owed for comparison with the old recipe; the answer decides whether to fix the tool, the recipe or the stack before the next contact run.",
+      "followups": [
+        "In logged temperature traces of an old good run and a new bad run, do the peak overshoot, the time spent at the highest temperatures and the cool-down rate differ?",
+        "If pieces from one deposition are annealed at a few peak temperatures just below the current setpoint, together with a piece from an older good deposition, at which temperature does the spreading start?",
+        "Which other changes to the anneal profile (ramp rates, hold times, purge) would affect edge spreading, and which of them changed recently?"
+      ]
+    },
+    {
+      "id": "q02",
+      "rank": 2,
+      "type": "analysis",
+      "objective": "C1",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "If the n-metal spreads during the anneal, the real TLM gaps and pad widths may no longer match the mask: how much could they change, should they be measured after the anneal before fitting, and how would a measured change shift sheet resistance and transfer length?",
+      "why": "TLM data from spread pads would feed the analyzers and the series-resistance workbook with a hidden geometry error.",
+      "followups": [
+        "Does the spreading shorten all gaps by the same amount (which mostly shifts the intercept) or vary from gap to gap (which distorts the slope)?",
+        "Which measurement of the annealed gap (optical microscope edge, SEM) is accurate enough for the smallest gaps?",
+        "Should the TLM batch page accept measured gap lengths per sample instead of the mask values?"
+      ]
+    },
+    {
+      "id": "q03",
+      "rank": 3,
+      "type": "literature",
+      "objective": "F4",
+      "sessions": [
+        "Literature Reading",
+        "Laser Diode + LED"
+      ],
+      "q": "What do published studies of V-based n-contacts, including the review and its four draft deep reads, report about barrier layers, anneal conditions, edge morphology and contact resistivity, and what evidence there distinguishes the proposed reasons for spreading?",
+      "why": "The deep reads wait for approval, and the barrier layer is one of the suspects for the spreading alongside the anneal itself.",
+      "followups": [
+        "Do the papers report edge morphology against peak temperature for one stack, so a spreading onset could be compared with your tool?",
+        "What does each layer of a V-based stack do during the anneal according to the sources, and which reactions could leave a low-melting phase behind?",
+        "Which explanation for why V beats Ti do the sources favour, and could temperature-dependent TLM on your contacts test it?"
+      ]
+    },
+    {
+      "id": "q04",
+      "rank": 4,
+      "type": "analysis",
+      "objective": "C5",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "The plan for the week of Dec 7 is the refit of the long-pulse and DC runs: when the fit window slides along the high-current end, does the extracted series resistance stay flat, and if it drifts, is the drift heating or a wrong ideality factor?",
+      "why": "Accepting the fit windows is the open item that blocks reading any pulse-width trend, and it is the plan's focus for the week of Dec 7.",
+      "followups": [
+        "In the diode-equation fit, which part of the I-V curve fixes the ideality factor and which fixes the series resistance, and how strongly do the two trade off?",
+        "Does fixing the ideality factor from the low-current region make the series resistance stable across windows?",
+        "Does the drift grow with pulse width at the same current, as heating would predict?"
+      ]
+    },
+    {
+      "id": "q05",
+      "rank": 5,
+      "type": "decision",
+      "objective": "C3",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "Which single device and duty-cycle series should be measured first so the untested duty-cycle folders are checked against real data?",
+      "why": "The duty-cycle path of the analyzer has never seen real data; a first dataset validates it and informs the self-heating test planned for the week of Dec 14.",
+      "followups": [
+        "Does the source clamp below the set compliance at the higher duty cycles, as it did in pulsed mode before?",
+        "Is the shortest pulse short enough, and the lowest duty cycle low enough, to treat that point as the cold reference?"
+      ]
+    },
+    {
+      "id": "q06",
+      "rank": 6,
+      "type": "concept",
+      "objective": "L1",
+      "sessions": [
+        "Laser Diode + LED",
+        "Project Manager"
+      ],
+      "q": "Linking the population-inversion review with the first UV-C laser-diode paper by Zhang et al.: how does a threshold current density convert into a carrier density in the quantum wells, and how far above transparency must that density be to cover the losses?",
+      "why": "Both readings were finished yesterday; this turns them into the threshold reasoning that the rate-equation weeks of the plan build on.",
+      "followups": [
+        "Which carrier lifetime and well thickness does the conversion need, and does the review give values for AlGaN wells?",
+        "How does the small optical confinement factor reported for that device raise the gain the wells must supply?",
+        "What test would make the paper's hillock-versus-lasing correlation causal rather than one pair of devices?"
+      ]
+    }
+  ],
+  "more": [
+    {
+      "id": "m01",
+      "type": "experiment",
+      "objective": "F4",
+      "q": "Do deposition pressure and rate, logged for each layer, correlate with edge spreading in V-based n-contacts?"
+    },
+    {
+      "id": "m02",
+      "type": "experiment",
+      "objective": "F4",
+      "q": "Does the edge spreading follow places where drying marks or resist residue sit after lift-off, judged by a microscope check before the anneal?"
+    },
+    {
+      "id": "m03",
+      "type": "concept",
+      "objective": "F4",
+      "q": "Under what conditions can reactions between the metal layers form a phase that melts below the anneal temperature, and how could a barrier layer prevent it?"
+    },
+    {
+      "id": "m04",
+      "type": "decision",
+      "objective": "F4",
+      "q": "If the n-contact anneal comes after the p-metal, does the p-contact need protection, such as the cap used by Huang et al. in UV-C LEDs?"
+    },
+    {
+      "id": "m05",
+      "type": "analysis",
+      "objective": "C1",
+      "q": "When several measured versions of one sample are compared at a chosen current, is that current inside the ohmic range of every version?"
+    },
+    {
+      "id": "m06",
+      "type": "literature",
+      "objective": "L6",
+      "q": "Which lasing evidence in the first UV-C laser-diode paper (threshold kink, linewidth narrowing, TE polarization) would you need to show for your own first laser?"
+    },
+    {
+      "id": "m07",
+      "type": "concept",
+      "objective": "P4",
+      "q": "In a Mg-free polarization-doped p-side, where do the holes come from, what forward-voltage effect do Zhang et al. propose, and what comparison device would test it?"
+    },
+    {
+      "id": "m08",
+      "type": "experiment",
+      "objective": "R2",
+      "q": "For a contact-stack comparison anneal, how many pieces per stack are needed to tell a real difference in edge spreading from piece-to-piece spread?"
+    }
+  ]
+}

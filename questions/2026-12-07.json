@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-07",
+  "covers": "2026-12-06",
+  "built": "2026-12-07 00:06",
+  "intro": "Yesterday centred on data from the new test mask (inset and equal-area round-versus-square plots in the LED analyzer, a lower reference current density) and a review of leakage paths and turn-on shifts that tests the hypothesis that the p-metal inset leaves series resistance and turn-on unchanged. Ranked by what they unblock: checking the fits behind those trends first, then the tests of the hypothesis, then the learning plan.",
+  "questions": [
+    {
+      "id": "q01",
+      "rank": 1,
+      "type": "analysis",
+      "objective": "C5",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "No fit in yesterday's deck from the new test mask is marked as checked yet, and the r2p/r2n and equal-area plots use those fits: which devices pass a fit check, and where the diode-equation series resistance (R_s) and the linear high-current slope (R_lin) of one device disagree, which one should the trend be read from?",
+      "why": "The inset and equal-area trends in the deck use unchecked fits, and the learning plan's week of Dec 7 is set aside for diode-equation fits and fit windows.",
+      "followups": [
+        "When the fit window slides along the high-current end, which of R_s and R_lin stays flatter on these devices?",
+        "What written rule decides that a device is dead (to untick) rather than a real outlier, and is it fixed before the trends are looked at?",
+        "For the device whose fits already look suspect, is the problem the fit window, a probe contact, or the device itself?"
+      ]
+    },
+    {
+      "id": "q02",
+      "rank": 2,
+      "type": "experiment",
+      "objective": "R2",
+      "sessions": [
+        "Laser Diode + LED",
+        "Project Manager"
+      ],
+      "q": "Your hypothesis is that R_s and V_on stay constant as the p-metal inset (r2p) grows; the one direct study the review found (Kushimoto et al., UV-C laser diodes) reports R_s rising with the gap, and the review's own estimate (with borrowed material values) is a small, size-dependent rise. If each r2p point is a single device, as in the equal-area plot, how many devices per r2p are needed to see or rule out a rise that small?",
+      "why": "It decides whether the r2p series can test the hypothesis at all, or whether the second die or another sample must be measured first.",
+      "followups": [
+        "How large is the spread between nominally identical devices on this sample, compared with the predicted rise?",
+        "Can the n- and p-TLMs on the same chip be measured so the predicted rise uses your own sheet and contact resistances instead of borrowed values?",
+        "Do the r2p devices sit in one row of the chip, so that a position gradient across the chip could look like an r2p trend?"
+      ]
+    },
+    {
+      "id": "q03",
+      "rank": 3,
+      "type": "concept",
+      "objective": "P8",
+      "sessions": [
+        "Literature Reading",
+        "Laser Diode + LED"
+      ],
+      "q": "How is V_on defined in the LED analyzer, and could a larger inset raise a V_on read at low current simply by moving current away from a leaky, etch-damaged sidewall, with no change in R_s?",
+      "why": "The leakage review found that extra low-bias current lowers a turn-on read at low current; without knowing which definition the analyzer uses, a V_on trend against r2p cannot be interpreted.",
+      "followups": [
+        "Do V_on from linear extrapolation and the voltage at a fixed low current density move the same way across the r2p series?",
+        "Does the low-bias forward current per device fall as r2p grows, as reduced edge leakage would predict?",
+        "Several of the reviewed papers do not state their turn-on definition: which definition will you state in your own figures?"
+      ]
+    },
+    {
+      "id": "q04",
+      "rank": 4,
+      "type": "analysis",
+      "objective": "P8",
+      "sessions": [
+        "Laser Diode + LED",
+        "Mask Design"
+      ],
+      "q": "In the new equal-area figure, the unchecked fits suggest the round LEDs have higher R_s than the squares at the smallest insets and about the same at larger ones: is that a current-path shape effect, a difference in p-contact area at equal r2p, or device-to-device spread?",
+      "why": "The equal-area pair was built into the mask to isolate shape; reading it now decides whether it needs repeats before it means anything.",
+      "followups": [
+        "At matched r2p, how does the retained p-contact area of the round device differ from the square's, given that its shorter perimeter loses less area to the same inset?",
+        "Does the round-versus-square gap repeat on the other die or a second sample?"
+      ]
+    },
+    {
+      "id": "q05",
+      "rank": 5,
+      "type": "decision",
+      "objective": "P1",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "J_ref was moved to 25 A/cm2 because that kept the series-resistance drop small on the earlier sample; on the new mask, taking the point where the I*R_s drop equals the junction voltage as the criterion, at what current density is it reached for each device size, and is 25 A/cm2 still well below it for all of them?",
+      "why": "V at J_ref is now the reported column of the LED deck; the crossover was only computed for the earlier sample.",
+      "followups": [
+        "Since the larger squares carry more current at the same density, does V at J_ref stay comparable across sizes?",
+        "Is the pulse short enough at J_ref that self-heating does not shift the voltage?"
+      ]
+    },
+    {
+      "id": "q06",
+      "rank": 6,
+      "type": "literature",
+      "objective": "P8",
+      "sessions": [
+        "Literature Reading"
+      ],
+      "q": "Of the leakage paths in the new review (open-core dislocations, defect hopping, Poole-Frenkel emission, trap-assisted tunnelling, the etched sidewall), which transport mechanisms could temperature-dependent I-V tell apart in your own devices, what slope or activation energy would point to each, and what extra test locates where the leakage flows?",
+      "why": "The three leakage deep reads await your approval, and the review suggests temperature-dependent I-V as the next loop.",
+      "followups": [
+        "Does low-bias current across the 100, 200 and 300 um squares and the rounds scale with area or with perimeter?",
+        "If devices on bulk AlN are confirmed to have far fewer dislocations, would comparing them separate dislocation leakage from sidewall leakage?"
+      ]
+    },
+    {
+      "id": "q07",
+      "rank": 7,
+      "type": "decision",
+      "objective": "F5",
+      "sessions": [
+        "Literature Reading",
+        "Laser Diode + LED",
+        "Mask Design"
+      ],
+      "q": "Kushimoto et al. report a resistance-versus-threshold trade-off: small gaps lowered R_s but needed more current to lase, which the authors attribute to anneal damage near the etched edge. What could your LED r2p series show, as indirect evidence, before you pick which gaps of the laser-diode r2n x r2p grid to test first?",
+      "why": "The laser grid on the same mask also varies the gap; LED trends consistent with edge damage could help set which laser devices to test first.",
+      "followups": [
+        "Do the smallest-r2p LEDs show a higher ideality factor or more low-bias current, as edge damage would predict?",
+        "If edge damage shows up, is it set by the etch, by the n-contact anneal, or by both, and which split would tell?"
+      ]
+    }
+  ],
+  "more": [
+    {
+      "id": "m01",
+      "type": "concept",
+      "objective": "P1",
+      "q": "Phase-space filling raised the voltage at high current in a blue InGaN LED: could a similar contribution bias the high-current series-resistance fit in your devices?"
+    },
+    {
+      "id": "m02",
+      "type": "analysis",
+      "objective": "C3",
+      "q": "Is V at J_ref read from pulsed data short enough in pulse width to be free of heating, and how would a pulse-width check at J_ref confirm it?"
+    },
+    {
+      "id": "m03",
+      "type": "concept",
+      "objective": "P4",
+      "q": "In a voltage budget with unexplained voltage left over, which heterojunction barriers or depleted p-side layers in your own stack could hold it?"
+    },
+    {
+      "id": "m04",
+      "type": "analysis",
+      "objective": "C2",
+      "q": "Once the same-chip n-TLMs are measured, does a geometry-adjusted estimate from R_s against r2n agree with their n-layer sheet resistance?"
+    },
+    {
+      "id": "m05",
+      "type": "literature",
+      "objective": "L3",
+      "q": "The authors of the gap study attribute the higher threshold at small gaps to anneal damage near the etched edge: as hypotheses to test, would non-radiative recombination, optical absorption or lost gain area explain it, and what measurement would tell them apart?"
+    },
+    {
+      "id": "m06",
+      "type": "analysis",
+      "objective": "C6",
+      "q": "On the new chip, is any trend along a row or column of the device grid separable from the r2p/r2n design variation?"
+    },
+    {
+      "id": "m07",
+      "type": "experiment",
+      "objective": "M2",
+      "q": "If matched devices on bulk AlN and on AlN on sapphire were available, which measurement would tell dislocation leakage apart from sidewall leakage?"
+    },
+    {
+      "id": "m08",
+      "type": "analysis",
+      "objective": "C5",
+      "q": "The study plots now zoom to the bulk of the data and mark out-of-range points at the edge; separately, what evidence should justify excluding a device from the analysis, and should that rule be fixed before more samples are read?"
+    }
+  ]
+}
