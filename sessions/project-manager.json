@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-08 13:09",
+  "updated": "2026-12-08 13:22",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
   "done": [
+    {
+      "time": "2026-12-08 13:22",
+      "item": "Rules: the separate paper-reading rule was folded into the research rule (legal copies, IEEE-style report plus brief, chat compacted after each review) and the review rule (a deliverable that passed the full review is published without waiting for approval, within the other rules). Five rules now. Light review by Codex: seven wording fixes applied"
+    },
     {
       "time": "2026-12-08 13:09",
       "item": "Rules: the review rule now works in three tiers set by the user. Full (reports, briefs, research answers, mindmaps, public or scheduled code): Codex and Gemini review the same draft independently and in parallel, Claude merges their findings and does the final check. Light (small page or config tweaks): one Codex review plus Claude's check. None for chat answers and routine pushes"
