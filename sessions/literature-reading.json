@@ -7,7 +7,7 @@
  "done": [
   {
    "time": "2026-12-08 12:27",
-   "item": "Independent Claude review of the 13 per-paper V-contact readings against the papers and figures: all pass after 17 small fixes; two problems found in the papers themselves (an impossible analysing crystal in one, a figure-table mismatch in a thesis) added to the critiques."
+   "item": "13 per-paper V-contact readings, review rule applied this time: 5 drafted by Gemini (Haidet, Wang and Kim, Yan, Nasir, Moustakas) were reviewed independently by Codex and by Claude; 8 drafted by Codex (Sulmoni, Kao, Sarkar, Pookpanratana x2, Ma, Wang, Cho) were reviewed independently by Claude only (Codex's check of its own drafts does not count) and still need a Gemini review after its budget resets. All 13 pass after 17 small fixes; two errors in the papers themselves (an impossible analysing crystal, a figure-table mismatch) were added to the critiques. From the next budget reset the rule is: Claude drafts, then Codex reviews once and Gemini reviews once, independently."
   },
   {
    "time": "2026-12-08 05:38",
