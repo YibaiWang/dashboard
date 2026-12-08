@@ -1,7 +1,13 @@
 {
- "built": "2026-12-08 12:50",
+ "built": "2026-12-08 13:01",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-08 13:01",
+   "session": "Project Manager",
+   "item": "Board layout: the Literature Reading card is set apart on its own full-width row at the top (its long file list flows in three columns); the other six session cards sit in two rows of three. Reviewed by Codex; the Gemini review was skipped with the user's approval because Gemini's weekly budget is used up until 12-12",
+   "color": "orange"
+  },
   {
    "time": "2026-12-08 12:45",
    "session": "Project Manager",
@@ -355,22 +361,20 @@
    "session": "Writing",
    "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)",
    "color": "cyan"
-  },
-  {
-   "time": "2026-12-04 00:40",
-   "session": "Writing",
-   "item": "Daily update for 12/03 added to the same unsent reply draft",
-   "color": "cyan"
   }
  ],
  "sessions": [
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-08 12:45",
+   "updated": "2026-12-08 13:01",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
    "done": [
+    {
+     "time": "2026-12-08 13:01",
+     "item": "Board layout: the Literature Reading card is set apart on its own full-width row at the top (its long file list flows in three columns); the other six session cards sit in two rows of three. Reviewed by Codex; the Gemini review was skipped with the user's approval because Gemini's weekly budget is used up until 12-12"
+    },
     {
      "time": "2026-12-08 12:45",
      "item": "Files page and board: each literature brief now sits beside its full report (one row per pair with Brief and Read side by side links); the reader opens both in two panes, brief left and report right, unlocked with one passphrase. Pairs are found automatically when a brief and its report come from the same folder and category. Reviewed once by Codex (six fixes applied, incl. a stricter security policy for report pages) and once by Gemini (no issues)"
@@ -517,7 +521,7 @@
     }
    ],
    "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
-   "today": "Briefs and reports now read side by side on the dashboard; daily diary delivery made robust.",
+   "today": "Briefs and reports read side by side; the board gives Literature Reading a full-width row.",
    "color": "orange",
    "files": []
   },

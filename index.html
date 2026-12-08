@@ -98,7 +98,10 @@ html[data-scol=off] .rname{border-left-color:transparent}
 .t{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;font-size:14px}
 .t small{display:block;font-weight:400;color:var(--muted);font-size:13px}
 .feed b{font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;margin-top:34px}
+/* at most 3 cards a row; the Literature Reading card spans the full row on top */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(330px,calc((100% - 36px) / 3))),1fr));gap:18px;margin-top:34px}
+.cards .card.wide{grid-column:1/-1}
+@media(min-width:1000px){.card.wide .files{columns:3 300px;column-gap:28px}.card.wide .files li{break-inside:avoid}.card.wide .files li.g{break-after:avoid}.card.wide .files li.g+li{break-before:avoid}.card.wide>p{max-width:110ch}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column}
 .card h3{font-size:19px;line-height:1.2;margin:0;font-weight:700}
 .ch{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
@@ -409,8 +412,9 @@ fetch("data.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r
   const ORDER = {updated: (a, b) => String(b.updated).localeCompare(String(a.updated)),
                  waiting: (a, b) => youN(b) - youN(a) || b.open.length - a.open.length,
                  name: (a, b) => a.session.localeCompare(b.session)};
-  const renderCards = () => { document.getElementById("cards").innerHTML = [...S].sort(ORDER[OPT.sort] || ORDER.updated).map(s => `
-    <article class="card" style="${sc(s.color)}">
+  const WIDE = s => s.session === "Literature Reading";   // set apart: always first, full width
+  const renderCards = () => { document.getElementById("cards").innerHTML = [...S].sort((a, b) => WIDE(b) - WIDE(a) || (ORDER[OPT.sort] || ORDER.updated)(a, b)).map(s => `
+    <article class="card${WIDE(s) ? " wide" : ""}" style="${sc(s.color)}">
       <div class="ch"><h3>${dot(s.color)}${esc(s.session)}</h3><span class="st ${cls(s.status)}">${esc(s.status.replace(/-/g, " "))}</span></div>
       <div class="meta">${esc(s.project)} · updated ${esc(s.updated)}</div>
       ${(() => { const L = s.done.filter(x => within24(x.time || x.date));
