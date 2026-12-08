@@ -1,7 +1,13 @@
 {
- "built": "2026-12-08 13:01",
+ "built": "2026-12-08 13:09",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-08 13:09",
+   "session": "Project Manager",
+   "item": "Rules: the review rule now works in three tiers set by the user. Full (reports, briefs, research answers, mindmaps, public or scheduled code): Codex and Gemini review the same draft independently and in parallel, Claude merges their findings and does the final check. Light (small page or config tweaks): one Codex review plus Claude's check. None for chat answers and routine pushes",
+   "color": "orange"
+  },
   {
    "time": "2026-12-08 13:01",
    "session": "Project Manager",
@@ -355,22 +361,20 @@
    "session": "Project Manager",
    "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked",
    "color": "orange"
-  },
-  {
-   "time": "2026-12-04 00:55",
-   "session": "Writing",
-   "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)",
-   "color": "cyan"
   }
  ],
  "sessions": [
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-08 13:01",
+   "updated": "2026-12-08 13:09",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
    "done": [
+    {
+     "time": "2026-12-08 13:09",
+     "item": "Rules: the review rule now works in three tiers set by the user. Full (reports, briefs, research answers, mindmaps, public or scheduled code): Codex and Gemini review the same draft independently and in parallel, Claude merges their findings and does the final check. Light (small page or config tweaks): one Codex review plus Claude's check. None for chat answers and routine pushes"
+    },
     {
      "time": "2026-12-08 13:01",
      "item": "Board layout: the Literature Reading card is set apart on its own full-width row at the top (its long file list flows in three columns); the other six session cards sit in two rows of three. Reviewed by Codex; the Gemini review was skipped with the user's approval because Gemini's weekly budget is used up until 12-12"
@@ -1755,9 +1759,12 @@
   {
    "since": "2026-12-01",
    "scope": "All sessions",
-   "rule": "Verified, readable answers.",
+   "rule": "Verified, readable answers: Claude drafts, reviews by tier.",
    "parts": [
-    "Every deliverable is checked by a Codex worker before it is reported, and the report says who verified it. When Codex is throttled, Claude checks alone and labels it Claude-verified.",
+    "Claude drafts every deliverable; Codex and Gemini only review it, never draft. Gemini (or any reserved budget) is used only with the user's go.",
+    "Full review (literature reports, briefs, research answers, mindmaps; public, security-related or scheduled code; anything the user will send on): Codex and Gemini review the same draft at the same time, independently, each listing findings with the evidence and the exact fix. Claude merges them, decides each against the source or a test, does the final check, and the deliverable carries a short review note (kept, changed, rejected and why).",
+    "Light review (small page or layout tweaks, config changes, internal scripts): one Codex review plus Claude's own render or test check. No engine review for chat answers, diagnostics, scratch notes or routine pushes of already-reviewed output. When unsure, the higher tier applies; the user can raise any job's tier.",
+    "If a reviewer is out of budget, the report names the missing review and the work stays a draft unless the user approves.",
     "Answers with formulas come as a typeset HTML page; a PDF only when it is not much larger, or when asked."
    ],
    "n": 4
