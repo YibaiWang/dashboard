@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-08 03:32",
+  "updated": "2026-12-08 04:03",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
   "done": [
+    {
+      "time": "2026-12-08 04:03",
+      "item": "phd-reader: the user's local skill edits committed and merged with the upstream patch that runs paper workers through the budget-aware queue; the queue runner now follows the user's lanes (Gemini reads, Codex checks), sends the audit to Claude whenever Codex cannot run it, and was tested against nine simulated situations; Codex-checked over three rounds; a personal path removed from the skill"
+    },
     {
       "time": "2026-12-08 03:32",
       "item": "Codex-workers: paper deep reads now split between two engines (user's choice): Gemini does the extraction and figure reading, Codex audits it (numbers, anchors, figure readings, derivations), so each paper is read by one model and checked by another; per-worker fallbacks when either engine is limited; Gemini's figure reading smoke-tested against an earlier Codex reading (identical values); rules Codex-checked until clean (four rounds). Also stopped the terminal windows flashing on the desktop (a CLI auto-updater and the scheduled tasks now run hidden)"
@@ -132,9 +136,7 @@
       "tag": "my data"
     }
   ],
-  "open": [
-    "phd-reader: how to merge the user's uncommitted skill edits with the new upstream patch (user)"
-  ],
-  "next": "Wait for the user's decision on the phd-reader merge; watch the first deep read under the Gemini-reads / Codex-checks split.",
-  "today": "Deep reads split: Gemini reads papers, Codex checks them. Desktop window flashes fixed."
+  "open": [],
+  "next": "Watch the first paper deep read under the new queue runner (Gemini reads, Codex checks).",
+  "today": "phd-reader merged with the queue patch; deep reads now run Gemini-reads / Codex-checks through the queue."
 }
