@@ -1,10 +1,18 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-05 22:32",
+  "updated": "2026-12-08 03:32",
   "status": "active",
-  "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. The conversion of the literature files to IEEE-style reports is complete.",
+  "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
   "done": [
+    {
+      "time": "2026-12-08 03:32",
+      "item": "Codex-workers: paper deep reads now split between two engines (user's choice): Gemini does the extraction and figure reading, Codex audits it (numbers, anchors, figure readings, derivations), so each paper is read by one model and checked by another; per-worker fallbacks when either engine is limited; Gemini's figure reading smoke-tested against an earlier Codex reading (identical values); rules Codex-checked until clean (four rounds). Also stopped the terminal windows flashing on the desktop (a CLI auto-updater and the scheduled tasks now run hidden)"
+    },
+    {
+      "time": "2026-12-06 21:17",
+      "item": "Literature: answered whether the gap between the p-electrode and the ridge or mesa edge changes series resistance and turn-on voltage in UV-C laser diodes and LEDs: four research loops, a deep read of the key laser-diode study, a page-cited IEEE-style topic review with its figures, a short brief and a new Obsidian mindmap; verdict: series resistance rises with the gap in the one direct study, turn-on voltage versus gap is unmeasured; locked on Literature Reading's Files page under 'Reports (IEEE)'; each part Codex-checked until it passed (three rounds)"
+    },
     {
       "time": "2026-12-05 22:32",
       "item": "Literature: the remaining files converted to IEEE style: four research-loop answers rewritten as page-cited topic reviews (pre-metal HCl/HF cleans, p-GaN Mg activation, etching of AlN/AlGaN/GaN, grating spectrometers for UV-C spectra; public), a new beginner's guide to UV-C LED development (replaces the old guide; locked), and two technical notes (series resistor in the high-voltage SMU path for TLMs; research directions from the LED test mask; locked); all on Literature Reading's Files page under 'Reports (IEEE)' or 'Guides and explainers'; each Codex-checked until it passed (two to four rounds); the population-inversion answer handed to the Laser Diode + LED session"
@@ -125,9 +133,8 @@
     }
   ],
   "open": [
-    "Codex-workers: decide how Gemini shares the checking work with Codex (user)",
     "phd-reader: how to merge the user's uncommitted skill edits with the new upstream patch (user)"
   ],
-  "next": "Wait for the user's decisions on the Gemini/Codex checking split and the phd-reader merge; the population-inversion conversion sits with the Laser Diode + LED session.",
-  "today": "All literature files now in IEEE style: six readings, four topic reviews, a beginner's guide and two technical notes, each Codex-checked."
+  "next": "Wait for the user's decision on the phd-reader merge; watch the first deep read under the Gemini-reads / Codex-checks split.",
+  "today": "Deep reads split: Gemini reads papers, Codex checks them. Desktop window flashes fixed."
 }
