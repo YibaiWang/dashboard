@@ -24,6 +24,7 @@ h1{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:
 .sub a{color:inherit}
 .top{border-bottom:2px solid var(--rule);padding-bottom:14px;margin-bottom:18px}
 .frame{width:100%;height:78vh;border:1px solid var(--line);border-radius:6px;background:#fff}
+.frame.grow{height:80vh;display:block}   /* resized to the report's own height once it reports it */
 body.pairmode .wrap{max-width:none}
 .split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
 .split .pane h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 6px;font-weight:600}
@@ -177,19 +178,58 @@ function renderCanvas(text) {
     s = 0.6; tx = 24 - (root.x - x0) * s; ty = r.height / 2 - (root.y - y0 + root.height / 2) * s; apply(); };
   start();
 }
+// Full-height reading: the report (still sandboxed, no same-origin access) posts the height of its own content and,
+// on a plain click of an in-page link, the target's offset; the page sizes the frame to fit, so there is one
+// scrollbar, the page's. Only numbers cross. If the height does not settle, is too large, or never arrives, the frame
+// stays (or goes back to) the normal scrolling box.
+const GROW = `<script>(function(){var last=-1,n=0;function h(){var b=document.body;if(!b)return;` +
+  `var bottom=0,k=b.children;for(var i=0;i<k.length;i++){var r=k[i].getBoundingClientRect();if(r.height||r.width)bottom=Math.max(bottom,r.bottom)}` +
+  `var cs=getComputedStyle(b),v=Math.ceil(bottom+scrollY+(parseFloat(cs.marginBottom)||0)+(parseFloat(cs.paddingBottom)||0));` +
+  `if(v!==last&&n<40){last=v;n++;parent.postMessage({dashH:v},"*")}}` +
+  `addEventListener("DOMContentLoaded",function(){h();if(window.ResizeObserver){var o=new ResizeObserver(h);o.observe(document.body);` +
+  `for(var i=0;i<document.body.children.length;i++)o.observe(document.body.children[i])}});addEventListener("load",h);setTimeout(h,800);` +
+  `document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!e.isTrusted)return;` +
+  `var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.hasAttribute("download")||(a.target&&a.target!=="_self"))return;` +
+  `var href=a.getAttribute("href");if(href.charAt(0)!=="#"||href.length<2)return;var id=href.slice(1),t=document.getElementById(id);` +
+  `if(!t){try{t=document.getElementById(decodeURIComponent(id))}catch(x){}}if(!t)t=document.querySelector("a[name=\\""+CSS.escape(id)+"\\"]");` +
+  `if(!t)return;e.preventDefault();parent.postMessage({dashY:Math.max(0,t.getBoundingClientRect().top+scrollY)},"*")})})()<\/script>`;
+const CAP = 200000;
+function growFrame(f) {
+  let pending = null, fits = 0, done = false;
+  const fallback = () => { done = true; f.classList.remove("grow"); f.style.height = ""; };
+  addEventListener("message", e => {
+    if (done || e.source !== f.contentWindow || !e.data || typeof e.data !== "object") return;
+    const {dashH, dashY} = e.data;
+    if (Number.isFinite(dashH)) {
+      if (dashH < 1 || dashH > CAP || ++fits > 8 && Math.abs(dashH - (parseFloat(f.style.height) || 0)) > 40) return fallback();
+      pending = dashH;
+      requestAnimationFrame(() => {   // at most one resize per frame
+        if (pending === null || done) return;
+        const px = Math.ceil(pending) + (f.offsetHeight - f.clientHeight);
+        if (Math.abs(px - f.offsetHeight) > 1) f.style.height = px + "px";
+        pending = null;
+      });
+    }
+    // a jump only right after a real click (activation reaches this page from the frame), and only inside the report
+    if (Number.isFinite(dashY) && dashY >= 0 && dashY < f.clientHeight && (!navigator.userActivation || navigator.userActivation.isActive))
+      scrollTo({top: f.getBoundingClientRect().top + scrollY + (f.offsetHeight - f.clientHeight) / 2 + dashY - 12});
+  });
+  f.addEventListener("load", () => setTimeout(() => { if (!fits) fallback(); }, 4000));   // no height arrived: keep the scrolling box
+  f.classList.add("grow");
+  return f;
+}
 // Reports need their own scripts (KaTeX) but get no same-origin access, no network calls and no form posts;
 // pictures only from inside the file. Links open in a new (still sandboxed) tab.
-function htmlFrame(buf, label) {
+function htmlFrame(buf, label, grow) {
   const f = document.createElement("iframe");
   const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; ` +
     `style-src 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src https://cdn.jsdelivr.net https://fonts.gstatic.com data:; ` +
     `img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">`;
-  let doc = new TextDecoder().decode(buf);
-  // The policy goes before ANY file-controlled markup (after a leading doctype only), so nothing in the file runs first.
-  const dt = doc.match(/^\uFEFF?\s*<!doctype[^>]*>/i);
-  doc = dt ? dt[0] + CSP + doc.slice(dt[0].length) : CSP + doc;
+  // A head of our own comes first, so the policy (and the measuring script) apply before ANY file-controlled markup,
+  // whatever the file starts with; the file's own doctype/html/head tags after it are merged by the parser.
+  const doc = `<!doctype html><html><head><meta charset="utf-8">${CSP}${grow ? GROW : ""}</head>` + new TextDecoder().decode(buf);
   f.className = "frame"; f.title = label || title; f.setAttribute("sandbox", "allow-scripts allow-popups"); f.setAttribute("referrerpolicy", "no-referrer");
-  f.srcdoc = doc; return f;
+  f.srcdoc = doc; return grow ? growFrame(f) : f;
 }
 function show(buf) {
   if (kind === "tool") {
@@ -199,7 +239,7 @@ function show(buf) {
     out.innerHTML = `<p><a class="openbtn" href="${url}">Open ${esc(title)}</a></p><p class="sub">Unlocked. The analyzer opens in this tab as a full page; use Back to return here.</p>`;
     return;
   }
-  if (kind === "html") out.replaceChildren(htmlFrame(buf));
+  if (kind === "html") out.replaceChildren(htmlFrame(buf, title, true));
   else if (kind === "pdf" || kind === "image") {
     const url = URL.createObjectURL(new Blob([buf], {type: MIME[ext] || "application/octet-stream"}));
     if (kind === "pdf") out.innerHTML = `<iframe class="frame" title="${esc(title)}" src="${url}"></iframe>`;

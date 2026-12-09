@@ -1,7 +1,13 @@
 {
- "built": "2026-12-09 14:57",
+ "built": "2026-12-09 15:21",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-09 15:21",
+   "session": "Project Manager",
+   "item": "Reader: an unlocked report now reads as part of the page at its full height, with one scrollbar instead of a box inside the page; in-page links jump to their section; side-by-side reading unchanged. The report stays sandboxed, and its security policy is now always placed first. Reviewed by Codex (five fixes applied) and checked by Claude; the Gemini review was skipped this week per the user",
+   "color": "orange"
+  },
   {
    "time": "2026-12-09 14:58",
    "session": "Literature Reading",
@@ -354,12 +360,6 @@
    "time": "2026-12-04 01:25",
    "session": "Project Manager",
    "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked",
-   "color": "orange"
-  },
-  {
-   "time": "2026-12-04 01:13",
-   "session": "Project Manager",
-   "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked",
    "color": "orange"
   }
  ],
@@ -1140,10 +1140,14 @@
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-08 13:22",
+   "updated": "2026-12-09 15:21",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
    "done": [
+    {
+     "time": "2026-12-09 15:21",
+     "item": "Reader: an unlocked report now reads as part of the page at its full height, with one scrollbar instead of a box inside the page; in-page links jump to their section; side-by-side reading unchanged. The report stays sandboxed, and its security policy is now always placed first. Reviewed by Codex (five fixes applied) and checked by Claude; the Gemini review was skipped this week per the user"
+    },
     {
      "time": "2026-12-08 13:22",
      "item": "Rules: the separate paper-reading rule was folded into the research rule (legal copies, IEEE-style report plus brief, chat compacted after each review) and the review rule (a deliverable that passed the full review is published without waiting for approval, within the other rules). Five rules now. Light review by Codex: seven wording fixes applied"
@@ -1302,7 +1306,7 @@
     }
    ],
    "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
-   "today": "Briefs and reports read side by side; the board gives Literature Reading a full-width row.",
+   "today": "Unlocked reports now read at full height inside the page.",
    "color": "orange",
    "files": []
   },
