@@ -1,7 +1,13 @@
 {
- "built": "2026-12-08 13:30",
+ "built": "2026-12-09 14:57",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-09 14:58",
+   "session": "Literature Reading",
+   "item": "Research loop on whether the high-temperature n-contact anneal degrades the later p-contact on p-GaN (four loops: what the anneal does to the materials, device consequences, process order and mitigation, how to separate the damage): IEEE-style review with paper figures, a short brief, and an inference section for our V/Al/Ni/Au 800 C, 60 s anneal. Also two re-check addenda: the HF/BOE dip before V-based n-contacts on high-Al n-AlGaN (earlier conclusion holds; one source downgraded to unverified), and p-GaN on a graded (DPD) p-AlGaN layer (helps the vertical hole path; no evidence it lowers contact resistivity or relieves stress). Loop notes Codex-verified; the documents got one Codex review (69 findings, 68 applied, 1 rejected after checking the source) plus a Claude check; Gemini skipped this week per the user.",
+   "color": "yellow"
+  },
   {
    "time": "2026-12-08 13:30",
    "session": "Writing",
@@ -355,261 +361,20 @@
    "session": "Project Manager",
    "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked",
    "color": "orange"
-  },
-  {
-   "time": "2026-12-04 01:09",
-   "session": "Literature Reading",
-   "item": "Research loop (a-d) on HCl / HF surface cleans before ohmic metal on GaN / AlGaN, with four phd-reader deep reads (King 1998, Dill 2025, Majchrzak 2019, Hamdaoui 2024): Codex-verified answer page, new mind map, and a conclusion on whether an HF dip is needed",
-   "color": "yellow"
   }
  ],
  "sessions": [
   {
-   "session": "Writing",
-   "project": "Emails, daily updates and small analyzer requests",
-   "updated": "2026-12-08 13:30",
-   "status": "active",
-   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
-   "done": [
-    {
-     "time": "2026-12-08 13:30",
-     "item": "Draft asking cleanroom staff about access to a wet bench after training (unsent)"
-    },
-    {
-     "time": "2026-12-08 03:08",
-     "item": "Personal admin email draft, unsent"
-    },
-    {
-     "time": "2026-12-08 02:59",
-     "item": "Daily update for 12/04–12/07 with two planning questions, saved as an unsent reply draft"
-    },
-    {
-     "time": "2026-12-04 16:48",
-     "item": "Draft asking a lab mate to shift a Saturday tool reservation (unsent draft)"
-    },
-    {
-     "time": "2026-12-04 00:55",
-     "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
-    },
-    {
-     "time": "2026-12-04 00:40",
-     "item": "Daily update for 12/03 added to the same unsent reply draft"
-    },
-    {
-     "time": "2026-12-03 09:09",
-     "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
-    },
-    {
-     "time": "2026-12-02 15:11",
-     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
-    },
-    {
-     "time": "2026-12-02 13:59",
-     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
-    },
-    {
-     "time": "2026-12-02 13:20",
-     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
-    },
-    {
-     "time": "2026-12-02 12:50",
-     "item": "Draft asking facility staff to transfer a laser-writer booking"
-    },
-    {
-     "time": "2026-12-02 00:20",
-     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
-    },
-    {
-     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
-     "time": "2026-12-01"
-    },
-    {
-     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
-     "time": "2026-12-01"
-    }
-   ],
-   "findings": [],
-   "open": [],
-   "next": "Draft the next daily update or email when asked.",
-   "color": "cyan",
-   "files": []
-  },
-  {
-   "session": "Project Manager",
-   "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-08 13:22",
-   "status": "active",
-   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
-   "done": [
-    {
-     "time": "2026-12-08 13:22",
-     "item": "Rules: the separate paper-reading rule was folded into the research rule (legal copies, IEEE-style report plus brief, chat compacted after each review) and the review rule (a deliverable that passed the full review is published without waiting for approval, within the other rules). Five rules now. Light review by Codex: seven wording fixes applied"
-    },
-    {
-     "time": "2026-12-08 13:09",
-     "item": "Rules: the review rule now works in three tiers set by the user. Full (reports, briefs, research answers, mindmaps, public or scheduled code): Codex and Gemini review the same draft independently and in parallel, Claude merges their findings and does the final check. Light (small page or config tweaks): one Codex review plus Claude's check. None for chat answers and routine pushes"
-    },
-    {
-     "time": "2026-12-08 13:01",
-     "item": "Board layout: the Literature Reading card is set apart on its own full-width row at the top (its long file list flows in three columns); the other six session cards sit in two rows of three. Reviewed by Codex; the Gemini review was skipped with the user's approval because Gemini's weekly budget is used up until 12-12"
-    },
-    {
-     "time": "2026-12-08 12:45",
-     "item": "Files page and board: each literature brief now sits beside its full report (one row per pair with Brief and Read side by side links); the reader opens both in two panes, brief left and report right, unlocked with one passphrase. Pairs are found automatically when a brief and its report come from the same folder and category. Reviewed once by Codex (six fixes applied, incl. a stricter security policy for report pages) and once by Gemini (no issues)"
-    },
-    {
-     "time": "2026-12-08 12:30",
-     "item": "Daily outputs: the night diary now waits for the cloud drive to mount and delivers any TL;DR it missed; the queued daily question batches and diary days were published"
-    },
-    {
-     "time": "2026-12-08 04:03",
-     "item": "phd-reader: the user's local skill edits committed and merged with the upstream patch that runs paper workers through the budget-aware queue; the queue runner now follows the user's lanes (Gemini reads, Codex checks), sends the audit to Claude whenever Codex cannot run it, and was tested against nine simulated situations; Codex-checked over three rounds; a personal path removed from the skill"
-    },
-    {
-     "time": "2026-12-08 03:32",
-     "item": "Codex-workers: paper deep reads now split between two engines (user's choice): Gemini does the extraction and figure reading, Codex audits it (numbers, anchors, figure readings, derivations), so each paper is read by one model and checked by another; per-worker fallbacks when either engine is limited; Gemini's figure reading smoke-tested against an earlier Codex reading (identical values); rules Codex-checked until clean (four rounds). Also stopped the terminal windows flashing on the desktop (a CLI auto-updater and the scheduled tasks now run hidden)"
-    },
-    {
-     "time": "2026-12-06 21:17",
-     "item": "Literature: answered whether the gap between the p-electrode and the ridge or mesa edge changes series resistance and turn-on voltage in UV-C laser diodes and LEDs: four research loops, a deep read of the key laser-diode study, a page-cited IEEE-style topic review with its figures, a short brief and a new Obsidian mindmap; verdict: series resistance rises with the gap in the one direct study, turn-on voltage versus gap is unmeasured; locked on Literature Reading's Files page under 'Reports (IEEE)'; each part Codex-checked until it passed (three rounds)"
-    },
-    {
-     "time": "2026-12-05 22:32",
-     "item": "Literature: the remaining files converted to IEEE style: four research-loop answers rewritten as page-cited topic reviews (pre-metal HCl/HF cleans, p-GaN Mg activation, etching of AlN/AlGaN/GaN, grating spectrometers for UV-C spectra; public), a new beginner's guide to UV-C LED development (replaces the old guide; locked), and two technical notes (series resistor in the high-voltage SMU path for TLMs; research directions from the LED test mask; locked); all on Literature Reading's Files page under 'Reports (IEEE)' or 'Guides and explainers'; each Codex-checked until it passed (two to four rounds); the population-inversion answer handed to the Laser Diode + LED session"
-    },
-    {
-     "time": "2026-12-05 21:26",
-     "item": "Literature: five more single-paper readings rewritten as IEEE-style critical reviews (two-step plasma etch for UV-C n-contacts, ICP etching of Al-rich AlGaN, dry + TMAH sidewalls, current crowding in mesa LEDs, deep-UV laser facet mirror loss): research flow, demonstrated-vs-inferred tables, figure-text checks, page-cited; locked on Literature Reading's Files page under 'Reports (IEEE)'; each Codex-checked until it passed (three to four rounds); a typesetting slip in the earlier UV-C laser reading fixed"
-    },
-    {
-     "time": "2026-12-05 15:47",
-     "item": "Literature: IEEE-style critical reading of the first UV-C laser diode paper (Zhang et al. 2019): research flow, demonstrated-vs-inferred claims, comparison with later UV-B/UV-C lasers; 10 references, page-cited; locked on Literature Reading's Files page under 'Reports (IEEE)'; Codex-checked over three rounds"
-    },
-    {
-     "time": "2026-12-05 14:01",
-     "item": "Literature: installed PaperQA2 (local index of 60 papers) and wrote an IEEE-style review of UV-C LED development (simulation, epi, growth, fabrication, measurement, analysis; 26 references with page-level citations); public on Literature Reading's Files page under 'Reports (IEEE)'; checked by Codex over five rounds"
-    },
-    {
-     "time": "2026-12-05 11:35",
-     "item": "Dashboard moved to its new address yibaiwang.github.io/dashboard (repository renamed at the user's request; the old address no longer works)"
-    },
-    {
-     "time": "2026-12-04 16:52",
-     "item": "Dashboard: diary and weekly file lists now run newest date first (by the date in the file name), so regenerated days no longer jump to the top"
-    },
-    {
-     "time": "2026-12-04 16:10",
-     "item": "Dashboard: the PhD diary card follows the new daily-summary format (findings and themes per day, counts only, read with a proper HTML parser; older pages still counted), at the diary session's request; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 16:06",
-     "item": "Dashboard: the four lab analyzers (LED, TLM, TLM batch, laser-diode IV) are on the Laser Diode + LED card, locked; after the passphrase each opens as a full working page (folder picking, saved settings, downloads); refreshed from the deployed copies on every build; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 16:01",
-     "item": "Dashboard: file publishing now re-checks each published copy against its own record, so a rebuild in a fresh copy can no longer keep an outdated locked file (found while checking Mask Design's new laser-diode spec, which is live and correct); Codex-checked"
-    },
-    {
-     "time": "2026-12-04 13:44",
-     "item": "Dashboard: the PhD diary task now shows the daily research TL;DR (research questions and themes per day, counts only) and its locked TL;DR pages; the old question logs are off the page, at the diary session's request; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 13:30",
-     "item": "Dashboard: the five Literature Reading mindmaps are now locked (encrypted, open with the user's passphrase); research answers stay public"
-    },
-    {
-     "time": "2026-12-04 13:17",
-     "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice"
-    },
-    {
-     "time": "2026-12-04 12:57",
-     "item": "Timed tasks tab now shows each task's last run (ok / failed / not run yet) and its latest output: prompts logged per day over the last week, the weekly report's theme and question counts, and the day's top questions; only counts and already-public questions are shown; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 01:49",
-     "item": "Dashboard: tab bar and heading now sit at exactly the same height on every page (the board's own card-menu styling was pushing them down); twelve more styles (Paper notebook, E-ink, Nordic minimal, Risograph print, Memphis, Magazine cover, Oscilloscope, Lab notebook, Data terminal, Neumorphic, Pastel cards, Aurora), eighteen in all, each in light and dark; checked by screenshots (Codex unavailable, skipped at the user's request)"
-    },
-    {
-     "time": "2026-12-04 01:41",
-     "item": "Dashboard: Blueprint style removed at the user's request (six styles left; a saved Blueprint choice falls back to the default Board look)"
-    },
-    {
-     "time": "2026-12-04 01:38",
-     "item": "Dashboard: one tab bar and Display menu on every page (board, learning map, today's questions), so the chosen style, width and tabs stay the same when switching pages; three more styles (Blueprint, Journal, Glass), seven in all; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 01:25",
-     "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 01:13",
-     "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
-    },
-    {
-     "time": "2026-12-04 00:59",
-     "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
-    },
-    {
-     "time": "2026-12-02 15:28",
-     "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
-    },
-    {
-     "time": "2026-12-02 14:09",
-     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
-    },
-    {
-     "time": "2026-12-02 13:57",
-     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
-    },
-    {
-     "time": "2026-12-02",
-     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
-    },
-    {
-     "time": "2026-12-02 13:04",
-     "item": "Dashboard made public on GitHub Pages and checked live"
-    },
-    {
-     "time": "2026-12-02 12:34",
-     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
-    },
-    {
-     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
-     "time": "2026-11-21"
-    },
-    {
-     "item": "Workspace rule added: git and GitHub writes only through the Github Manager session",
-     "time": "2026-11-21"
-    }
-   ],
-   "findings": [
-    {
-     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
-     "tag": "my data"
-    }
-   ],
-   "open": [
-    {
-     "text": "The weekly research report for the week of 11-30 was not produced (Sunday run failed); not rerun by the user's choice, next report Sunday 12-13",
-     "waits": "session"
-    }
-   ],
-   "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
-   "today": "Briefs and reports read side by side; the board gives Literature Reading a full-width row.",
-   "color": "orange",
-   "files": []
-  },
-  {
    "session": "Literature Reading",
    "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-   "updated": "2026-12-08 12:27",
-   "status": "waiting-on-user",
-   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Latest: the V-based n-contact review was rewritten in depth. Four layers do four jobs: V gives a lower barrier than Ti because it nitridizes less, Al pulls N from the AlGaN to form a thin AlN layer and a donor-rich interface, Ni is meant to keep Au and Al apart but is consumed into Ni-Al near 800-850 C, and Au stops oxidation and lowers sheet resistance. Near x = 0.7 an ohmic contact around 1e-4 ohm cm2 has precedents, but only with heavy doping (about 1e19 cm-3 or more) and a clean, low-damage surface; no source derives the V/Al thickness ratio from theory.",
+   "updated": "2026-12-09 14:58",
+   "status": "active",
+   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Latest: in the one controlled UV-C experiment, an uncapped 800 C, 30 s n-contact anneal raised the later p-contact resistivity about 22-fold while the p-side sheet resistance barely moved, and a removable SiO2 cap over the p-side during the anneal prevented most of the rise; tested bulk p-GaN survived 600-900 C anneals, but several p-metal stacks react with GaN from about 500 C, so the p-metal should go on after the n-anneal. Re-checks: no reviewed source shows that an HF dip before metal helps n-contacts on high-Al AlGaN; a graded p-AlGaN layer helps vertical hole transport but has not been shown to lower contact resistivity or relieve stress.",
    "done": [
+    {
+     "time": "2026-12-09 14:58",
+     "item": "Research loop on whether the high-temperature n-contact anneal degrades the later p-contact on p-GaN (four loops: what the anneal does to the materials, device consequences, process order and mitigation, how to separate the damage): IEEE-style review with paper figures, a short brief, and an inference section for our V/Al/Ni/Au 800 C, 60 s anneal. Also two re-check addenda: the HF/BOE dip before V-based n-contacts on high-Al n-AlGaN (earlier conclusion holds; one source downgraded to unverified), and p-GaN on a graded (DPD) p-AlGaN layer (helps the vertical hole path; no evidence it lowers contact resistivity or relieves stress). Loop notes Codex-verified; the documents got one Codex review (69 findings, 68 applied, 1 rejected after checking the source) plus a Claude check; Gemini skipped this week per the user."
+    },
     {
      "time": "2026-12-08 12:27",
      "item": "13 per-paper V-contact readings, review rule applied this time: 5 drafted by Gemini (Haidet, Wang and Kim, Yan, Nasir, Moustakas) were reviewed independently by Codex and by Claude; 8 drafted by Codex (Sulmoni, Kao, Sarkar, Pookpanratana x2, Ma, Wang, Cho) were reviewed independently by Claude only (Codex's check of its own drafts does not count) and still need a Gemini review after its budget resets. All 13 pass after 17 small fixes; two errors in the papers themselves (an impossible analysing crystal, a figure-table mismatch) were added to the critiques. From the next budget reset the rule is: Claude drafts, then Codex reviews once and Gemini reviews once, independently."
@@ -672,6 +437,18 @@
     }
    ],
    "findings": [
+    {
+     "text": "Huang et al. 2025 (arXiv): an uncapped 800 C, 30 s N2 n-anneal raised the apparent p-contact resistivity at 1 mA from 4.4e-5 to 9.7e-4 Ohm cm2 with nearly flat p-side sheet resistance; a 50 nm SiO2 cap kept it at 6.8e-5",
+     "tag": "sourced"
+    },
+    {
+     "text": "Constant-resistance estimates explain only about 0.4-0.8 V of the 3.8 V gap between the selected capped and uncapped LEDs; a bias-dependent drop at the non-linear contact may contribute",
+     "tag": "derived here"
+    },
+    {
+     "text": "Sandia DPD TLM comparison: lower sheet resistance but 20x higher contact resistivity than the non-graded reference, with different Mg levels and contact layers, so it does not isolate grading",
+     "tag": "sourced"
+    },
     {
      "text": "Nanopipe leakage in a 270 nm LED: about 1100 vs 10 nanopipes per device gave an effective turn-on of 2 V vs 3.25 V; conductive AFM shows rectifying nanopipes under p-GaN (Moseley, Sandia)",
      "tag": "sourced"
@@ -747,18 +524,58 @@
    ],
    "open": [
     {
-     "text": "13 per-paper V-contact readings await the user's approval",
+     "text": "Mask Design questions still need the user's answers",
      "waits": "session"
     },
     {
-     "text": "Mask Design questions still need the user's answers",
+     "text": "8 Codex-drafted V-contact readings still need a Gemini review after the budget resets",
      "waits": "session"
     }
    ],
-   "next": "Morning deep reads of papers the user sends (Gemini weekly budget nearly used, so Codex reads and checks).",
-   "today": "V-based n-contact research loop finished (IEEE answer, mindmap, four draft deep reads, all Codex-checked); Weisbuch review report passed verification and awaits approval.",
+   "next": "Optional same-wafer test suggested by the review (no n-anneal / bare / SiO2-capped p-surface, p-side TLM plus Hall) if the user wants a process plan; otherwise papers the user sends.",
+   "today": "n-anneal vs p-contact review, brief and two re-check addenda finished and Codex-reviewed.",
    "color": "yellow",
    "files": [
+    {
+     "title": "Brief: n-contact anneal vs p-contact in AlGaN UV-C emitters",
+     "href": "files/literature-reading/brief-n-contact-anneal-vs-p-contact-in-algan-uv-c-emitters-4c1ae8.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-09 14:57",
+     "size": 661177,
+     "group": "Reports (IEEE)",
+     "pair": "8ae9b54ccf",
+     "role": "brief"
+    },
+    {
+     "title": "Report (IEEE): how the high-temperature n-contact anneal degrades the p-contact in AlGaN UV-C emitters (topic review)",
+     "href": "files/literature-reading/report-ieee-how-the-high-temperature-n-contact-anneal-degrad-b95d8b.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-09 14:56",
+     "size": 1218913,
+     "group": "Reports (IEEE)",
+     "pair": "8ae9b54ccf",
+     "role": "report"
+    },
+    {
+     "title": "Re-check: HF/BOE dip before V-based n-contacts on high-Al n-AlGaN (addendum)",
+     "href": "files/literature-reading/re-check-hf-boe-dip-before-v-based-n-contacts-on-high-al-n-a-7f0711.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-09 14:56",
+     "size": 22764,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Re-check: p-GaN contact layer on DPD / graded p-AlGaN, contact resistivity and stress (addendum)",
+     "href": "files/literature-reading/re-check-p-gan-contact-layer-on-dpd-graded-p-algan-contact-r-166cad.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-09 14:56",
+     "size": 24271,
+     "group": "Reports (IEEE)"
+    },
     {
      "title": "Report (IEEE, draft): critical reading of multi-step anneal of Ti/Al/Ni/Au (Yan et al., 2012)",
      "href": "files/literature-reading/report-ieee-draft-critical-reading-of-multi-step-anneal-of-t-4d96e2.html.enc",
@@ -1249,6 +1066,245 @@
      "group": "Reading reports (locked: contain paper figures)"
     }
    ]
+  },
+  {
+   "session": "Writing",
+   "project": "Emails, daily updates and small analyzer requests",
+   "updated": "2026-12-08 13:30",
+   "status": "active",
+   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
+   "done": [
+    {
+     "time": "2026-12-08 13:30",
+     "item": "Draft asking cleanroom staff about access to a wet bench after training (unsent)"
+    },
+    {
+     "time": "2026-12-08 03:08",
+     "item": "Personal admin email draft, unsent"
+    },
+    {
+     "time": "2026-12-08 02:59",
+     "item": "Daily update for 12/04–12/07 with two planning questions, saved as an unsent reply draft"
+    },
+    {
+     "time": "2026-12-04 16:48",
+     "item": "Draft asking a lab mate to shift a Saturday tool reservation (unsent draft)"
+    },
+    {
+     "time": "2026-12-04 00:55",
+     "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
+    },
+    {
+     "time": "2026-12-04 00:40",
+     "item": "Daily update for 12/03 added to the same unsent reply draft"
+    },
+    {
+     "time": "2026-12-03 09:09",
+     "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
+    },
+    {
+     "time": "2026-12-02 15:11",
+     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
+    },
+    {
+     "time": "2026-12-02 13:59",
+     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
+    },
+    {
+     "time": "2026-12-02 13:20",
+     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
+    },
+    {
+     "time": "2026-12-02 12:50",
+     "item": "Draft asking facility staff to transfer a laser-writer booking"
+    },
+    {
+     "time": "2026-12-02 00:20",
+     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
+    },
+    {
+     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
+     "time": "2026-12-01"
+    },
+    {
+     "item": "Mail client set up for drafting: old university account removed, current accounts in one profile",
+     "time": "2026-12-01"
+    }
+   ],
+   "findings": [],
+   "open": [],
+   "next": "Draft the next daily update or email when asked.",
+   "color": "cyan",
+   "files": []
+  },
+  {
+   "session": "Project Manager",
+   "project": "Workspace management and the Codex-workers kit",
+   "updated": "2026-12-08 13:22",
+   "status": "active",
+   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
+   "done": [
+    {
+     "time": "2026-12-08 13:22",
+     "item": "Rules: the separate paper-reading rule was folded into the research rule (legal copies, IEEE-style report plus brief, chat compacted after each review) and the review rule (a deliverable that passed the full review is published without waiting for approval, within the other rules). Five rules now. Light review by Codex: seven wording fixes applied"
+    },
+    {
+     "time": "2026-12-08 13:09",
+     "item": "Rules: the review rule now works in three tiers set by the user. Full (reports, briefs, research answers, mindmaps, public or scheduled code): Codex and Gemini review the same draft independently and in parallel, Claude merges their findings and does the final check. Light (small page or config tweaks): one Codex review plus Claude's check. None for chat answers and routine pushes"
+    },
+    {
+     "time": "2026-12-08 13:01",
+     "item": "Board layout: the Literature Reading card is set apart on its own full-width row at the top (its long file list flows in three columns); the other six session cards sit in two rows of three. Reviewed by Codex; the Gemini review was skipped with the user's approval because Gemini's weekly budget is used up until 12-12"
+    },
+    {
+     "time": "2026-12-08 12:45",
+     "item": "Files page and board: each literature brief now sits beside its full report (one row per pair with Brief and Read side by side links); the reader opens both in two panes, brief left and report right, unlocked with one passphrase. Pairs are found automatically when a brief and its report come from the same folder and category. Reviewed once by Codex (six fixes applied, incl. a stricter security policy for report pages) and once by Gemini (no issues)"
+    },
+    {
+     "time": "2026-12-08 12:30",
+     "item": "Daily outputs: the night diary now waits for the cloud drive to mount and delivers any TL;DR it missed; the queued daily question batches and diary days were published"
+    },
+    {
+     "time": "2026-12-08 04:03",
+     "item": "phd-reader: the user's local skill edits committed and merged with the upstream patch that runs paper workers through the budget-aware queue; the queue runner now follows the user's lanes (Gemini reads, Codex checks), sends the audit to Claude whenever Codex cannot run it, and was tested against nine simulated situations; Codex-checked over three rounds; a personal path removed from the skill"
+    },
+    {
+     "time": "2026-12-08 03:32",
+     "item": "Codex-workers: paper deep reads now split between two engines (user's choice): Gemini does the extraction and figure reading, Codex audits it (numbers, anchors, figure readings, derivations), so each paper is read by one model and checked by another; per-worker fallbacks when either engine is limited; Gemini's figure reading smoke-tested against an earlier Codex reading (identical values); rules Codex-checked until clean (four rounds). Also stopped the terminal windows flashing on the desktop (a CLI auto-updater and the scheduled tasks now run hidden)"
+    },
+    {
+     "time": "2026-12-06 21:17",
+     "item": "Literature: answered whether the gap between the p-electrode and the ridge or mesa edge changes series resistance and turn-on voltage in UV-C laser diodes and LEDs: four research loops, a deep read of the key laser-diode study, a page-cited IEEE-style topic review with its figures, a short brief and a new Obsidian mindmap; verdict: series resistance rises with the gap in the one direct study, turn-on voltage versus gap is unmeasured; locked on Literature Reading's Files page under 'Reports (IEEE)'; each part Codex-checked until it passed (three rounds)"
+    },
+    {
+     "time": "2026-12-05 22:32",
+     "item": "Literature: the remaining files converted to IEEE style: four research-loop answers rewritten as page-cited topic reviews (pre-metal HCl/HF cleans, p-GaN Mg activation, etching of AlN/AlGaN/GaN, grating spectrometers for UV-C spectra; public), a new beginner's guide to UV-C LED development (replaces the old guide; locked), and two technical notes (series resistor in the high-voltage SMU path for TLMs; research directions from the LED test mask; locked); all on Literature Reading's Files page under 'Reports (IEEE)' or 'Guides and explainers'; each Codex-checked until it passed (two to four rounds); the population-inversion answer handed to the Laser Diode + LED session"
+    },
+    {
+     "time": "2026-12-05 21:26",
+     "item": "Literature: five more single-paper readings rewritten as IEEE-style critical reviews (two-step plasma etch for UV-C n-contacts, ICP etching of Al-rich AlGaN, dry + TMAH sidewalls, current crowding in mesa LEDs, deep-UV laser facet mirror loss): research flow, demonstrated-vs-inferred tables, figure-text checks, page-cited; locked on Literature Reading's Files page under 'Reports (IEEE)'; each Codex-checked until it passed (three to four rounds); a typesetting slip in the earlier UV-C laser reading fixed"
+    },
+    {
+     "time": "2026-12-05 15:47",
+     "item": "Literature: IEEE-style critical reading of the first UV-C laser diode paper (Zhang et al. 2019): research flow, demonstrated-vs-inferred claims, comparison with later UV-B/UV-C lasers; 10 references, page-cited; locked on Literature Reading's Files page under 'Reports (IEEE)'; Codex-checked over three rounds"
+    },
+    {
+     "time": "2026-12-05 14:01",
+     "item": "Literature: installed PaperQA2 (local index of 60 papers) and wrote an IEEE-style review of UV-C LED development (simulation, epi, growth, fabrication, measurement, analysis; 26 references with page-level citations); public on Literature Reading's Files page under 'Reports (IEEE)'; checked by Codex over five rounds"
+    },
+    {
+     "time": "2026-12-05 11:35",
+     "item": "Dashboard moved to its new address yibaiwang.github.io/dashboard (repository renamed at the user's request; the old address no longer works)"
+    },
+    {
+     "time": "2026-12-04 16:52",
+     "item": "Dashboard: diary and weekly file lists now run newest date first (by the date in the file name), so regenerated days no longer jump to the top"
+    },
+    {
+     "time": "2026-12-04 16:10",
+     "item": "Dashboard: the PhD diary card follows the new daily-summary format (findings and themes per day, counts only, read with a proper HTML parser; older pages still counted), at the diary session's request; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 16:06",
+     "item": "Dashboard: the four lab analyzers (LED, TLM, TLM batch, laser-diode IV) are on the Laser Diode + LED card, locked; after the passphrase each opens as a full working page (folder picking, saved settings, downloads); refreshed from the deployed copies on every build; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 16:01",
+     "item": "Dashboard: file publishing now re-checks each published copy against its own record, so a rebuild in a fresh copy can no longer keep an outdated locked file (found while checking Mask Design's new laser-diode spec, which is live and correct); Codex-checked"
+    },
+    {
+     "time": "2026-12-04 13:44",
+     "item": "Dashboard: the PhD diary task now shows the daily research TL;DR (research questions and themes per day, counts only) and its locked TL;DR pages; the old question logs are off the page, at the diary session's request; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 13:30",
+     "item": "Dashboard: the five Literature Reading mindmaps are now locked (encrypted, open with the user's passphrase); research answers stay public"
+    },
+    {
+     "time": "2026-12-04 13:17",
+     "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice"
+    },
+    {
+     "time": "2026-12-04 12:57",
+     "item": "Timed tasks tab now shows each task's last run (ok / failed / not run yet) and its latest output: prompts logged per day over the last week, the weekly report's theme and question counts, and the day's top questions; only counts and already-public questions are shown; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:49",
+     "item": "Dashboard: tab bar and heading now sit at exactly the same height on every page (the board's own card-menu styling was pushing them down); twelve more styles (Paper notebook, E-ink, Nordic minimal, Risograph print, Memphis, Magazine cover, Oscilloscope, Lab notebook, Data terminal, Neumorphic, Pastel cards, Aurora), eighteen in all, each in light and dark; checked by screenshots (Codex unavailable, skipped at the user's request)"
+    },
+    {
+     "time": "2026-12-04 01:41",
+     "item": "Dashboard: Blueprint style removed at the user's request (six styles left; a saved Blueprint choice falls back to the default Board look)"
+    },
+    {
+     "time": "2026-12-04 01:38",
+     "item": "Dashboard: one tab bar and Display menu on every page (board, learning map, today's questions), so the chosen style, width and tabs stay the same when switching pages; three more styles (Blueprint, Journal, Glass), seven in all; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:25",
+     "item": "Dashboard: three new looks in Display > Style (Terminal, Swiss poster, Bento blocks), each in light and dark, drawn from terminal UIs, Swiss typographic style and neo-brutalist bento grids; plain local CSS, no outside libraries; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 01:13",
+     "item": "Dashboard redesign: Board, Rules and Timed tasks tabs; session colours as in Claude Code; Recent updates fills its panel; wider layout; Display menu (theme, width, density, accent, session colours, card order, updates shown). Rules compacted from 11 into 6 themed rules; mindmap and research-topic rules merged into one; Codex-checked"
+    },
+    {
+     "time": "2026-12-04 00:59",
+     "item": "Dashboard: added numbered 'Rules in force' (11 standing rules, in the order they were set) and 'Timed tasks' (daily diary, weekly research report, planned question batch) with live next-run times; Codex-checked"
+    },
+    {
+     "time": "2026-12-02 15:28",
+     "item": "Codex-workers kit: latest main merged into the Windows branch and its new core features (queue, budgets, handoff briefs, live logs, compute footer) ported to Windows; all core tests pass on Windows; Google/Kaggle lanes left as optional backlog"
+    },
+    {
+     "time": "2026-12-02 14:09",
+     "item": "Dashboard redesign: headline states what waits on you, open items charted by session and by who they wait on, a 'Waiting on you' to-do list beside the timestamped feed"
+    },
+    {
+     "time": "2026-12-02 13:57",
+     "item": "Dashboard now tracks time: each finished job is timestamped (CT), with a Recent updates feed; workspace rule added so every session updates it after each job"
+    },
+    {
+     "time": "2026-12-02",
+     "item": "Workspace moved back to the local disk after a short move to Google Drive (Codex can't work on Drive paths); work done in between copied back, config and rules reverted"
+    },
+    {
+     "time": "2026-12-02 13:04",
+     "item": "Dashboard made public on GitHub Pages and checked live"
+    },
+    {
+     "time": "2026-12-02 12:34",
+     "item": "Built this sessions dashboard; every session wrote its own conclusion; Codex privacy/accuracy check passed after fixes"
+    },
+    {
+     "item": "Windows port of the Codex-workers kit pushed to the windows branch; end-to-end test 15/15 with the GUI pane",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Headless Codex computer use on Windows working (approved-apps list fix)",
+     "time": "2026-11-21"
+    },
+    {
+     "item": "Workspace rule added: git and GitHub writes only through the Github Manager session",
+     "time": "2026-11-21"
+    }
+   ],
+   "findings": [
+    {
+     "text": "On Windows, headless Codex computer use reads its allowed-apps list from the computer-use config, not the app's always-allowed table",
+     "tag": "my data"
+    }
+   ],
+   "open": [
+    {
+     "text": "The weekly research report for the week of 11-30 was not produced (Sunday run failed); not rerun by the user's choice, next report Sunday 12-13",
+     "waits": "session"
+    }
+   ],
+   "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
+   "today": "Briefs and reports read side by side; the board gives Literature Reading a full-width row.",
+   "color": "orange",
+   "files": []
   },
   {
    "session": "Laser Diode + LED",
