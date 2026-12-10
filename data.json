@@ -1,7 +1,13 @@
 {
- "built": "2026-12-09 22:59",
+ "built": "2026-12-09 23:13",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-09 23:13",
+   "session": "Project Manager",
+   "item": "Nightly jobs repaired: the 12-09 question batch and the 12-08 diary had failed because of a wrong path introduced the day before, then because a sign-in reminder was treated as a crash. Both were rerun and published. The date bug behind the failed Sunday weekly report is fixed too; its first real run is Sunday 12-13",
+   "color": "orange"
+  },
   {
    "time": "2026-12-09 22:59",
    "session": "Laser Diode + LED",
@@ -355,12 +361,6 @@
    "session": "Mask Design",
    "item": "Round LEDs resized to the emission area of the 200 um square (same r2n, r2p) to compare round vs square current injection; square LEDs now carry only their side in the spec",
    "color": "blue"
-  },
-  {
-   "time": "2026-12-04 12:32",
-   "session": "Mask Design",
-   "item": "All laser diodes set to 10 um ridge with a 5 x 6 grid of n-metal and p-metal offsets (r2n x r2p) plus baseline repeats",
-   "color": "blue"
   }
  ],
  "sessions": [
@@ -636,10 +636,14 @@
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-09 15:21",
+   "updated": "2026-12-09 23:13",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
    "done": [
+    {
+     "time": "2026-12-09 23:13",
+     "item": "Nightly jobs repaired: the 12-09 question batch and the 12-08 diary had failed because of a wrong path introduced the day before, then because a sign-in reminder was treated as a crash. Both were rerun and published. The date bug behind the failed Sunday weekly report is fixed too; its first real run is Sunday 12-13"
+    },
     {
      "time": "2026-12-09 15:21",
      "item": "Reader: an unlocked report now reads as part of the page at its full height, with one scrollbar instead of a box inside the page; in-page links jump to their section; side-by-side reading unchanged. The report stays sandboxed, and its security policy is now always placed first. Reviewed by Codex (five fixes applied) and checked by Claude; the Gemini review was skipped this week per the user"
@@ -802,7 +806,7 @@
     }
    ],
    "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
-   "today": "Unlocked reports now read at full height inside the page.",
+   "today": "Nightly question batch and diary repaired and rerun; weekly report date bug fixed.",
    "color": "orange",
    "files": []
   },
@@ -1906,20 +1910,15 @@
    "status": "active",
    "what": "Unattended Claude run that writes a TL;DR of the previous day's research questions (non-research and gibberish dropped), Codex-checked, synced to Drive; catches up after sleep.",
    "output": "diary",
-   "next": "2026-12-09 02:00",
+   "next": "2026-12-10 02:00",
    "n": 1,
    "last": {
-    "time": "2026-12-08 02:00",
-    "state": "ok"
+    "time": "2026-12-09 02:00",
+    "state": "failed (code 1)"
    },
    "latest": {
-    "summary": "2026-12-07: 10 findings across 3 themes",
+    "summary": "2026-12-08: 12 findings across 3 themes",
     "days": [
-     {
-      "day": "2026-12-01",
-      "entries": 10,
-      "sessions": 4
-     },
      {
       "day": "2026-12-02",
       "entries": 12,
@@ -1949,10 +1948,24 @@
       "day": "2026-12-07",
       "entries": 10,
       "sessions": 3
+     },
+     {
+      "day": "2026-12-08",
+      "entries": 12,
+      "sessions": 3
      }
     ]
    },
    "files": [
+    {
+     "title": "Research TL;DR: tldr-2026-12-08",
+     "href": "files/task-diary/research-tl-dr-tldr-2026-12-08-b6d4a0.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-09 23:13",
+     "size": 8407,
+     "group": ""
+    },
     {
      "title": "Research TL;DR: tldr-2026-12-07",
      "href": "files/task-diary/research-tl-dr-tldr-2026-12-07-5f4f8b.html.enc",
@@ -2006,15 +2019,6 @@
      "updated": "2026-12-04 16:06",
      "size": 10266,
      "group": ""
-    },
-    {
-     "title": "Research TL;DR: tldr-2026-12-01",
-     "href": "files/task-diary/research-tl-dr-tldr-2026-12-01-fa7038.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 16:48",
-     "size": 8799,
-     "group": ""
     }
    ]
   },
@@ -2065,18 +2069,18 @@
    "status": "active",
    "what": "Unattended Claude run that writes the day's study questions across all sessions for the dashboard's questions page, checked against the public-page rules; catches up after sleep. Pushed on the next Github Manager pass.",
    "output": "questions",
-   "next": "2026-12-09 00:00",
+   "next": "2026-12-10 00:00",
    "n": 3,
    "last": {
-    "time": "2026-12-08 00:00",
-    "state": "ok"
+    "time": "2026-12-09 00:00",
+    "state": "failed (code 1)"
    },
    "latest": {
-    "summary": "2026-12-08: 7 ranked questions, 7 more",
+    "summary": "2026-12-09: 7 ranked questions, 8 more",
     "items": [
-     "On your own TLM data, what written criterion decides that an n-contact is ohmic and not Schottky: linear I-V through zero over what voltage range, symmetric in both directions, resistance independent of current, or a temperature dependence?",
-     "This week's plan is the refit of the long-pulse and DC runs: does the voltage at one fixed high current drift within a single long pulse, and how large a drift would mean the long-pulse fit is reading a heated junction rather than the series resistance?",
-     "If the n-contact is slightly Schottky, how does it show up in the LED's diode-equation fit: as extra series resistance, as a higher ideality factor, or as a voltage offset, and could it explain part of the voltage the published UV-C budgets leave unexplained?"
+     "One exposure time in the electroluminescence workbook does not fit the neighbouring measurements: can you settle the true value from the raw spectrum file or the run notes, and if not, should that point be left out of the relative-output comparison?",
+     "Before the new traveler is final: where does the p-metal go relative to the n-contact anneal, and will you include the split the review suggests (no n-anneal, bare p-surface, SiO2-capped p-surface) on pieces of one wafer?",
+     "Would shorter pulses on the old two-probe station tell you something the present set-up cannot: at what pulse width should the high-current I-V stop changing if self-heating is the cause?"
     ],
     "link": "questions.html"
    },

@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-09",
+  "covers": "2026-12-08",
+  "built": "2026-12-09 23:08",
+  "intro": "Yesterday's work was about contacts and process planning: how V-based n-contacts behave, how the n-anneal affects the p-contact, a dose test that points to poor mask contact, and the plan for the next campaign. Ranked: items waiting on you first, then the next lab decisions, then this week's learning topic.",
+  "questions": [
+    {
+      "id": "q01",
+      "rank": 1,
+      "type": "analysis",
+      "objective": "C4",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "One exposure time in the electroluminescence workbook does not fit the neighbouring measurements: can you settle the true value from the raw spectrum file or the run notes, and if not, should that point be left out of the relative-output comparison?",
+      "why": "It waits on you on the card, and comparing the light output of the devices is the next step after it.",
+      "followups": [
+        "Does the suspect spectrum line up with its neighbours in counts per second for one plausible exposure time, and is that enough evidence to correct the entry?",
+        "Is the detector response linear in exposure time over the range used, and does the background scale the same way?",
+        "Which conclusions (peak wavelength, FWHM, defect-to-main ratio) do not depend on the exposure time and can be read now?"
+      ]
+    },
+    {
+      "id": "q02",
+      "rank": 2,
+      "type": "decision",
+      "objective": "C1",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "Should the low-bias p-TLM sweeps (below about 1 V) be analysed for linearity, and what result would let you report a contact resistivity rather than only a rough bound on this leaky, non-ohmic wafer?",
+      "why": "The go-ahead is waiting on you, and it decides whether p-TLM can serve as the readout for the p-contact tests in this campaign.",
+      "followups": [
+        "Is the resistance between pads still increasing linearly with gap at low bias, or does it flatten as current returns through the leaky junction below?",
+        "Does the low-bias resistance stay above the noise and offset of the instrument and of the two-wire leads?"
+      ]
+    },
+    {
+      "id": "q03",
+      "rank": 3,
+      "type": "experiment",
+      "objective": "F4",
+      "sessions": [
+        "Literature Reading",
+        "Writing"
+      ],
+      "q": "Before the new traveler is final: where does the p-metal go relative to the n-contact anneal, and will you include the split the review suggests (no n-anneal, bare p-surface, SiO2-capped p-surface) on pieces of one wafer?",
+      "why": "The process plan is being finalized now; in the one controlled UV-C experiment the uncapped n-anneal raised the later p-contact resistivity strongly, while a removable cap prevented most of it.",
+      "followups": [
+        "Does depositing and removing the SiO2 cap change the p-surface by itself, and which extra control piece (cap on and off, no anneal) would show it?",
+        "If p-contact resistivity rises while p-side sheet resistance stays flat, does that point to surface damage rather than lost Mg activation, and would Hall on the same pieces confirm it?",
+        "Your anneal is longer than the one in Huang et al. (60 s against 30 s at 800 C): is a time split needed before their result is applied to your process?"
+      ]
+    },
+    {
+      "id": "q04",
+      "rank": 4,
+      "type": "experiment",
+      "objective": "F1",
+      "sessions": [
+        "Writing"
+      ],
+      "q": "In the contact-aligner dose test, shortening the exposure made no visible difference over the range tested: which single comparison at one fixed dose (edge bead removed against not removed) would show whether a gap between mask and resist, rather than dose, sets the printed result?",
+      "why": "The result suggests a contact problem; holding the dose fixed while only the mask contact changes would test that before more dose points are spent.",
+      "followups": [
+        "Do the printed features get worse from the centre towards the edge, or on one side, as a wedge-shaped gap would predict?",
+        "How thick is the resist at the edge compared with the centre, and what resolution would a gap of that size allow at the exposure wavelength?",
+        "Was the dose range wide enough to reach clear underexposure, so that 'no difference' really rules dose out?"
+      ]
+    },
+    {
+      "id": "q05",
+      "rank": 5,
+      "type": "experiment",
+      "objective": "F4",
+      "sessions": [
+        "Writing",
+        "Literature Reading"
+      ],
+      "q": "What must the RTA pre-run and the old-sample check show before device pieces are annealed: do earlier samples on different substrates, with otherwise matched process histories, show the same n-metal spreading, and, if temperature logs exist, does the new trace (ramp, overshoot, soak) match the runs that kept clean edges?",
+      "why": "The pre-run and the look at old samples are the next lab steps, and together they can show whether the spreading is new or was there before.",
+      "followups": [
+        "Which pair of earlier samples differs in the substrate only, and not also in stack, deposition run, anneal date or carrier?",
+        "Could pieces on different substrates reach different real temperatures at the same set point, and how could you check that?",
+        "How will spreading be measured the same way on every sample: for example pad-edge shift against the mask dimension, at a fixed magnification?"
+      ]
+    },
+    {
+      "id": "q06",
+      "rank": 6,
+      "type": "decision",
+      "objective": "C3",
+      "sessions": [
+        "Writing",
+        "Laser Diode + LED"
+      ],
+      "q": "Would shorter pulses on the old two-probe station tell you something the present set-up cannot: at what pulse width should the high-current I-V stop changing if self-heating is the cause?",
+      "why": "You proposed this measurement; it bears on the still unexplained long-pulse and CW fits, this week's plan, and next week's self-heating topic.",
+      "followups": [
+        "What are the shortest pulse and settling time at which cables and device capacitance still allow a flat voltage reading?",
+        "How will the extra lead and probe resistance of a two-probe set-up be measured, so that it is not mistaken for device series resistance?",
+        "Which one device, with an accepted fit window, would you measure on both stations first as the cross-check?"
+      ]
+    },
+    {
+      "id": "q07",
+      "rank": 7,
+      "type": "analysis",
+      "objective": "F4",
+      "sessions": [
+        "Literature Reading",
+        "Laser Diode + LED"
+      ],
+      "q": "Among the published V-based contacts near x = 0.7, which is the fair benchmark for your own n-TLM, matched as closely as possible in Al fraction, doping, anneal and the current density where resistivity is quoted, and what measured value would make you change the stack or the anneal?",
+      "why": "You asked whether a low, ohmic contact resistivity should be expected on your layer; a matched benchmark turns that expectation into a pass or fail test.",
+      "followups": [
+        "Is your own contact linear through zero, so that its resistivity does not depend on the operating point?",
+        "Cho et al. saw surface bumps near the anneal temperature with the lowest resistivity: if an annealed pad shows bumps, are they of similar sub-micron size or much larger, and does contact resistivity follow their size?"
+      ]
+    }
+  ],
+  "more": [
+    {
+      "id": "m01",
+      "type": "decision",
+      "objective": "R2",
+      "q": "New laser-diode fabrication round or more contact-aligner tests first: which open lithography or contact problem would spoil a new laser run if it were left unsolved?"
+    },
+    {
+      "id": "m02",
+      "type": "concept",
+      "objective": "F4",
+      "q": "After the anneal, does the barrier follow the work function of the first metal deposited, or the compound (nitride or aluminide) that ends up touching the AlGaN?"
+    },
+    {
+      "id": "m03",
+      "type": "concept",
+      "objective": "P1",
+      "q": "By the review's estimates, constant resistances explain only a small part of the voltage gap between the selected capped and uncapped LEDs of the n-anneal study: how would a non-linear p-contact add a bias-dependent voltage, and where in the I-V would it show?"
+    },
+    {
+      "id": "m04",
+      "type": "literature",
+      "objective": "P4",
+      "q": "The published TLM comparison of graded and non-graded p-AlGaN also changed the Mg level and the contact layer: which pair of samples would isolate the effect of grading on contact resistivity?"
+    },
+    {
+      "id": "m05",
+      "type": "experiment",
+      "objective": "C4",
+      "q": "For the optical set-up calibration, which reference (a lamp of known spectrum or a calibrated detector) is needed before relative output can become absolute power in the UV-C?"
+    },
+    {
+      "id": "m06",
+      "type": "concept",
+      "objective": "P3",
+      "q": "Can a short high-temperature n-anneal change Mg activation in p-GaN that was already activated, and does the anneal gas matter?"
+    },
+    {
+      "id": "m07",
+      "type": "literature",
+      "objective": "F4",
+      "q": "What do the V-contact readings say about hold time at the peak temperature: is there evidence that a longer soak helps resistivity or only worsens the surface?"
+    },
+    {
+      "id": "m08",
+      "type": "analysis",
+      "objective": "C5",
+      "q": "When devices are ranked by relative light output, how large is the scatter from probe placement and fibre alignment, judged by re-measuring one device several times?"
+    }
+  ]
+}
