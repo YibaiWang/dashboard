@@ -1,10 +1,42 @@
 {
   "session": "Laser Diode + LED",
   "project": "1116AL LED/LD series-R study",
-  "updated": "2026-12-05 23:06",
+  "updated": "2026-12-09 22:59",
   "status": "active",
-  "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis; all changes are tested headless and reviewed by Codex.",
+  "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis. A new EL analyzer redraws electroluminescence workbooks: spectra, peak wavelength, FWHM and relative output against current density. Changes are tested headless and reviewed.",
   "done": [
+    {
+      "time": "2026-12-09 22:59",
+      "item": "New EL spectra analyzer: reads the electroluminescence workbook directly and redraws spectra at each current density, peak wavelength, FWHM, relative output and defect-to-main ratio per device, with correctable exposure times, warnings about inconsistent entries, and CSV / slide export; reviewed by Codex + Claude"
+    },
+    {
+      "time": "2026-12-06 22:58",
+      "item": "LED analyzer: ring-offset plots zoom to the bulk of the data (outliers marked at the edge with their value), and a new equal-area figure compares round and square LEDs of the same area (Rs, Rlin, V at Jref); checked by Claude while Codex was at its limit"
+    },
+    {
+      "time": "2026-12-06 22:45",
+      "item": "LED analyzer: round LEDs with the same area as a square size now share its I-V slide row, and the ring-offset legend notes the equal area; reviewed by Codex"
+    },
+    {
+      "time": "2026-12-06 22:12",
+      "item": "LED analyzer: slide I-V figures keep their legend in a separate column beside the plots, so no curve is covered; reviewed by Codex"
+    },
+    {
+      "time": "2026-12-06 22:07",
+      "item": "LED analyzer: slide I-V figures now drawn in the page figure style (black and white with dash patterns in the IEEE style); reviewed by Codex"
+    },
+    {
+      "time": "2026-12-06 21:57",
+      "item": "LED analyzer: turn-on voltage now read at 25 A/cm2 by default (was 100), the level the earlier series-resistance study recommended; reviewed by Codex"
+    },
+    {
+      "time": "2026-12-06 19:13",
+      "item": "LED analyzer: slide export in the TLM deck format (summary table, I-V and semi-log by device size, ring-offset study) and clearer ring-offset plots (solid lines, one marker style per size set); tested on a full measurement folder and reviewed by Codex"
+    },
+    {
+      "time": "2026-12-06 18:31",
+      "item": "LED analyzer: the device name is now read only from the row-column id at the start of the file name, so notes glued after it (brackets, underscores, letters) are ignored; tested on 27 name patterns plus the existing folder-type tests, and reviewed by Codex"
+    },
     {
       "time": "2026-12-05 23:06",
       "item": "Population-inversion answer rewritten as an IEEE-style topic review (theory, epitaxy, growth, fabrication, measurement, analysis; 15 references cited to the page), checked by Codex in three rounds until it passed; added to the Files page (locked)"
@@ -121,6 +153,7 @@
     }
   ],
   "open": [
+    "Confirm one exposure time in the EL workbook that does not fit the neighbouring measurements (user)",
     "Approve or revise the four draft deep reads from the population-inversion loop (user)",
     "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison (data)",
     "Go-ahead to analyse the low-bias pTLM sweeps for linearity below about 1 V (user)",
@@ -130,5 +163,5 @@
     "Measure the new square-LED mask and load it with its spec into the LED analyzer (data)",
     "Allow the nightly question job to push its own batch, or keep pushes through Github Manager (user)"
   ],
-  "next": "Run the batch page on the full sample folder at the wanted currents and review the overview slides."
+  "next": "Confirm the doubtful exposure time, then compare the EL output of the devices."
 }
