@@ -1,7 +1,13 @@
 {
- "built": "2026-12-09 23:23",
+ "built": "2026-12-09 23:37",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-09 23:37",
+   "session": "Laser Diode + LED",
+   "item": "EL analyzer: peak wavelength printed on every main peak, the joining method and the use of each panel explained on the page, and wide 600 dpi figure downloads with full details",
+   "color": "green"
+  },
   {
    "time": "2026-12-09 23:23",
    "session": "Laser Diode + LED",
@@ -355,22 +361,20 @@
    "session": "Project Manager",
    "item": "Dashboard: the five Literature Reading mindmaps are now locked (encrypted, open with the user's passphrase); research answers stay public",
    "color": "orange"
-  },
-  {
-   "time": "2026-12-04 13:17",
-   "session": "Project Manager",
-   "item": "Dashboard: Today tab (every session's jobs and files from the last 24 hours) and a 'Last 24 h' TL;DR strip on each card; output files readable on the page: Literature Reading answers and mindmaps (public), mask preview (public), and locked reading reports, specs, diary days and weekly reports that open only with the user's passphrase (encrypted, decrypted in the browser); Codex-checked twice",
-   "color": "orange"
   }
  ],
  "sessions": [
   {
    "session": "Laser Diode + LED",
    "project": "1116AL LED/LD series-R study",
-   "updated": "2026-12-09 23:23",
+   "updated": "2026-12-09 23:37",
    "status": "active",
    "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis. A new EL analyzer redraws electroluminescence workbooks: spectra, peak wavelength, FWHM and relative output against current density. Changes are tested headless and reviewed.",
    "done": [
+    {
+     "time": "2026-12-09 23:37",
+     "item": "EL analyzer: peak wavelength printed on every main peak, the joining method and the use of each panel explained on the page, and wide 600 dpi figure downloads with full details"
+    },
     {
      "time": "2026-12-09 23:23",
      "item": "EL analyzer: shows the noise-subtracted spectrum centred at the main peak and a full spectrum joined with the shifted-centre defect scan; reviewed by Codex + Claude"
@@ -568,8 +572,8 @@
      "href": "files/ld-engineering/el-spectra-analyzer-08c1fc.tool.html.enc",
      "kind": "tool",
      "locked": true,
-     "updated": "2026-12-09 23:23",
-     "size": 433559,
+     "updated": "2026-12-09 23:37",
+     "size": 441480,
      "group": "Analyzers"
     },
     {
