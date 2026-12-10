@@ -1,10 +1,14 @@
 {
   "session": "Laser Diode + LED",
   "project": "1116AL LED/LD series-R study",
-  "updated": "2026-12-10 01:07",
+  "updated": "2026-12-10 01:23",
   "status": "active",
   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis. A new EL analyzer redraws electroluminescence workbooks: spectra, peak wavelength, FWHM and relative output against current density. Changes are tested headless and reviewed.",
   "done": [
+    {
+      "time": "2026-12-10 01:23",
+      "item": "EL analyzer: slide export with one figure and its reasoning per slide (contents choosable), comparison figure with tick boxes for batches and devices, and a shorter note on how the two scans are fitted and on the second-order peak at twice the main wavelength; reviewed by Codex"
+    },
     {
       "time": "2026-12-10 01:07",
       "item": "EL analyzer: every figure now writes out its own reasoning from the loaded values, all spectra panels are full size, and the recorded-tables figure is removed"
