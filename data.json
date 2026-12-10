@@ -1,7 +1,13 @@
 {
- "built": "2026-12-10 02:00",
+ "built": "2026-12-10 02:04",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-10 02:04",
+   "session": "Project Manager",
+   "item": "Nightly jobs confirmed working on schedule after the repair: the 12-10 question batch and the 12-09 diary TL;DR ran on time, passed their checks and were published",
+   "color": "orange"
+  },
   {
    "time": "2026-12-10 02:00",
    "session": "Literature Reading",
@@ -354,12 +360,6 @@
    "time": "2026-12-04 15:57",
    "session": "Literature Reading",
    "item": "Split the combined file: the HVSMU/TLM series-resistance explanation is now its own research answer, and the LED guide covers LED development only (both locked on the Files page)",
-   "color": "yellow"
-  },
-  {
-   "time": "2026-12-04 15:51",
-   "session": "Literature Reading",
-   "item": "Added a Files tab to the dashboard: one page listing every output file from all sessions and timed tasks, grouped by category with search and session/type/access filters (Codex-reviewed); the HVSMU/LED guide is published there as a locked file",
    "color": "yellow"
   }
  ],
@@ -1484,10 +1484,14 @@
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-09 23:13",
+   "updated": "2026-12-10 02:04",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
    "done": [
+    {
+     "time": "2026-12-10 02:04",
+     "item": "Nightly jobs confirmed working on schedule after the repair: the 12-10 question batch and the 12-09 diary TL;DR ran on time, passed their checks and were published"
+    },
     {
      "time": "2026-12-09 23:13",
      "item": "Nightly jobs repaired: the 12-09 question batch and the 12-08 diary had failed because of a wrong path introduced the day before, then because a sign-in reminder was treated as a crash. Both were rerun and published. The date bug behind the failed Sunday weekly report is fixed too; its first real run is Sunday 12-13"
@@ -1654,7 +1658,7 @@
     }
    ],
    "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
-   "today": "Nightly question batch and diary repaired and rerun; weekly report date bug fixed.",
+   "today": "Nightly question batch and diary both ran on schedule after the repair.",
    "color": "orange",
    "files": []
   },
@@ -1985,20 +1989,15 @@
    "status": "active",
    "what": "Unattended Claude run that writes a TL;DR of the previous day's research questions (non-research and gibberish dropped), Codex-checked, synced to Drive; catches up after sleep.",
    "output": "diary",
-   "next": "2026-12-10 02:00",
+   "next": "2026-12-11 02:00",
    "n": 1,
    "last": {
-    "time": "2026-12-09 02:00",
-    "state": "failed (code 1)"
+    "time": "2026-12-10 02:00",
+    "state": "ok"
    },
    "latest": {
-    "summary": "2026-12-08: 12 findings across 3 themes",
+    "summary": "2026-12-09: 15 findings across 3 themes",
     "days": [
-     {
-      "day": "2026-12-02",
-      "entries": 12,
-      "sessions": 3
-     },
      {
       "day": "2026-12-03",
       "entries": 8,
@@ -2028,10 +2027,24 @@
       "day": "2026-12-08",
       "entries": 12,
       "sessions": 3
+     },
+     {
+      "day": "2026-12-09",
+      "entries": 15,
+      "sessions": 3
      }
     ]
    },
    "files": [
+    {
+     "title": "Research TL;DR: tldr-2026-12-09",
+     "href": "files/task-diary/research-tl-dr-tldr-2026-12-09-b6cbdb.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-10 02:03",
+     "size": 10246,
+     "group": ""
+    },
     {
      "title": "Research TL;DR: tldr-2026-12-08",
      "href": "files/task-diary/research-tl-dr-tldr-2026-12-08-b6d4a0.html.enc",
@@ -2085,15 +2098,6 @@
      "updated": "2026-12-04 16:51",
      "size": 8802,
      "group": ""
-    },
-    {
-     "title": "Research TL;DR: tldr-2026-12-02",
-     "href": "files/task-diary/research-tl-dr-tldr-2026-12-02-96df36.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 16:06",
-     "size": 10266,
-     "group": ""
     }
    ]
   },
@@ -2144,18 +2148,18 @@
    "status": "active",
    "what": "Unattended Claude run that writes the day's study questions across all sessions for the dashboard's questions page, checked against the public-page rules; catches up after sleep. Pushed on the next Github Manager pass.",
    "output": "questions",
-   "next": "2026-12-10 00:00",
+   "next": "2026-12-11 00:00",
    "n": 3,
    "last": {
-    "time": "2026-12-09 00:00",
-    "state": "failed (code 1)"
+    "time": "2026-12-10 00:00",
+    "state": "ok"
    },
    "latest": {
-    "summary": "2026-12-09: 7 ranked questions, 8 more",
+    "summary": "2026-12-10: 7 ranked questions, 7 more",
     "items": [
-     "One exposure time in the electroluminescence workbook does not fit the neighbouring measurements: can you settle the true value from the raw spectrum file or the run notes, and if not, should that point be left out of the relative-output comparison?",
-     "Before the new traveler is final: where does the p-metal go relative to the n-contact anneal, and will you include the split the review suggests (no n-anneal, bare p-surface, SiO2-capped p-surface) on pieces of one wafer?",
-     "Would shorter pulses on the old two-probe station tell you something the present set-up cannot: at what pulse width should the high-current I-V stop changing if self-heating is the cause?"
+     "Which processing steps do the p-TLM pads and the LED p-contact share in this campaign, and does any difference between the two flows limit the use of the p-TLM contact resistivity for the LED?",
+     "What limits on temperature overshoot, time at peak and run-to-run repeatability should the RTA pre-run meet, and what must a test piece with n-metal look like afterwards, before you trust the recipe for device pieces?",
+     "How do the main peak and the long-wavelength band each scale with current density, and which trends would be consistent with defect states that saturate, or with electrons leaking past the wells?"
     ],
     "link": "questions.html"
    },

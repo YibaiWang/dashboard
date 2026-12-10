@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-10",
+  "covers": "2026-12-09",
+  "built": "2026-12-10 00:03",
+  "intro": "Yesterday was about electroluminescence spectra (joining the main-peak and defect scans), contact preparation and anneal damage, and the plan for this campaign. Ranked: items waiting on you first, then the next lab decisions, then the physics behind the new spectra.",
+  "questions": [
+    {
+      "id": "q01",
+      "rank": 1,
+      "type": "experiment",
+      "objective": "C4",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "The centre scan and the shifted defect scan of the same LED do not agree by one constant factor, and one exposure time is still unconfirmed: with exposure times written down and the fibre left fixed, how repeatable are alternating centre and defect scans on one device?",
+      "why": "The defect-to-main ratio at low current can depend on how the two scans are joined, and the exposure check is waiting on you.",
+      "followups": [
+        "If the repeated centre scans differ, what reference measurement would tell a drifting device from a change in light collection?",
+        "If they agree, what is left to explain the mismatch: the response at the two grating positions, the background, or an exposure entry?",
+        "Over which current range does the ratio stay the same, within its uncertainty, whichever way the scans are joined?"
+      ]
+    },
+    {
+      "id": "q02",
+      "rank": 2,
+      "type": "analysis",
+      "objective": "C5",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "If matched short-pulse, long-pulse and DC sweeps exist for one LED, can changing only the series resistance (ideality factor and saturation current held at the short-pulse values) explain all three curves over comparable fit windows, or does the junction part have to change too?",
+      "why": "The long-pulse and DC refit is in this week's learning plan and is waiting on you; a matched device would show whether one fit model holds across pulse conditions.",
+      "followups": [
+        "How stable are the residuals when the fit window moves, and what pattern would mean the model fails rather than the window?",
+        "Which repeat measurement would tell a warmer junction from a device that changed between runs?"
+      ]
+    },
+    {
+      "id": "q03",
+      "rank": 3,
+      "type": "analysis",
+      "objective": "C1",
+      "sessions": [
+        "Laser Diode + LED",
+        "Writing"
+      ],
+      "q": "Which processing steps do the p-TLM pads and the LED p-contact share in this campaign, and does any difference between the two flows limit the use of the p-TLM contact resistivity for the LED?",
+      "why": "It decides what the low-bias p-TLM analysis waiting for your go-ahead can be used for.",
+      "followups": [
+        "If a step differs, would it be expected to change the p-surface, the metal, or both?",
+        "If the low-bias sweeps are non-linear, could voltage at a matched current and gap be reported as a comparison instead?"
+      ]
+    },
+    {
+      "id": "q04",
+      "rank": 4,
+      "type": "decision",
+      "objective": "F4",
+      "sessions": [
+        "Writing",
+        "Literature Reading"
+      ],
+      "q": "What limits on temperature overshoot, time at peak and run-to-run repeatability should the RTA pre-run meet, and what must a test piece with n-metal look like afterwards, before you trust the recipe for device pieces?",
+      "why": "The pre-run is the next planned step; limits written down beforehand make the result a clear yes or no.",
+      "followups": [
+        "Where is the temperature read, and how could the real sample temperature be checked independently?",
+        "If the trace is acceptable but the n-metal still spreads, which variable would you test first?"
+      ]
+    },
+    {
+      "id": "q05",
+      "rank": 5,
+      "type": "experiment",
+      "objective": "F4",
+      "sessions": [
+        "Laser Diode + LED",
+        "Literature Reading"
+      ],
+      "q": "The literature re-check found no reviewed source showing that an HF dip before metal helps n-contacts on high-Al AlGaN: which pre-metal clean should the new traveler specify, and could an n-TLM split (HCl only, BOE only, HCl then BOE) under matched conditions test it?",
+      "why": "You asked about the HF dip, and the new traveler is being finalized.",
+      "followups": [
+        "Should an O2 descum be held fixed for this comparison, given that Dill et al. found it decided whether Ti contacts were ohmic under their clean?",
+        "How will the time from dip to evaporator load be kept equal for all pieces?",
+        "How large must a difference in contact resistivity be, compared with repeatability, to change the default?"
+      ]
+    },
+    {
+      "id": "q06",
+      "rank": 6,
+      "type": "concept",
+      "objective": "P6",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "How do the main peak and the long-wavelength band each scale with current density, and which trends would be consistent with defect states that saturate, or with electrons leaking past the wells?",
+      "why": "The full spectra are now plotted against current density, so the trend can be read against a model instead of only described.",
+      "followups": [
+        "Why can the slope of intensity against current not identify the recombination path on its own, and what second measurement would help?",
+        "Which layer could the band come from, and would a layer-selective measurement such as photoluminescence at chosen excitation wavelengths narrow it down?",
+        "Would a controlled area-to-perimeter comparison at equal current density test for a contribution from the mesa edge?"
+      ]
+    },
+    {
+      "id": "q07",
+      "rank": 7,
+      "type": "experiment",
+      "objective": "P4",
+      "sessions": [
+        "Literature Reading"
+      ],
+      "q": "For p-GaN on a graded (DPD) p-AlGaN layer, the re-check found support for better vertical hole transport but no evidence yet for lower contact resistivity or stress relief: what matched structures would separate the vertical resistance of the graded layer from the p-contact resistance and lateral spreading?",
+      "why": "You asked about this layer yesterday; knowing which term it changes tells you what to ask of the next growth.",
+      "followups": [
+        "Which differences (Mg level, contact layer, thickness) must be kept out of the graded versus non-graded pair?",
+        "How would strain or stress changes be tested independently, for example by an XRD reciprocal space map or wafer bow?"
+      ]
+    }
+  ],
+  "more": [
+    {
+      "id": "m01",
+      "type": "experiment",
+      "objective": "F4",
+      "q": "If an SiO2 cap protects the p-side during the n-anneal, how can it be removed afterwards without attacking the annealed n-metal or leaving a changed p-GaN surface?"
+    },
+    {
+      "id": "m02",
+      "type": "analysis",
+      "objective": "P7",
+      "q": "Does the main EL peak shift or broaden with current density, and what would spectra at matched peak current density but different pulse widths, together with a temperature check, reveal about heating?"
+    },
+    {
+      "id": "m03",
+      "type": "decision",
+      "objective": "C6",
+      "q": "How should pieces from comparable wafer positions be shared between process splits and controls, so that a gradient across the wafer does not bias the comparison?"
+    },
+    {
+      "id": "m04",
+      "type": "experiment",
+      "objective": "C4",
+      "q": "How does lateral fibre position affect the relative EL output across device sizes, and what reference measurement would test whether the collected fraction is comparable?"
+    },
+    {
+      "id": "m05",
+      "type": "analysis",
+      "objective": "C4",
+      "q": "Does the spectral response differ between the two grating positions, and would a lamp of known spectrum give a correction for the overlap region?"
+    },
+    {
+      "id": "m06",
+      "type": "literature",
+      "objective": "L4",
+      "q": "In the draft deep reads on population inversion that await your approval, do the gain papers report the same quantity (net modal gain or material gain), and what is needed to convert one into the other?"
+    },
+    {
+      "id": "m07",
+      "type": "concept",
+      "objective": "P1",
+      "q": "If the LED's n-contact or p-contact is non-linear, over what current range does a constant series resistance in the diode equation stop being a fair model?"
+    }
+  ]
+}
