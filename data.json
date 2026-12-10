@@ -1,7 +1,13 @@
 {
- "built": "2026-12-10 01:31",
+ "built": "2026-12-10 01:47",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-10 01:47",
+   "session": "Laser Diode + LED",
+   "item": "EL analyzer: the batch comparison figure now fits in one view and on one slide, with a shared legend and one reasoning box",
+   "color": "green"
+  },
   {
    "time": "2026-12-10 01:31",
    "session": "Laser Diode + LED",
@@ -355,22 +361,20 @@
    "session": "Mask Design",
    "item": "Mask README on GitHub with the device tables and a list of what the mask can tell you (r2p / r2n, round vs square at equal area, area vs perimeter, scatter, die uniformity, contacts, Kelvin probing, LD vs LED, alignment yield, self-heating)",
    "color": "blue"
-  },
-  {
-   "time": "2026-12-04 14:40",
-   "session": "Literature Reading",
-   "item": "Explained a B1505A note on 2-wire high-voltage SMU measurements of TLMs (built-in series resistor, its effect on sheet resistance vs contact resistivity) and wrote a beginner's guide to UV-C LED development (efficiency chain, doping, polarization, contacts, history), Codex-verified in two rounds",
-   "color": "yellow"
   }
  ],
  "sessions": [
   {
    "session": "Laser Diode + LED",
    "project": "1116AL LED/LD series-R study",
-   "updated": "2026-12-10 01:31",
+   "updated": "2026-12-10 01:47",
    "status": "active",
    "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis. A new EL analyzer redraws electroluminescence workbooks: spectra, peak wavelength, FWHM and relative output against current density. Changes are tested headless and reviewed.",
    "done": [
+    {
+     "time": "2026-12-10 01:47",
+     "item": "EL analyzer: the batch comparison figure now fits in one view and on one slide, with a shared legend and one reasoning box"
+    },
     {
      "time": "2026-12-10 01:31",
      "item": "EL analyzer: the reasoning moved out of the figures into a text box beside each one, editable on the slides; saved figures stay clean"
@@ -584,8 +588,8 @@
      "href": "files/ld-engineering/el-spectra-analyzer-08c1fc.tool.html.enc",
      "kind": "tool",
      "locked": true,
-     "updated": "2026-12-10 01:31",
-     "size": 454003,
+     "updated": "2026-12-10 01:47",
+     "size": 456379,
      "group": "Analyzers"
     },
     {
