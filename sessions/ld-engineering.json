@@ -1,10 +1,14 @@
 {
   "session": "Laser Diode + LED",
   "project": "1116AL LED/LD series-R study",
-  "updated": "2026-12-10 01:23",
+  "updated": "2026-12-10 01:26",
   "status": "active",
   "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis. A new EL analyzer redraws electroluminescence workbooks: spectra, peak wavelength, FWHM and relative output against current density. Changes are tested headless and reviewed.",
   "done": [
+    {
+      "time": "2026-12-10 01:26",
+      "item": "EL analyzer: figures now open in the IEEE style by default; the colour style stays in the menu"
+    },
     {
       "time": "2026-12-10 01:23",
       "item": "EL analyzer: slide export with one figure and its reasoning per slide (contents choosable), comparison figure with tick boxes for batches and devices, and a shorter note on how the two scans are fitted and on the second-order peak at twice the main wavelength; reviewed by Codex"
@@ -169,7 +173,6 @@
     }
   ],
   "open": [
-    "Confirm one exposure time in the EL workbook that does not fit the neighbouring measurements (user)",
     "Approve or revise the four draft deep reads from the population-inversion loop (user)",
     "Measure the v1/v2/v3 versions of the sample and load them into the TLM comparison (data)",
     "Go-ahead to analyse the low-bias pTLM sweeps for linearity below about 1 V (user)",
@@ -179,5 +182,5 @@
     "Measure the new square-LED mask and load it with its spec into the LED analyzer (data)",
     "Allow the nightly question job to push its own batch, or keep pushes through Github Manager (user)"
   ],
-  "next": "Confirm the doubtful exposure time, then compare the EL output of the devices."
+  "next": "Compare the EL output of the devices."
 }

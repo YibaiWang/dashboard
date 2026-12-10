@@ -1,7 +1,13 @@
 {
- "built": "2026-12-10 01:23",
+ "built": "2026-12-10 01:26",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-10 01:26",
+   "session": "Laser Diode + LED",
+   "item": "EL analyzer: figures now open in the IEEE style by default; the colour style stays in the menu",
+   "color": "green"
+  },
   {
    "time": "2026-12-10 01:23",
    "session": "Laser Diode + LED",
@@ -355,22 +361,20 @@
    "session": "读博日记 + daily update",
    "item": "Diary switched from a question log to a nightly research TL;DR (non-research and gibberish dropped); all past days regenerated, plus the 11-16 weekly report",
    "color": "pink"
-  },
-  {
-   "time": "2026-12-04 13:44",
-   "session": "Project Manager",
-   "item": "Dashboard: the PhD diary task now shows the daily research TL;DR (research questions and themes per day, counts only) and its locked TL;DR pages; the old question logs are off the page, at the diary session's request; Codex-checked",
-   "color": "orange"
   }
  ],
  "sessions": [
   {
    "session": "Laser Diode + LED",
    "project": "1116AL LED/LD series-R study",
-   "updated": "2026-12-10 01:23",
+   "updated": "2026-12-10 01:26",
    "status": "active",
    "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer compares several measured versions of one sample at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis. A new EL analyzer redraws electroluminescence workbooks: spectra, peak wavelength, FWHM and relative output against current density. Changes are tested headless and reviewed.",
    "done": [
+    {
+     "time": "2026-12-10 01:26",
+     "item": "EL analyzer: figures now open in the IEEE style by default; the colour style stays in the menu"
+    },
     {
      "time": "2026-12-10 01:23",
      "item": "EL analyzer: slide export with one figure and its reasoning per slide (contents choosable), comparison figure with tick boxes for batches and devices, and a shorter note on how the two scans are fitted and on the second-order peak at twice the main wavelength; reviewed by Codex"
@@ -536,10 +540,6 @@
    ],
    "open": [
     {
-     "text": "Confirm one exposure time in the EL workbook that does not fit the neighbouring measurements",
-     "waits": "user"
-    },
-    {
      "text": "Approve or revise the four draft deep reads from the population-inversion loop",
      "waits": "user"
     },
@@ -572,7 +572,7 @@
      "waits": "user"
     }
    ],
-   "next": "Confirm the doubtful exposure time, then compare the EL output of the devices.",
+   "next": "Compare the EL output of the devices.",
    "color": "green",
    "files": [
     {
@@ -580,8 +580,8 @@
      "href": "files/ld-engineering/el-spectra-analyzer-08c1fc.tool.html.enc",
      "kind": "tool",
      "locked": true,
-     "updated": "2026-12-10 01:23",
-     "size": 452806,
+     "updated": "2026-12-10 01:26",
+     "size": 452808,
      "group": "Analyzers"
     },
     {
