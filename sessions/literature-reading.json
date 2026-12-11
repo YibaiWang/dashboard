@@ -1,10 +1,14 @@
 {
   "session": "Literature Reading",
   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-  "updated": "2026-12-10 22:29",
+  "updated": "2026-12-11 01:58",
   "status": "active",
-  "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with deliverables checked by a Codex worker against saved sources. Latest, Mg activation: p-GaN activates well in N2 at 700-900 C, and O2 can allow a cooler anneal but does not reliably give more holes. For high-Al p-AlGaN the one study found favours N2 at 800 C for 20 min, judged by contact current. Acid clean (revised): on high-Al n-AlGaN, test a short HCl dip against no dip and keep BOE or HF out of the default last step; on p-GaN, test HCl and BOE each against no dip, since no direct comparison was found.",
+  "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with deliverables checked by a Codex worker against saved sources. Latest, acid harm: on high-Al n-AlGaN the HF and BOE cleans tested gave higher contact resistivity than no treatment or HCl; on p-GaN no contact was found to get worse, but data are few; HF on exposed finished n-metal is the clearest risk. No paper found tests a 1:4 HF dip alone. Mg activation: p-GaN activates well in N2 at 700-900 C; for high-Al p-AlGaN the one study found favours N2 at 800 C for 20 min, judged by contact current.",
   "done": [
+    {
+      "time": "2026-12-11 01:58",
+      "item": "Short brief on whether HF or HCl before metal can harm high-Al n-AlGaN and p-GaN, including what a 1:4 HF:water mix is; it adds surface mechanisms and metal attack to the acid-clean review. Codex checked it once (26 findings, nearly all applied) plus a Claude check; Gemini skipped this week per the user."
+    },
     {
       "time": "2026-12-10 22:29",
       "item": "IEEE-style critical reading on Mg doping activation in p-GaN and p-AlGaN (recipes, low-temperature routes, what changes for a UV-C device), with paper figures, a proposed anneal split and a 2-page brief; it extends the activation review of 2026-12-05. Codex checked it once (42 findings, nearly all applied) plus a Claude check; Gemini skipped this week per the user."
@@ -83,6 +87,22 @@
     }
   ],
   "findings": [
+    {
+      "text": "Chen et al. 2026 (AlN): 3 min in 2% HF left 3 at.% F and small particles assigned to AlF3; 5% HCl left no Cl but removed less oxide",
+      "tag": "sourced"
+    },
+    {
+      "text": "Jackson et al. 2017 (n-GaN MOS): HCl then HF left F and 3-10 times more traps near the conduction band than NH4OH, but about 10 times fewer deeper in the gap",
+      "tag": "sourced"
+    },
+    {
+      "text": "Foster et al. 2020: UV-ozone plus 49% HF brought the contact resistance of plasma-etched p-GaN below its unetched value",
+      "tag": "sourced"
+    },
+    {
+      "text": "Sun et al. 2000 (abstract): HCl leaves Cl on p-GaN with the surface Fermi level about 0.9 eV nearer the conduction band than after thermal cleaning",
+      "tag": "sourced"
+    },
     {
       "text": "Jadhav et al. 2022 (p-AlGaN, x = 0.7): N2 at 800 C for 20 min gave the highest Ni/Au contact current; 900 C was close to no activation, and air at 800 C was far below N2",
       "tag": "sourced"
@@ -210,6 +230,6 @@
     "Mask Design questions still need the user's answers",
     "8 Codex-drafted V-contact readings still need a Gemini review after the budget resets (Sat 12-12)"
   ],
-  "next": "Ask the grower how the p-layers were grown and whether they were activated, then run the anneal split and the acid-dip split; after the Gemini budget resets, review the 8 remaining V-contact readings.",
-  "today": "Mg-activation review finished and Codex-checked; acid-clean review revised after reading five more papers; spectrum measurement review finished earlier."
+  "next": "Test no dip, HCl and 1:4 HF on metal-free p-GaN pieces; run the anneal split after asking the grower about activation; after the Gemini budget resets, review the 8 remaining V-contact readings.",
+  "today": "Brief on possible HF/HCl harm finished and Codex-checked; Mg-activation review and revised acid-clean review finished the evening before."
 }
