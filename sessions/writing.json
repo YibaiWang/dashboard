@@ -1,10 +1,14 @@
 {
   "session": "Writing",
   "project": "Emails, daily updates and small analyzer requests",
-  "updated": "2026-12-09 23:22",
+  "updated": "2026-12-10 23:14",
   "status": "active",
   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
   "done": [
+    {
+      "time": "2026-12-10 23:14",
+      "item": "Spectrum-measurement email: wording and peak numbers corrected against the data (unsent draft)"
+    },
     {
       "time": "2026-12-09 23:22",
       "item": "Admin reply email draft, unsent"
@@ -60,10 +64,6 @@
     {
       "time": "2026-12-02 00:20",
       "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
-    },
-    {
-      "date": "2026-12-01",
-      "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes"
     }
   ],
   "findings": [],

@@ -1,7 +1,13 @@
 {
- "built": "2026-12-10 22:46",
+ "built": "2026-12-10 23:14",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-10 23:14",
+   "session": "Writing",
+   "item": "Spectrum-measurement email: wording and peak numbers corrected against the data (unsent draft)",
+   "color": "cyan"
+  },
   {
    "time": "2026-12-10 22:46",
    "session": "Laser Diode + LED",
@@ -355,15 +361,83 @@
    "session": "Literature Reading",
    "item": "Draft deep read of a 2020 review on how efficient nitride LEDs were developed, read independently by Claude and a Codex worker and reconciled into one agreed answer: device stack, measurement conditions, figure-by-figure values and a claim-versus-evidence table (draft awaiting approval)",
    "color": "yellow"
-  },
-  {
-   "time": "2026-12-04 16:38",
-   "session": "Literature Reading",
-   "item": "Research directions for the new LED/laser-diode test mask, agreed with the Mask Design session: each mask feature (contact-offset series, three LED sizes, round vs square, TLM sets, pulsed vs CW) mapped to a literature question and what to plot; checked by Codex against saved sources (locked on the Files page)",
-   "color": "yellow"
   }
  ],
  "sessions": [
+  {
+   "session": "Writing",
+   "project": "Emails, daily updates and small analyzer requests",
+   "updated": "2026-12-10 23:14",
+   "status": "active",
+   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
+   "done": [
+    {
+     "time": "2026-12-10 23:14",
+     "item": "Spectrum-measurement email: wording and peak numbers corrected against the data (unsent draft)"
+    },
+    {
+     "time": "2026-12-09 23:22",
+     "item": "Admin reply email draft, unsent"
+    },
+    {
+     "time": "2026-12-09 14:12",
+     "item": "Daily update for 12/08 with campaign plan, saved as an unsent reply draft"
+    },
+    {
+     "time": "2026-12-08 13:30",
+     "item": "Draft asking cleanroom staff about access to a wet bench after training (unsent)"
+    },
+    {
+     "time": "2026-12-08 03:08",
+     "item": "Personal admin email draft, unsent"
+    },
+    {
+     "time": "2026-12-08 02:59",
+     "item": "Daily update for 12/04–12/07 with two planning questions, saved as an unsent reply draft"
+    },
+    {
+     "time": "2026-12-04 16:48",
+     "item": "Draft asking a lab mate to shift a Saturday tool reservation (unsent draft)"
+    },
+    {
+     "time": "2026-12-04 00:55",
+     "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
+    },
+    {
+     "time": "2026-12-04 00:40",
+     "item": "Daily update for 12/03 added to the same unsent reply draft"
+    },
+    {
+     "time": "2026-12-03 09:09",
+     "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
+    },
+    {
+     "time": "2026-12-02 15:11",
+     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
+    },
+    {
+     "time": "2026-12-02 13:59",
+     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
+    },
+    {
+     "time": "2026-12-02 13:20",
+     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
+    },
+    {
+     "time": "2026-12-02 12:50",
+     "item": "Draft asking facility staff to transfer a laser-writer booking"
+    },
+    {
+     "time": "2026-12-02 00:20",
+     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
+    }
+   ],
+   "findings": [],
+   "open": [],
+   "next": "Draft the next daily update or email when asked.",
+   "color": "cyan",
+   "files": []
+  },
   {
    "session": "Laser Diode + LED",
    "project": "1116AL LED/LD series-R study",
@@ -1690,80 +1764,6 @@
    "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
    "today": "Nightly question batch and diary both ran on schedule after the repair.",
    "color": "orange",
-   "files": []
-  },
-  {
-   "session": "Writing",
-   "project": "Emails, daily updates and small analyzer requests",
-   "updated": "2026-12-09 23:22",
-   "status": "active",
-   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
-   "done": [
-    {
-     "time": "2026-12-09 23:22",
-     "item": "Admin reply email draft, unsent"
-    },
-    {
-     "time": "2026-12-09 14:12",
-     "item": "Daily update for 12/08 with campaign plan, saved as an unsent reply draft"
-    },
-    {
-     "time": "2026-12-08 13:30",
-     "item": "Draft asking cleanroom staff about access to a wet bench after training (unsent)"
-    },
-    {
-     "time": "2026-12-08 03:08",
-     "item": "Personal admin email draft, unsent"
-    },
-    {
-     "time": "2026-12-08 02:59",
-     "item": "Daily update for 12/04–12/07 with two planning questions, saved as an unsent reply draft"
-    },
-    {
-     "time": "2026-12-04 16:48",
-     "item": "Draft asking a lab mate to shift a Saturday tool reservation (unsent draft)"
-    },
-    {
-     "time": "2026-12-04 00:55",
-     "item": "Follow-up reply draft in the daily-update thread (schedule note and data timing)"
-    },
-    {
-     "time": "2026-12-04 00:40",
-     "item": "Daily update for 12/03 added to the same unsent reply draft"
-    },
-    {
-     "time": "2026-12-03 09:09",
-     "item": "Daily update for 12/02 drafted as an unsent reply in the monthly thread"
-    },
-    {
-     "time": "2026-12-02 15:11",
-     "item": "Draft asking cleanroom staff for a wet-bench demo slot this week (unsent draft)"
-    },
-    {
-     "time": "2026-12-02 13:59",
-     "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
-    },
-    {
-     "time": "2026-12-02 13:20",
-     "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
-    },
-    {
-     "time": "2026-12-02 12:50",
-     "item": "Draft asking facility staff to transfer a laser-writer booking"
-    },
-    {
-     "time": "2026-12-02 00:20",
-     "item": "Daily update for 12/01 drafted (list plus summary paragraph) as an unsent draft"
-    },
-    {
-     "item": "Daily update for 11/30 drafted, with a short water-film mounting procedure and literature notes",
-     "time": "2026-12-01"
-    }
-   ],
-   "findings": [],
-   "open": [],
-   "next": "Draft the next daily update or email when asked.",
-   "color": "cyan",
    "files": []
   },
   {
