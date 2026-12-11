@@ -1,10 +1,18 @@
 {
   "session": "Literature Reading",
   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-  "updated": "2026-12-10 02:00",
+  "updated": "2026-12-10 22:29",
   "status": "active",
-  "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with every deliverable checked by a Codex worker against saved sources. Latest: the peak near twice the main UV wavelength is strongly consistent with second-order diffraction, not a defect, and matched scans with and without an order-sorting filter would verify it. Blaze belongs to the grating, not the spectrometer, and a 2 mm slit blurs the spectrum by about 5 nm (1200 gr/mm) or 9 nm (600 gr/mm). Other broad peaks in UV-C LEDs are not automatically defects: in a published 265 nm LED some come from ordinary recombination in the wrong layer. Previous: the n-contact anneal should come before the p-metal, with the p-side capped.",
+  "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with deliverables checked by a Codex worker against saved sources. Latest, Mg activation: p-GaN activates well in N2 at 700-900 C, and O2 can allow a cooler anneal but does not reliably give more holes. For high-Al p-AlGaN the one study found favours N2 at 800 C for 20 min, judged by contact current. Acid clean (revised): on high-Al n-AlGaN, test a short HCl dip against no dip and keep BOE or HF out of the default last step; on p-GaN, test HCl and BOE each against no dip, since no direct comparison was found.",
   "done": [
+    {
+      "time": "2026-12-10 22:29",
+      "item": "IEEE-style critical reading on Mg doping activation in p-GaN and p-AlGaN (recipes, low-temperature routes, what changes for a UV-C device), with paper figures, a proposed anneal split and a 2-page brief; it extends the activation review of 2026-12-05. Codex checked it once (42 findings, nearly all applied) plus a Claude check; Gemini skipped this week per the user."
+    },
+    {
+      "time": "2026-12-10 18:31",
+      "item": "Combined IEEE-style critical reading on the acid clean before ohmic metal for high-Al n-AlGaN and p-GaN, with paper figures and a short brief. Revised the same evening: the first version wrongly said no source had tested HF or BOE on high-Al n-AlGaN; five more papers were then read in full and the advice changed. Codex checked the revision (62 items, 32 corrected); the corrected text was not checked again. Gemini skipped this week per the user."
+    },
     {
       "time": "2026-12-10 02:00",
       "item": "Research loop on the spectrum measurement itself (four loops: spectrometer grating and slit, false peaks, calibration, defect-related peaks in AlGaN UV-C LEDs): IEEE-style review with figures, a short brief and a one-page measurement checklist, plus a labelled analysis of our own spectra. Loop notes Codex-verified (32 entries, 13 corrected); the documents got one Codex review (17 findings, all applied) plus a Claude check; Gemini skipped this week per the user."
@@ -75,6 +83,34 @@
     }
   ],
   "findings": [
+    {
+      "text": "Jadhav et al. 2022 (p-AlGaN, x = 0.7): N2 at 800 C for 20 min gave the highest Ni/Au contact current; 900 C was close to no activation, and air at 800 C was far below N2",
+      "tag": "sourced"
+    },
+    {
+      "text": "Zvanut et al. 2012: after hydrogen loading and stepwise N2 anneals ending with 6.3 h at 750 C, the neutral-Mg signal was back to about 84% in GaN, 43% at x = 0.08 and 29% at x = 0.28",
+      "tag": "sourced"
+    },
+    {
+      "text": "Lapeyrade et al. 2013 (n-AlGaN, x = 0.4, V-based contact): HCl before metal gave far lower contact resistivity than BOE; there was no undipped sample",
+      "tag": "sourced"
+    },
+    {
+      "text": "Banner et al. (n-AlGaN, x = 0.67, Zr/Al contact): UV-ozone plus BOE or HF gave about 3 times the contact resistivity of no treatment; neither acid was tested alone",
+      "tag": "sourced"
+    },
+    {
+      "text": "Suman et al. 2022: HCl lowered the median contact resistivity of annealed Ni/Au on p-GaN about 5 times against no clean",
+      "tag": "sourced"
+    },
+    {
+      "text": "Su et al. 2024: 2 min BOE before annealed Ni/Au on a p-GaN/AlN/AlGaN structure lowered the contact resistance from 90 to 43 Ohm mm at 5 V; hot KOH gave 81",
+      "tag": "sourced"
+    },
+    {
+      "text": "Rickert et al. 2002: HCl and boiling KOH shift the n-GaN surface Fermi level in opposite directions; the authors propose HCl for n-GaN and KOH-type treatments for p-GaN",
+      "tag": "sourced"
+    },
     {
       "text": "HORIBA manual: a 2 mm slit gives 4.7 nm bandpass with a 1200 gr/mm grating; typical dispersion gives about 9.4 nm with 600 gr/mm",
       "tag": "sourced"
@@ -169,10 +205,11 @@
     }
   ],
   "open": [
+    "Several older activation papers were read as abstracts only (for example Hull 2000, Nagata 2010, Obata 2004); library copies would firm up the recipe comparison (user, optional)",
     "Spectrometer: grating label, detector model and any filter used are still to be read from the setup",
     "Mask Design questions still need the user's answers",
     "8 Codex-drafted V-contact readings still need a Gemini review after the budget resets (Sat 12-12)"
   ],
-  "next": "Matched scans with and without an order-sorting filter and a Hg-lamp check would settle the second-order and wavelength questions; after the Gemini budget resets, review the 8 remaining V-contact readings.",
-  "today": "n-anneal vs p-contact review, brief and two re-check addenda finished and Codex-reviewed."
+  "next": "Ask the grower how the p-layers were grown and whether they were activated, then run the anneal split and the acid-dip split; after the Gemini budget resets, review the 8 remaining V-contact readings.",
+  "today": "Mg-activation review finished and Codex-checked; acid-clean review revised after reading five more papers; spectrum measurement review finished earlier."
 }
