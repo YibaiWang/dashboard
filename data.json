@@ -1,7 +1,13 @@
 {
- "built": "2026-12-10 22:38",
+ "built": "2026-12-10 22:40",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-10 22:40",
+   "session": "Laser Diode + LED",
+   "item": "TLM batch page: the tables, CSV and copied table now include an average row per sample, counting only certain fits",
+   "color": "green"
+  },
   {
    "time": "2026-12-10 22:38",
    "session": "Laser Diode + LED",
@@ -355,22 +361,20 @@
    "session": "Project Manager",
    "item": "Dashboard: the PhD diary card follows the new daily-summary format (findings and themes per day, counts only, read with a proper HTML parser; older pages still counted), at the diary session's request; Codex-checked",
    "color": "orange"
-  },
-  {
-   "time": "2026-12-04 16:06",
-   "session": "Project Manager",
-   "item": "Dashboard: the four lab analyzers (LED, TLM, TLM batch, laser-diode IV) are on the Laser Diode + LED card, locked; after the passphrase each opens as a full working page (folder picking, saved settings, downloads); refreshed from the deployed copies on every build; Codex-checked",
-   "color": "orange"
   }
  ],
  "sessions": [
   {
    "session": "Laser Diode + LED",
    "project": "1116AL LED/LD series-R study",
-   "updated": "2026-12-10 22:38",
+   "updated": "2026-12-10 22:40",
    "status": "active",
    "conclusion": "Built and extended the browser analyzers for the 1116AL UV-C LED and laser-diode test structures (TLM and LED I-V), and a sourced series-resistance estimate workbook. The TLM analyzer averages the repeated measurements of a sample and compares samples at a chosen current, with live cursor, copyable tables and print-ready figure exports; a batch page extracts every sample of a folder at a list of currents, with summary figures and slide-deck export. The LED analyzer handles pulse-width and current-limit series automatically and now reads square and round devices of the new test mask, with a size/perimeter and ring-offset analysis. A new EL analyzer redraws electroluminescence workbooks: spectra, peak wavelength, FWHM and relative output against current density. Changes are tested headless and reviewed.",
    "done": [
+    {
+     "time": "2026-12-10 22:40",
+     "item": "TLM batch page: the tables, CSV and copied table now include an average row per sample, counting only certain fits"
+    },
     {
      "time": "2026-12-10 22:38",
      "item": "TLM analyzer: the average of repeated versions now counts only certain fits; uncertain and non-physical ones are left out and named"
@@ -596,21 +600,21 @@
    "color": "green",
    "files": [
     {
+     "title": "TLM batch analyzer",
+     "href": "files/ld-engineering/tlm-batch-analyzer-eb720d.tool.html.enc",
+     "kind": "tool",
+     "locked": true,
+     "updated": "2026-12-10 22:40",
+     "size": 427888,
+     "group": "Analyzers"
+    },
+    {
      "title": "TLM analyzer",
      "href": "files/ld-engineering/tlm-analyzer-2f56b0.tool.html.enc",
      "kind": "tool",
      "locked": true,
      "updated": "2026-12-10 22:38",
      "size": 494135,
-     "group": "Analyzers"
-    },
-    {
-     "title": "TLM batch analyzer",
-     "href": "files/ld-engineering/tlm-batch-analyzer-eb720d.tool.html.enc",
-     "kind": "tool",
-     "locked": true,
-     "updated": "2026-12-10 22:32",
-     "size": 424116,
      "group": "Analyzers"
     },
     {
