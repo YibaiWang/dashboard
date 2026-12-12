@@ -1,10 +1,14 @@
 {
   "session": "Literature Reading",
   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-  "updated": "2026-12-11 19:33",
+  "updated": "2026-12-11 21:44",
   "status": "active",
   "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with deliverables checked by a Codex worker against saved sources. Latest, spectrum peaks: good UV-C LEDs keep their peak fixed up to 200-275 A/cm2, so a redshift with current points to self-heating; weak bands between 240 and 500 nm match published emission from outside the quantum wells (electron overflow, Mg-related pairs, GaN yellow luminescence), which papers identify by changing one layer at a time; a feature near twice the main wavelength behaves like a second-order grating replica and needs an order-sorting filter test.",
   "done": [
+    {
+      "time": "2026-12-11 21:44",
+      "item": "Report names made consistent: one paper is 'Critical reading: <topic> (Author, year)', several papers 'Topic review: <topic>', short versions 'Brief: <same topic>'; 50 dashboard titles, page titles and bylines renamed, recent PDFs rebuilt (no content changes)."
+    },
     {
       "time": "2026-12-11 19:33",
       "item": "Review of what sets each peak in a UV-C LED spectrum: the main QW peak (shift and width with current), defect and parasitic bands (overflow, Mg-related donor-acceptor pairs, GaN yellow luminescence) and the second-order grating replica, using UV-B, UV-A and GaN papers where UV-C papers are thin. IEEE report plus brief; Codex checked the source note once (0 unsupported, 7 partly supported, all corrected) plus a Claude check; Gemini skipped this week per the user."
@@ -252,5 +256,5 @@
     "Spectrum peaks: an order-sorting filter rescan, an Hg calibration scan, pulsed vs DC spectra and a temperature series would confirm the readings (user, optional)"
   ],
   "next": "If the user runs the filter, pulsed and temperature scans, read them against the peak review; after the Gemini budget resets, review the 8 remaining V-contact readings.",
-  "today": "Peak-origins review (main, defect and second-order peaks) finished and Codex-checked; HF/HCl harm brief finished overnight."
+  "today": "Report names made consistent across all exports; peak-origins review (main, defect and second-order peaks) finished and Codex-checked earlier today."
 }

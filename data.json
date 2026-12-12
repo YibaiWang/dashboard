@@ -1,7 +1,13 @@
 {
- "built": "2026-12-11 19:34",
+ "built": "2026-12-11 21:44",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-11 21:44",
+   "session": "Literature Reading",
+   "item": "Report names made consistent: one paper is 'Critical reading: <topic> (Author, year)', several papers 'Topic review: <topic>', short versions 'Brief: <same topic>'; 50 dashboard titles, page titles and bylines renamed, recent PDFs rebuilt (no content changes).",
+   "color": "yellow"
+  },
   {
    "time": "2026-12-11 19:33",
    "session": "Literature Reading",
@@ -355,22 +361,20 @@
    "session": "读博日记 + daily update",
    "item": "Diary TL;DR reworked into a summary of each day (day in brief, findings by theme, what was built, open threads) instead of a question list; all days regenerated",
    "color": "pink"
-  },
-  {
-   "time": "2026-12-04 16:52",
-   "session": "Project Manager",
-   "item": "Dashboard: diary and weekly file lists now run newest date first (by the date in the file name), so regenerated days no longer jump to the top",
-   "color": "orange"
   }
  ],
  "sessions": [
   {
    "session": "Literature Reading",
    "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-   "updated": "2026-12-11 19:33",
+   "updated": "2026-12-11 21:44",
    "status": "active",
    "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with deliverables checked by a Codex worker against saved sources. Latest, spectrum peaks: good UV-C LEDs keep their peak fixed up to 200-275 A/cm2, so a redshift with current points to self-heating; weak bands between 240 and 500 nm match published emission from outside the quantum wells (electron overflow, Mg-related pairs, GaN yellow luminescence), which papers identify by changing one layer at a time; a feature near twice the main wavelength behaves like a second-order grating replica and needs an order-sorting filter test.",
    "done": [
+    {
+     "time": "2026-12-11 21:44",
+     "item": "Report names made consistent: one paper is 'Critical reading: <topic> (Author, year)', several papers 'Topic review: <topic>', short versions 'Brief: <same topic>'; 50 dashboard titles, page titles and bylines renamed, recent PDFs rebuilt (no content changes)."
+    },
     {
      "time": "2026-12-11 19:33",
      "item": "Review of what sets each peak in a UV-C LED spectrum: the main QW peak (shift and width with current), defect and parasitic bands (overflow, Mg-related donor-acceptor pairs, GaN yellow luminescence) and the second-order grating replica, using UV-B, UV-A and GaN papers where UV-C papers are thin. IEEE report plus brief; Codex checked the source note once (0 unsupported, 7 partly supported, all corrected) plus a Claude check; Gemini skipped this week per the user."
@@ -633,19 +637,44 @@
     }
    ],
    "next": "If the user runs the filter, pulsed and temperature scans, read them against the peak review; after the Gemini budget resets, review the 8 remaining V-contact readings.",
-   "today": "Peak-origins review (main, defect and second-order peaks) finished and Codex-checked; HF/HCl harm brief finished overnight.",
+   "today": "Report names made consistent across all exports; peak-origins review (main, defect and second-order peaks) finished and Codex-checked earlier today.",
    "color": "yellow",
    "files": [
     {
-     "title": "Report (IEEE): main, defect and second-order peaks in a UV-C LED spectrum",
-     "href": "files/literature-reading/report-ieee-main-defect-and-second-order-peaks-in-a-uv-c-led-e51e71.html.enc",
+     "title": "Critical reading: efficient solid-state light emitters (Weisbuch, 2020)",
+     "href": "files/literature-reading/critical-reading-efficient-solid-state-light-emitters-weisbu-efbdc6.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-11 19:32",
-     "size": 907650,
-     "group": "Reports (IEEE)",
-     "pair": "c5a55aa8c0",
-     "role": "report"
+     "updated": "2026-12-11 21:44",
+     "size": 1769204,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Brief: Mg doping activation in p-GaN and p-AlGaN, recipes and UV-C device consequences",
+     "href": "files/literature-reading/brief-mg-doping-activation-in-p-gan-and-p-algan-recipes-and--6fd26c.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:42",
+     "size": 91530,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Brief: can HF or HCl harm n-AlGaN and p-GaN before metal?",
+     "href": "files/literature-reading/brief-can-hf-or-hcl-harm-n-algan-and-p-gan-before-metal-7a3e29.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:42",
+     "size": 162235,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Topic review: main, defect and second-order peaks in a UV-C LED spectrum",
+     "href": "files/literature-reading/topic-review-main-defect-and-second-order-peaks-in-a-uv-c-le-e51e71.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:42",
+     "size": 907613,
+     "group": "Reports (IEEE)"
     },
     {
      "title": "Brief: main, defect and second-order peaks in a UV-C LED spectrum",
@@ -659,79 +688,400 @@
      "role": "brief"
     },
     {
-     "title": "Brief: can HF or HCl harm n-AlGaN and p-GaN before metal",
-     "href": "files/literature-reading/brief-can-hf-or-hcl-harm-n-algan-and-p-gan-before-metal-7a3e29.html.enc",
+     "title": "Topic review: developing AlGaN UV-C LEDs, simulation to analysis",
+     "href": "files/literature-reading/topic-review-developing-algan-uv-c-leds-simulation-to-analys-d25dd1.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-11 01:58",
-     "size": 162201,
+     "updated": "2026-12-11 21:41",
+     "size": 13606949,
      "group": "Reports (IEEE)"
     },
     {
-     "title": "Report (IEEE): Mg doping activation in p-GaN and p-AlGaN, recipes and UV-C device consequences",
-     "href": "files/literature-reading/report-ieee-mg-doping-activation-in-p-gan-and-p-algan-recipe-223622.html.enc",
+     "title": "Critical reading: the first UV-C laser diode (Zhang et al., 2019)",
+     "href": "files/literature-reading/critical-reading-the-first-uv-c-laser-diode-zhang-et-al-2019-7711ee.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-10 22:28",
-     "size": 942794,
-     "group": "Reports (IEEE)",
-     "pair": "a9d45aa0f6",
-     "role": "report"
+     "updated": "2026-12-11 21:41",
+     "size": 995743,
+     "group": "Reports (IEEE)"
     },
     {
-     "title": "Brief: Mg doping activation in p-GaN and p-AlGaN",
-     "href": "files/literature-reading/brief-mg-doping-activation-in-p-gan-and-p-algan-6fd26c.html.enc",
+     "title": "Critical reading: two-step plasma etch for UV-C LED n-contacts (Cho et al., 2020)",
+     "href": "files/literature-reading/critical-reading-two-step-plasma-etch-for-uv-c-led-n-contact-572c10.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-10 22:28",
-     "size": 91456,
-     "group": "Reports (IEEE)",
-     "pair": "a9d45aa0f6",
-     "role": "brief"
+     "updated": "2026-12-11 21:41",
+     "size": 549892,
+     "group": "Reports (IEEE)"
     },
     {
-     "title": "Report (IEEE): acid clean before ohmic metal on high-Al n-AlGaN and p-GaN, combined critical reading",
-     "href": "files/literature-reading/report-ieee-acid-clean-before-ohmic-metal-on-high-al-n-algan-b3434c.html.enc",
+     "title": "Critical reading: ICP etching of Al-rich AlGaN (Douglas et al., 2017)",
+     "href": "files/literature-reading/critical-reading-icp-etching-of-al-rich-algan-douglas-et-al--1896fd.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-10 21:54",
-     "size": 1369470,
-     "group": "Reports (IEEE)",
-     "pair": "7decf421b8",
-     "role": "report"
+     "updated": "2026-12-11 21:41",
+     "size": 815713,
+     "group": "Reports (IEEE)"
     },
     {
-     "title": "Brief: acid clean for high-Al n-AlGaN and p-GaN",
-     "href": "files/literature-reading/brief-acid-clean-for-high-al-n-algan-and-p-gan-cdd548.html.enc",
+     "title": "Critical reading: dry + TMAH sidewall formation in AlGaN (Ghosh et al., 2024)",
+     "href": "files/literature-reading/critical-reading-dry-tmah-sidewall-formation-in-algan-ghosh--78c1cc.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-10 21:54",
-     "size": 26157,
-     "group": "Reports (IEEE)",
-     "pair": "7decf421b8",
-     "role": "brief"
+     "updated": "2026-12-11 21:41",
+     "size": 1560679,
+     "group": "Reports (IEEE)"
     },
     {
-     "title": "Report (IEEE): reading UV-C LED spectra on an iHR320: grating, slit, second order and defect bands (topic review)",
-     "href": "files/literature-reading/report-ieee-reading-uv-c-led-spectra-on-an-ihr320-grating-sl-ffe255.html.enc",
+     "title": "Critical reading: current crowding in mesa LEDs (Guo et al., 2001)",
+     "href": "files/literature-reading/critical-reading-current-crowding-in-mesa-leds-guo-et-al-200-4cf5dd.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-10 02:00",
-     "size": 1101782,
-     "group": "Reports (IEEE)",
-     "pair": "5f1c23348d",
-     "role": "report"
+     "updated": "2026-12-11 21:41",
+     "size": 1593083,
+     "group": "Reports (IEEE)"
     },
     {
-     "title": "Brief: reading UV-C LED spectra on an iHR320",
-     "href": "files/literature-reading/brief-reading-uv-c-led-spectra-on-an-ihr320-5911ce.html.enc",
+     "title": "Critical reading: deep-UV laser and facet mirror loss (van Deurzen et al., 2021)",
+     "href": "files/literature-reading/critical-reading-deep-uv-laser-and-facet-mirror-loss-van-deu-fb834f.html.enc",
      "kind": "html",
      "locked": true,
-     "updated": "2026-12-10 02:00",
-     "size": 253025,
-     "group": "Reports (IEEE)",
-     "pair": "5f1c23348d",
-     "role": "brief"
+     "updated": "2026-12-11 21:41",
+     "size": 510938,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Topic review: HCl and HF cleans before ohmic metal on GaN and AlGaN",
+     "href": "files/literature-reading/topic-review-hcl-and-hf-cleans-before-ohmic-metal-on-gan-and-53f6ab.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 5822368,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Topic review: Mg activation in p-GaN and its consequences for UV-C devices",
+     "href": "files/literature-reading/topic-review-mg-activation-in-p-gan-and-its-consequences-for-8cbcb0.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 5140111,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Topic review: plasma and wet etching of AlN, AlGaN and GaN",
+     "href": "files/literature-reading/topic-review-plasma-and-wet-etching-of-aln-algan-and-gan-0e3cbb.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 4925995,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Topic review: grating spectrometers for UV-C LED spectra",
+     "href": "files/literature-reading/topic-review-grating-spectrometers-for-uv-c-led-spectra-5adf4a.html.raw",
+     "kind": "html",
+     "locked": false,
+     "updated": "2026-12-11 21:41",
+     "size": 22097,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Guide: developing UV-C LEDs from the ground up, for beginners",
+     "href": "files/literature-reading/guide-developing-uv-c-leds-from-the-ground-up-for-beginners-0d16d6.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 30466,
+     "group": "Guides and explainers"
+    },
+    {
+     "title": "Critical reading (short report): two-step plasma etch for UV-C LED n-contacts (Cho et al., 2020)",
+     "href": "files/literature-reading/critical-reading-short-report-two-step-plasma-etch-for-uv-c--f845ba.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 509564,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Critical reading (short report): ICP etching of Al-rich AlGaN (Douglas et al., 2017)",
+     "href": "files/literature-reading/critical-reading-short-report-icp-etching-of-al-rich-algan-d-d7184b.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 112224,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Critical reading (short report): dry + TMAH sidewall formation in AlGaN (Ghosh et al., 2024)",
+     "href": "files/literature-reading/critical-reading-short-report-dry-tmah-sidewall-formation-in-188a69.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 1220012,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Critical reading (short report): deep-UV laser and facet mirror loss (van Deurzen et al., 2021)",
+     "href": "files/literature-reading/critical-reading-short-report-deep-uv-laser-and-facet-mirror-ca48d1.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 1667116,
+     "group": "Reading reports (locked: contain paper figures)"
+    },
+    {
+     "title": "Topic review: vanadium-based n-contacts to Al-rich n-AlGaN",
+     "href": "files/literature-reading/topic-review-vanadium-based-n-contacts-to-al-rich-n-algan-8cc7bd.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 6121067,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Brief: vanadium-based n-contacts to Al-rich n-AlGaN",
+     "href": "files/literature-reading/brief-vanadium-based-n-contacts-to-al-rich-n-algan-562c7b.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 1758441,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Technical note: a series resistor in the HVSMU path and TLM contact resistivity",
+     "href": "files/literature-reading/technical-note-a-series-resistor-in-the-hvsmu-path-and-tlm-c-e7882a.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 17425,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Technical note: research directions from a UV-C LED geometry test mask",
+     "href": "files/literature-reading/technical-note-research-directions-from-a-uv-c-led-geometry--6fe7be.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 3327668,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Topic review: p-electrode to ridge or mesa edge gap, series resistance and turn-on voltage",
+     "href": "files/literature-reading/topic-review-p-electrode-to-ridge-or-mesa-edge-gap-series-re-4f08bb.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 1603734,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Brief: p-electrode to ridge or mesa edge gap, series resistance and turn-on voltage",
+     "href": "files/literature-reading/brief-p-electrode-to-ridge-or-mesa-edge-gap-series-resistanc-d80c6d.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 1345642,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Topic review: leakage paths and turn-on voltage shifts in nitride p-n devices and UV-C LEDs",
+     "href": "files/literature-reading/topic-review-leakage-paths-and-turn-on-voltage-shifts-in-nit-46032d.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 65392,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Brief: leakage paths and turn-on voltage shifts in nitride p-n devices and UV-C LEDs",
+     "href": "files/literature-reading/brief-leakage-paths-and-turn-on-voltage-shifts-in-nitride-p--88de16.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 21107,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Critical reading (draft): V/Al-based n-contacts on high-Al n-AlGaN (Sulmoni et al., 2020)",
+     "href": "files/literature-reading/critical-reading-draft-v-al-based-n-contacts-on-high-al-n-al-7ca630.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 2039034,
+     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
+    },
+    {
+     "title": "Critical reading (draft): V/Al/Ni/Au on n-Al0.65GaN, Au thickness and anneal (Cho et al., 2022)",
+     "href": "files/literature-reading/critical-reading-draft-v-al-ni-au-on-n-al0-65gan-au-thicknes-56ebd3.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 6052197,
+     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
+    },
+    {
+     "title": "Critical reading (draft): V- vs Ti-based contacts to Al-rich n-AlGaN (Haidet et al., 2017)",
+     "href": "files/literature-reading/critical-reading-draft-v-vs-ti-based-contacts-to-al-rich-n-a-b5d24f.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 1819134,
+     "group": "V-contact readings: drafted by Gemini, reviewed by Codex + Claude"
+    },
+    {
+     "title": "Critical reading (draft): vanadium-based ohmic contact for Al-rich n-AlGaN (Kao et al., 2016)",
+     "href": "files/literature-reading/critical-reading-draft-vanadium-based-ohmic-contact-for-al-r-d5451d.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 3063324,
+     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
+    },
+    {
+     "title": "Critical reading (draft): RIE surface treatment for contacts on Al-rich n-AlGaN (Sarkar et al., 2017)",
+     "href": "files/literature-reading/critical-reading-draft-rie-surface-treatment-for-contacts-on-adcc34.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 943837,
+     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
+    },
+    {
+     "title": "Critical reading (draft): chemistry of V-based contacts on n-AlN (Pookpanratana et al., 2010)",
+     "href": "files/literature-reading/critical-reading-draft-chemistry-of-v-based-contacts-on-n-al-a4fe23.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 3390183,
+     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
+    },
+    {
+     "title": "Critical reading (draft): V-based contact interface on n-GaN (Pookpanratana et al., 2008)",
+     "href": "files/literature-reading/critical-reading-draft-v-based-contact-interface-on-n-gan-po-cc43ca.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 403344,
+     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
+    },
+    {
+     "title": "Critical reading (draft): NiAl3 formation in Al/Ni thin films (Ma et al., 1989)",
+     "href": "files/literature-reading/critical-reading-draft-nial3-formation-in-al-ni-thin-films-m-d3f9d9.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 1170501,
+     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
+    },
+    {
+     "title": "Critical reading (draft): barrier metal and edge morphology in Ti/Al/X/Au (Wang and Kim, 2012)",
+     "href": "files/literature-reading/critical-reading-draft-barrier-metal-and-edge-morphology-in--0162b6.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 8839688,
+     "group": "V-contact readings: drafted by Gemini, reviewed by Codex + Claude"
+    },
+    {
+     "title": "Critical reading (draft): multi-step anneal of Ti/Al/Ni/Au (Yan et al., 2012)",
+     "href": "files/literature-reading/critical-reading-draft-multi-step-anneal-of-ti-al-ni-au-yan--4d96e2.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 3136260,
+     "group": "V-contact readings: drafted by Gemini, reviewed by Codex + Claude"
+    },
+    {
+     "title": "Critical reading (draft): Au-free low-temperature ohmic contacts (Wang et al.)",
+     "href": "files/literature-reading/critical-reading-draft-au-free-low-temperature-ohmic-contact-49dc02.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 3688144,
+     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
+    },
+    {
+     "title": "Critical reading (draft): ohmic contacts on high-Al AlGaN, MSc thesis chapters (Nasir)",
+     "href": "files/literature-reading/critical-reading-draft-ohmic-contacts-on-high-al-algan-msc-t-7c9de9.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 19169558,
+     "group": "V-contact readings: drafted by Gemini, reviewed by Codex + Claude"
+    },
+    {
+     "title": "Critical reading (draft): contact sections of a nitride device review (Moustakas and Paiella, 2017)",
+     "href": "files/literature-reading/critical-reading-draft-contact-sections-of-a-nitride-device--d081f7.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 623987,
+     "group": "V-contact readings: drafted by Gemini, reviewed by Codex + Claude"
+    },
+    {
+     "title": "Topic review: how the high-temperature n-contact anneal degrades the p-contact in AlGaN UV-C emitters",
+     "href": "files/literature-reading/topic-review-how-the-high-temperature-n-contact-anneal-degra-b95d8b.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 1218506,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Brief: how the high-temperature n-contact anneal degrades the p-contact in AlGaN UV-C emitters",
+     "href": "files/literature-reading/brief-how-the-high-temperature-n-contact-anneal-degrades-the-4c1ae8.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 660979,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Topic review: reading UV-C LED spectra on an iHR320: grating, slit, second order and defect bands",
+     "href": "files/literature-reading/topic-review-reading-uv-c-led-spectra-on-an-ihr320-grating-s-ffe255.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 1101464,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Brief: reading UV-C LED spectra on an iHR320: grating, slit, second order and defect bands",
+     "href": "files/literature-reading/brief-reading-uv-c-led-spectra-on-an-ihr320-grating-slit-sec-5911ce.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 252890,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Topic review: acid clean before ohmic metal on high-Al n-AlGaN and p-GaN",
+     "href": "files/literature-reading/topic-review-acid-clean-before-ohmic-metal-on-high-al-n-alga-b3434c.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 1369417,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Brief: acid clean before ohmic metal on high-Al n-AlGaN and p-GaN",
+     "href": "files/literature-reading/brief-acid-clean-before-ohmic-metal-on-high-al-n-algan-and-p-cdd548.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 26190,
+     "group": "Reports (IEEE)"
+    },
+    {
+     "title": "Topic review: Mg doping activation in p-GaN and p-AlGaN, recipes and UV-C device consequences",
+     "href": "files/literature-reading/topic-review-mg-doping-activation-in-p-gan-and-p-algan-recip-223622.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:41",
+     "size": 942801,
+     "group": "Reports (IEEE)"
     },
     {
      "title": "Checklist: UV-C LED spectrum measurement on the iHR320 (one page)",
@@ -741,28 +1091,6 @@
      "updated": "2026-12-10 02:00",
      "size": 14567,
      "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Brief: n-contact anneal vs p-contact in AlGaN UV-C emitters",
-     "href": "files/literature-reading/brief-n-contact-anneal-vs-p-contact-in-algan-uv-c-emitters-4c1ae8.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-09 14:57",
-     "size": 661177,
-     "group": "Reports (IEEE)",
-     "pair": "8ae9b54ccf",
-     "role": "brief"
-    },
-    {
-     "title": "Report (IEEE): how the high-temperature n-contact anneal degrades the p-contact in AlGaN UV-C emitters (topic review)",
-     "href": "files/literature-reading/report-ieee-how-the-high-temperature-n-contact-anneal-degrad-b95d8b.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-09 14:56",
-     "size": 1218913,
-     "group": "Reports (IEEE)",
-     "pair": "8ae9b54ccf",
-     "role": "report"
     },
     {
      "title": "Re-check: HF/BOE dip before V-based n-contacts on high-Al n-AlGaN (addendum)",
@@ -783,167 +1111,6 @@
      "group": "Reports (IEEE)"
     },
     {
-     "title": "Report (IEEE, draft): critical reading of multi-step anneal of Ti/Al/Ni/Au (Yan et al., 2012)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-multi-step-anneal-of-t-4d96e2.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:27",
-     "size": 3136693,
-     "group": "V-contact readings: drafted by Gemini, reviewed by Codex + Claude"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of ohmic contacts on high-Al AlGaN, MSc thesis chapters (Nasir)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-ohmic-contacts-on-high-7c9de9.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:27",
-     "size": 19170009,
-     "group": "V-contact readings: drafted by Gemini, reviewed by Codex + Claude"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of contact sections of a nitride device review (Moustakas and Paiella, 2017)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-contact-sections-of-a--d081f7.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:27",
-     "size": 624308,
-     "group": "V-contact readings: drafted by Gemini, reviewed by Codex + Claude"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of V/Al-based n-contacts on high-Al n-AlGaN (Sulmoni et al., 2020)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-v-al-based-n-contacts--7ca630.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:26",
-     "size": 2039342,
-     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of V/Al/Ni/Au on n-Al0.65GaN, Au thickness and anneal (Cho et al., 2022)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-v-al-ni-au-on-n-al0-65-56ebd3.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:26",
-     "size": 6052481,
-     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of V- vs Ti-based contacts to Al-rich n-AlGaN (Haidet et al., 2017)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-v-vs-ti-based-contacts-b5d24f.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:26",
-     "size": 1819468,
-     "group": "V-contact readings: drafted by Gemini, reviewed by Codex + Claude"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of vanadium-based ohmic contact for Al-rich n-AlGaN (Kao et al., 2016)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-vanadium-based-ohmic-c-d5451d.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:26",
-     "size": 3063622,
-     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of RIE surface treatment for contacts on Al-rich n-AlGaN (Sarkar et al., 2017)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-rie-surface-treatment--adcc34.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:26",
-     "size": 944070,
-     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of chemistry of V-based contacts on n-AlN (Pookpanratana et al., 2010)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-chemistry-of-v-based-c-a4fe23.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:26",
-     "size": 3390481,
-     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of V-based contact interface on n-GaN (Pookpanratana et al., 2008)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-v-based-contact-interf-cc43ca.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:26",
-     "size": 403664,
-     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of NiAl3 formation in Al/Ni thin films (Ma et al., 1989)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-nial3-formation-in-al--d3f9d9.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:26",
-     "size": 1170828,
-     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of barrier metal and edge morphology in Ti/Al/X/Au (Wang and Kim, 2012)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-barrier-metal-and-edge-0162b6.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:26",
-     "size": 8840032,
-     "group": "V-contact readings: drafted by Gemini, reviewed by Codex + Claude"
-    },
-    {
-     "title": "Report (IEEE, draft): critical reading of Au-free low-temperature ohmic contacts (Wang et al.)",
-     "href": "files/literature-reading/report-ieee-draft-critical-reading-of-au-free-low-temperatur-49dc02.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 12:26",
-     "size": 3688472,
-     "group": "V-contact readings: drafted by Codex, reviewed by Claude, Gemini review pending"
-    },
-    {
-     "title": "Report (IEEE): vanadium-based n-contacts to Al-rich n-AlGaN",
-     "href": "files/literature-reading/report-ieee-vanadium-based-n-contacts-to-al-rich-n-algan-8cc7bd.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 05:36",
-     "size": 6121900,
-     "group": "Reports (IEEE)",
-     "pair": "96241b20e6",
-     "role": "report"
-    },
-    {
-     "title": "Brief: vanadium-based n-contacts to Al-rich n-AlGaN (key findings)",
-     "href": "files/literature-reading/brief-vanadium-based-n-contacts-to-al-rich-n-algan-key-findi-562c7b.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 05:36",
-     "size": 1758707,
-     "group": "Reports (IEEE)",
-     "pair": "96241b20e6",
-     "role": "brief"
-    },
-    {
-     "title": "Report (IEEE): leakage paths and turn-on voltage shifts in nitride p-n devices and UV-C LEDs (topic review)",
-     "href": "files/literature-reading/report-ieee-leakage-paths-and-turn-on-voltage-shifts-in-nitr-46032d.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 01:22",
-     "size": 65719,
-     "group": "Reports (IEEE)",
-     "pair": "f60bb9fc9e",
-     "role": "report"
-    },
-    {
-     "title": "Brief: leakage paths and turn-on voltage shifts (key findings)",
-     "href": "files/literature-reading/brief-leakage-paths-and-turn-on-voltage-shifts-key-findings-88de16.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-08 01:22",
-     "size": 21318,
-     "group": "Reports (IEEE)",
-     "pair": "f60bb9fc9e",
-     "role": "brief"
-    },
-    {
      "title": "Mindmap: leakage and turn-on",
      "href": "files/literature-reading/mindmap-leakage-and-turn-on-927a8b.canvas.enc",
      "kind": "canvas",
@@ -951,163 +1118,6 @@
      "updated": "2026-12-06 22:09",
      "size": 19630,
      "group": "Mindmaps"
-    },
-    {
-     "title": "Report (IEEE): does the gap between the p-electrode and the ridge or mesa edge change series resistance and turn-on voltage? (topic review)",
-     "href": "files/literature-reading/report-ieee-does-the-gap-between-the-p-electrode-and-the-rid-4f08bb.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-06 21:15",
-     "size": 1603827,
-     "group": "Reports (IEEE)",
-     "pair": "e0ba94e51a",
-     "role": "report"
-    },
-    {
-     "title": "Brief: p-electrode to ridge or mesa edge gap, series resistance and turn-on voltage (key findings)",
-     "href": "files/literature-reading/brief-p-electrode-to-ridge-or-mesa-edge-gap-series-resistanc-d80c6d.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-06 21:15",
-     "size": 1345725,
-     "group": "Reports (IEEE)",
-     "pair": "e0ba94e51a",
-     "role": "brief"
-    },
-    {
-     "title": "Guide (IEEE): developing UV-C LEDs from the ground up, for beginners",
-     "href": "files/literature-reading/guide-ieee-developing-uv-c-leds-from-the-ground-up-for-begin-0d16d6.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:30",
-     "size": 30690,
-     "group": "Guides and explainers"
-    },
-    {
-     "title": "Report (IEEE): developing AlGaN UV-C LEDs, simulation to analysis",
-     "href": "files/literature-reading/report-ieee-developing-algan-uv-c-leds-simulation-to-analysi-d25dd1.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 13607378,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): critical reading of the first UV-C laser diode paper (Zhang et al., 2019)",
-     "href": "files/literature-reading/report-ieee-critical-reading-of-the-first-uv-c-laser-diode-p-7711ee.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 995964,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): critical reading of a two-step plasma etch for UV-C LED n-contacts (Cho et al., 2020)",
-     "href": "files/literature-reading/report-ieee-critical-reading-of-a-two-step-plasma-etch-for-u-572c10.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 550099,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): critical reading of ICP etching of Al-rich AlGaN (Douglas et al., 2017)",
-     "href": "files/literature-reading/report-ieee-critical-reading-of-icp-etching-of-al-rich-algan-1896fd.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 815914,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): critical reading of dry + TMAH sidewall formation in AlGaN (Ghosh et al., 2024)",
-     "href": "files/literature-reading/report-ieee-critical-reading-of-dry-tmah-sidewall-formation--78c1cc.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 1560864,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): critical reading of current crowding in mesa LEDs (Guo et al., 2001)",
-     "href": "files/literature-reading/report-ieee-critical-reading-of-current-crowding-in-mesa-led-4cf5dd.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 1593300,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): critical reading of a deep-UV laser and facet mirror loss (van Deurzen et al., 2021)",
-     "href": "files/literature-reading/report-ieee-critical-reading-of-a-deep-uv-laser-and-facet-mi-fb834f.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 511131,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): HCl and HF cleans before ohmic metal on GaN and AlGaN (topic review)",
-     "href": "files/literature-reading/report-ieee-hcl-and-hf-cleans-before-ohmic-metal-on-gan-and--53f6ab.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 5822582,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): Mg activation in p-GaN and its consequences for UV-C devices (topic review)",
-     "href": "files/literature-reading/report-ieee-mg-activation-in-p-gan-and-its-consequences-for--8cbcb0.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 5140311,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): plasma and wet etching of AlN, AlGaN and GaN (topic review)",
-     "href": "files/literature-reading/report-ieee-plasma-and-wet-etching-of-aln-algan-and-gan-topi-0e3cbb.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 4926210,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): research directions from a UV-C LED geometry test mask (technical note)",
-     "href": "files/literature-reading/report-ieee-research-directions-from-a-uv-c-led-geometry-tes-6fe7be.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 3327832,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): Weisbuch 2020 review of efficient nitride LEDs",
-     "href": "files/literature-reading/report-ieee-weisbuch-2020-review-of-efficient-nitride-leds-efbdc6.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 22:15",
-     "size": 1769410,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): a series resistor in the HVSMU path and TLM contact resistivity (technical note)",
-     "href": "files/literature-reading/report-ieee-a-series-resistor-in-the-hvsmu-path-and-tlm-cont-e7882a.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-05 21:56",
-     "size": 17550,
-     "group": "Reports (IEEE)"
-    },
-    {
-     "title": "Report (IEEE): grating spectrometers for UV-C LED spectra (topic review)",
-     "href": "files/literature-reading/report-ieee-grating-spectrometers-for-uv-c-led-spectra-topic-5adf4a.html.raw",
-     "kind": "html",
-     "locked": false,
-     "updated": "2026-12-05 21:55",
-     "size": 22242,
-     "group": "Reports (IEEE)"
     },
     {
      "title": "Mindmap: V-based n-contacts",
@@ -1144,42 +1154,6 @@
      "updated": "2026-12-04 15:58",
      "size": 14994,
      "group": "Research answers"
-    },
-    {
-     "title": "Reading report: Cho 2020, uvc ncontact twostep",
-     "href": "files/literature-reading/reading-report-cho-2020-uvc-ncontact-twostep-f845ba.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 509542,
-     "group": "Reading reports (locked: contain paper figures)"
-    },
-    {
-     "title": "Reading report: Douglas 2017, alrich algan icp",
-     "href": "files/literature-reading/reading-report-douglas-2017-alrich-algan-icp-d7184b.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 112203,
-     "group": "Reading reports (locked: contain paper figures)"
-    },
-    {
-     "title": "Reading report: Ghosh 2024, algan sidewall tmah",
-     "href": "files/literature-reading/reading-report-ghosh-2024-algan-sidewall-tmah-188a69.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 1220012,
-     "group": "Reading reports (locked: contain paper figures)"
-    },
-    {
-     "title": "Reading report: Vandeurzen 2021, duv mirror loss",
-     "href": "files/literature-reading/reading-report-vandeurzen-2021-duv-mirror-loss-ca48d1.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 01:37",
-     "size": 1667148,
-     "group": "Reading reports (locked: contain paper figures)"
     },
     {
      "title": "Answer: pre-metal surface clean (HCl/HF)",
@@ -1254,8 +1228,8 @@
      "group": "Research answers"
     },
     {
-     "title": "Reading report: Guo 2001, current crowding",
-     "href": "files/literature-reading/reading-report-guo-2001-current-crowding-4a7dce.pdf.enc",
+     "title": "Critical reading (short report): current crowding in mesa LEDs (Guo et al., 2001)",
+     "href": "files/literature-reading/critical-reading-short-report-current-crowding-in-mesa-leds--4a7dce.pdf.enc",
      "kind": "pdf",
      "locked": true,
      "updated": "2026-11-23 22:53",
@@ -1263,8 +1237,8 @@
      "group": "Reading reports (locked: contain paper figures)"
     },
     {
-     "title": "Reading report: Zhang 2019, duv ld",
-     "href": "files/literature-reading/reading-report-zhang-2019-duv-ld-27ee1d.pdf.enc",
+     "title": "Critical reading (short report): the first UV-C laser diode (Zhang et al., 2019)",
+     "href": "files/literature-reading/critical-reading-short-report-the-first-uv-c-laser-diode-zha-27ee1d.pdf.enc",
      "kind": "pdf",
      "locked": true,
      "updated": "2026-11-23 21:26",
