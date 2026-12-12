@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-11",
+  "covers": "2026-12-10",
+  "built": "2026-12-11 00:05",
+  "intro": "Yesterday was about reading electroluminescence spectra correctly, scattered TLM data after an anneal, and two reviews (acid cleans before metal, Mg activation). Ranked: open items waiting on you first, then the next lab tests, then how far the numbers can be trusted.",
+  "questions": [
+    {
+      "id": "q01",
+      "rank": 1,
+      "type": "experiment",
+      "objective": "C4",
+      "sessions": [
+        "Literature Reading",
+        "Laser Diode + LED",
+        "Writing"
+      ],
+      "q": "For the peak near twice the main wavelength: with current, slit and exposure fixed, what would scans with and without a long-pass filter show if it is second-order light, real long-wavelength emission, or fluorescence of the optics under UV?",
+      "why": "The filter test is proposed but not yet done, and the grating label, detector model and any filter in use are still to be read from the set-up.",
+      "followups": [
+        "Which control shows that the filter really blocks the main peak, and how much loss at the long wavelength is just the filter's own transmission?",
+        "Before any new scan: in the existing spectra, corrected for exposure and relative scan response and checked for saturation, is the ratio of this peak to the main peak consistent with a fixed second-order contribution as current density rises?",
+        "If it only shrinks, how would you separate filter leakage from a real defect band underneath?"
+      ]
+    },
+    {
+      "id": "q02",
+      "rank": 2,
+      "type": "analysis",
+      "objective": "P1",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "For the long-pulse and DC LED runs, is I × dV/dI against I a straight line over the fit window, and do its slope (series resistance) and the ideality factor from its intercept (nkT/q, at a stated junction temperature) agree with the diode-equation fit?",
+      "why": "Accepting these fit windows is waiting on you and is this week's plan; a second method that shows where the simple model holds would help you choose.",
+      "followups": [
+        "Over what current range is the plot straight for the short-pulse run, and does that range shrink or bend for long pulses and DC?",
+        "How much smoothing does dV/dI need, and does the answer change with it?",
+        "Which curvature would heating produce, and which would a non-linear contact produce?"
+      ]
+    },
+    {
+      "id": "q03",
+      "rank": 3,
+      "type": "experiment",
+      "objective": "C1",
+      "sessions": [
+        "Writing",
+        "Laser Diode + LED"
+      ],
+      "q": "After the latest RTA some TLMs give a higher current at a larger gap than at a smaller one: which check comes first to tell a probing problem, pad-to-pad contact differences, changed gap lengths and a parallel leakage path apart?",
+      "why": "It decides whether the affected patterns give a reliable sheet resistance and contact resistivity before they are used to judge the anneal.",
+      "followups": [
+        "Does the inverted order survive lifting and re-landing the probes, and swapping the polarity, on the same pads?",
+        "Is the order inverted over the whole voltage range or only at low bias, and do the low-bias sweeps look non-linear or asymmetric in polarity?",
+        "Do the same gap positions misbehave in each affected pattern, and did those patterns follow the expected order before the anneal?"
+      ]
+    },
+    {
+      "id": "q04",
+      "rank": 4,
+      "type": "experiment",
+      "objective": "F4",
+      "sessions": [
+        "Literature Reading"
+      ],
+      "q": "With the revised acid-clean review in hand, what is the smallest dip split that could change your process: no dip against HCl on high-Al n-AlGaN, and no dip, HCl and BOE on p-GaN?",
+      "why": "The review now advises against BOE or HF as the default last step on the n-side and found no direct HCl-versus-BOE comparison on p-GaN, so your own split would decide.",
+      "followups": [
+        "In Banner et al. the acid step always followed UV-ozone: which extra piece would show whether the ozone or the acid raised the contact resistivity?",
+        "How will finished n-metal be protected from a p-side BOE dip, and which spare piece tests that first?",
+        "How many TLM patterns per dip are needed to see a difference larger than the pattern-to-pattern spread?"
+      ]
+    },
+    {
+      "id": "q05",
+      "rank": 5,
+      "type": "experiment",
+      "objective": "P3",
+      "sessions": [
+        "Literature Reading"
+      ],
+      "q": "Were your p-layers already activated after growth, and if not, which N2 anneal split (temperature and time, with an unannealed control) would show the best activation on your own p-GaN and high-Al p-AlGaN?",
+      "why": "Asking the grower and then running the anneal split is the stated next step of the new Mg-activation review.",
+      "followups": [
+        "Jadhav et al. judged activation by contact current: how would you separate more holes from a better contact, for example with TLM sheet resistance or Hall on the same pieces?",
+        "Where does this anneal sit relative to the n-contact anneal, and could one step change the result of the other?",
+        "If p-GaN and the p-AlGaN below it prefer different conditions, which layer should set the recipe for a UV-C device?"
+      ]
+    },
+    {
+      "id": "q06",
+      "rank": 6,
+      "type": "analysis",
+      "objective": "C5",
+      "sessions": [
+        "Laser Diode + LED"
+      ],
+      "q": "The TLM averages now count only fits marked certain: what does that rule leave out, and could it make a poor or non-uniform sample look better than it is when samples are compared?",
+      "why": "The new sample comparison uses averages of repeated TLM measurements, so leaving out uncertain fits can change how samples rank.",
+      "followups": [
+        "Should each average be reported with the number of fits kept out of the number measured?",
+        "Is the difference between samples larger than the spread among repeated measurements of one sample?",
+        "Is the lowest contact resistivity in a table a real best result, or the low end of the scatter?"
+      ]
+    },
+    {
+      "id": "q07",
+      "rank": 7,
+      "type": "analysis",
+      "objective": "C4",
+      "sessions": [
+        "Literature Reading",
+        "Laser Diode + LED"
+      ],
+      "q": "Once the entrance slit and grating settings are confirmed, how much of the measured main-peak width could be instrument broadening, and does the FWHM stop changing as the slit is narrowed?",
+      "why": "The EL analyzer reports FWHM against current density, and the HORIBA figures in the review suggest a wide slit blurs on a scale that matters for a narrow LED peak.",
+      "followups": [
+        "What width does a mercury-lamp line show at the same slit and grating, and can it be used to correct the LED width?",
+        "Does the same lamp reveal a wavelength offset, and could that explain why the long-wavelength peak is not exactly at twice the main one?",
+        "How much signal is lost at a narrower slit, and is the low-current spectrum still measurable?"
+      ]
+    }
+  ],
+  "more": [
+    {
+      "id": "m01",
+      "type": "decision",
+      "objective": "C1",
+      "q": "If no low-bias range supports a standard p-TLM fit, could a joint fit over all gaps separate junction leakage from contact resistance, and which independent leakage measurement would constrain it?"
+    },
+    {
+      "id": "m02",
+      "type": "analysis",
+      "objective": "C4",
+      "q": "Apart from the suspected second-order peak, do any shoulders in your spectra line up with the parasitic bands Piva et al. report, and how does their strength relative to the main peak change with current density?"
+    },
+    {
+      "id": "m03",
+      "type": "literature",
+      "objective": "P3",
+      "q": "Which results in the new Mg-activation review can support the series-resistance workbook's activation inputs at the relevant Al contents, and which only measure proxies such as contact current or neutral Mg?"
+    },
+    {
+      "id": "m04",
+      "type": "concept",
+      "objective": "P4",
+      "q": "In the graded p-side devices reviewed, the metal sits on a p-GaN or p-InGaN cap: what would change for cleaning and contact if it touched the graded AlGaN directly?"
+    },
+    {
+      "id": "m05",
+      "type": "concept",
+      "objective": "F4",
+      "q": "Why might the chemically cleanest AlGaN surface not give the lowest contact resistivity: which surface states, vacancies or residues could help the contact?"
+    },
+    {
+      "id": "m06",
+      "type": "decision",
+      "objective": "C4",
+      "q": "Once the installed grating is identified, what do its efficiency curves predict for the UV-C signal and for second-order light, and how could a UV-blazed grating test that?"
+    },
+    {
+      "id": "m07",
+      "type": "concept",
+      "objective": "P3",
+      "q": "Why can O2 in the activation anneal remove more hydrogen yet not give more holes?"
+    },
+    {
+      "id": "m08",
+      "type": "literature",
+      "objective": "L4",
+      "q": "Which claim in the four draft population-inversion deep reads would you check first against the paper before approving them?"
+    }
+  ]
+}

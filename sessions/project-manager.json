@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-10 02:04",
+  "updated": "2026-12-11 21:48",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
   "done": [
+    {
+      "time": "2026-12-11 21:48",
+      "item": "Nightly output caught up after a pause the user asked for: the 12-10 diary TL;DR was generated and published together with the 12-11 question batch; the diary job resumes on schedule tonight"
+    },
     {
       "time": "2026-12-10 02:04",
       "item": "Nightly jobs confirmed working on schedule after the repair: the 12-10 question batch and the 12-09 diary TL;DR ran on time, passed their checks and were published"
@@ -172,5 +176,5 @@
     "The weekly research report for the week of 11-30 was not produced (Sunday run failed); not rerun by the user's choice, next report Sunday 12-13"
   ],
   "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
-  "today": "Nightly question batch and diary both ran on schedule after the repair."
+  "today": "Paused nightly work for the user, then caught up: 12-10 diary and 12-11 questions published."
 }

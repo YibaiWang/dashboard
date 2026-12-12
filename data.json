@@ -1,7 +1,13 @@
 {
- "built": "2026-12-11 21:44",
+ "built": "2026-12-11 21:48",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-11 21:48",
+   "session": "Project Manager",
+   "item": "Nightly output caught up after a pause the user asked for: the 12-10 diary TL;DR was generated and published together with the 12-11 question batch; the diary job resumes on schedule tonight",
+   "color": "orange"
+  },
   {
    "time": "2026-12-11 21:44",
    "session": "Literature Reading",
@@ -355,12 +361,6 @@
    "session": "Project Manager",
    "item": "Dashboard moved to its new address yibaiwang.github.io/dashboard (repository renamed at the user's request; the old address no longer works)",
    "color": "orange"
-  },
-  {
-   "time": "2026-12-04 16:52",
-   "session": "读博日记 + daily update",
-   "item": "Diary TL;DR reworked into a summary of each day (day in brief, findings by theme, what was built, open threads) instead of a question list; all days regenerated",
-   "color": "pink"
   }
  ],
  "sessions": [
@@ -1637,10 +1637,14 @@
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-10 02:04",
+   "updated": "2026-12-11 21:48",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
    "done": [
+    {
+     "time": "2026-12-11 21:48",
+     "item": "Nightly output caught up after a pause the user asked for: the 12-10 diary TL;DR was generated and published together with the 12-11 question batch; the diary job resumes on schedule tonight"
+    },
     {
      "time": "2026-12-10 02:04",
      "item": "Nightly jobs confirmed working on schedule after the repair: the 12-10 question batch and the 12-09 diary TL;DR ran on time, passed their checks and were published"
@@ -1811,7 +1815,7 @@
     }
    ],
    "next": "Watch the Sunday weekly report run and the first paper deep read under the new queue runner.",
-   "today": "Nightly question batch and diary both ran on schedule after the repair.",
+   "today": "Paused nightly work for the user, then caught up: 12-10 diary and 12-11 questions published.",
    "color": "orange",
    "files": []
   },
@@ -2142,20 +2146,15 @@
    "status": "active",
    "what": "Unattended Claude run that writes a TL;DR of the previous day's research questions (non-research and gibberish dropped), Codex-checked, synced to Drive; catches up after sleep.",
    "output": "diary",
-   "next": "2026-12-11 02:00",
+   "next": "2026-12-12 02:00",
    "n": 1,
    "last": {
     "time": "2026-12-10 02:00",
     "state": "ok"
    },
    "latest": {
-    "summary": "2026-12-09: 15 findings across 3 themes",
+    "summary": "2026-12-10: 12 findings across 3 themes",
     "days": [
-     {
-      "day": "2026-12-03",
-      "entries": 8,
-      "sessions": 2
-     },
      {
       "day": "2026-12-04",
       "entries": 11,
@@ -2185,10 +2184,24 @@
       "day": "2026-12-09",
       "entries": 15,
       "sessions": 3
+     },
+     {
+      "day": "2026-12-10",
+      "entries": 12,
+      "sessions": 3
      }
     ]
    },
    "files": [
+    {
+     "title": "Research TL;DR: tldr-2026-12-10",
+     "href": "files/task-diary/research-tl-dr-tldr-2026-12-10-9463ba.html.enc",
+     "kind": "html",
+     "locked": true,
+     "updated": "2026-12-11 21:48",
+     "size": 10893,
+     "group": ""
+    },
     {
      "title": "Research TL;DR: tldr-2026-12-09",
      "href": "files/task-diary/research-tl-dr-tldr-2026-12-09-b6cbdb.html.enc",
@@ -2242,15 +2255,6 @@
      "updated": "2026-12-05 02:07",
      "size": 9573,
      "group": ""
-    },
-    {
-     "title": "Research TL;DR: tldr-2026-12-03",
-     "href": "files/task-diary/research-tl-dr-tldr-2026-12-03-af1892.html.enc",
-     "kind": "html",
-     "locked": true,
-     "updated": "2026-12-04 16:51",
-     "size": 8802,
-     "group": ""
     }
    ]
   },
@@ -2301,18 +2305,18 @@
    "status": "active",
    "what": "Unattended Claude run that writes the day's study questions across all sessions for the dashboard's questions page, checked against the public-page rules; catches up after sleep. Pushed on the next Github Manager pass.",
    "output": "questions",
-   "next": "2026-12-11 00:00",
+   "next": "2026-12-12 00:00",
    "n": 3,
    "last": {
-    "time": "2026-12-10 00:00",
+    "time": "2026-12-11 00:00",
     "state": "ok"
    },
    "latest": {
-    "summary": "2026-12-10: 7 ranked questions, 7 more",
+    "summary": "2026-12-11: 7 ranked questions, 8 more",
     "items": [
-     "Which processing steps do the p-TLM pads and the LED p-contact share in this campaign, and does any difference between the two flows limit the use of the p-TLM contact resistivity for the LED?",
-     "What limits on temperature overshoot, time at peak and run-to-run repeatability should the RTA pre-run meet, and what must a test piece with n-metal look like afterwards, before you trust the recipe for device pieces?",
-     "How do the main peak and the long-wavelength band each scale with current density, and which trends would be consistent with defect states that saturate, or with electrons leaking past the wells?"
+     "For the peak near twice the main wavelength: with current, slit and exposure fixed, what would scans with and without a long-pass filter show if it is second-order light, real long-wavelength emission, or fluorescence of the optics under UV?",
+     "For the long-pulse and DC LED runs, is I × dV/dI against I a straight line over the fit window, and do its slope (series resistance) and the ideality factor from its intercept (nkT/q, at a stated junction temperature) agree with the diode-equation fit?",
+     "After the latest RTA some TLMs give a higher current at a larger gap than at a smaller one: which check comes first to tell a probing problem, pad-to-pad contact differences, changed gap lengths and a parallel leakage path apart?"
     ],
     "link": "questions.html"
    },
