@@ -1,10 +1,14 @@
 {
   "session": "Literature Reading",
   "project": "Literature reading and research loops for AlGaN UV-C LEDs / laser diodes",
-  "updated": "2026-12-11 01:58",
+  "updated": "2026-12-11 19:33",
   "status": "active",
-  "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with deliverables checked by a Codex worker against saved sources. Latest, acid harm: on high-Al n-AlGaN the HF and BOE cleans tested gave higher contact resistivity than no treatment or HCl; on p-GaN no contact was found to get worse, but data are few; HF on exposed finished n-metal is the clearest risk. No paper found tests a 1:4 HF dip alone. Mg activation: p-GaN activates well in N2 at 700-900 C; for high-Al p-AlGaN the one study found favours N2 at 800 C for 20 min, judged by contact current.",
+  "conclusion": "This session reads papers and runs literature research loops for the UV-C LED/LD work, with deliverables checked by a Codex worker against saved sources. Latest, spectrum peaks: good UV-C LEDs keep their peak fixed up to 200-275 A/cm2, so a redshift with current points to self-heating; weak bands between 240 and 500 nm match published emission from outside the quantum wells (electron overflow, Mg-related pairs, GaN yellow luminescence), which papers identify by changing one layer at a time; a feature near twice the main wavelength behaves like a second-order grating replica and needs an order-sorting filter test.",
   "done": [
+    {
+      "time": "2026-12-11 19:33",
+      "item": "Review of what sets each peak in a UV-C LED spectrum: the main QW peak (shift and width with current), defect and parasitic bands (overflow, Mg-related donor-acceptor pairs, GaN yellow luminescence) and the second-order grating replica, using UV-B, UV-A and GaN papers where UV-C papers are thin. IEEE report plus brief; Codex checked the source note once (0 unsupported, 7 partly supported, all corrected) plus a Claude check; Gemini skipped this week per the user."
+    },
     {
       "time": "2026-12-11 01:58",
       "item": "Short brief on whether HF or HCl before metal can harm high-Al n-AlGaN and p-GaN, including what a 1:4 HF:water mix is; it adds surface mechanisms and metal attack to the acid-clean review. Codex checked it once (26 findings, nearly all applied) plus a Claude check; Gemini skipped this week per the user."
@@ -87,6 +91,22 @@
     }
   ],
   "findings": [
+    {
+      "text": "Piva et al. 2024 (265 nm LED): five parasitic bands at 249, 308, 337, 380 and 506 nm, assigned to interfaces, defects, Mg-related pairs and GaN yellow luminescence; at low current they can match the main peak",
+      "tag": "sourced"
+    },
+    {
+      "text": "Tan et al. 2018 (265 nm-class LEDs): a 304 nm parasitic peak shrank from 5 to 40 QWs and was nearly removed by a nominal 1 nm AlN blocking layer",
+      "tag": "sourced"
+    },
+    {
+      "text": "Kolbe et al. 2017 (310 nm LEDs): a 350 nm band from the p-superlattice, strongest with a constant-Al blocking layer, was cut by stepped or graded designs",
+      "tag": "sourced"
+    },
+    {
+      "text": "Agrawal et al. 2025 and Pandey et al. 2020: UV-C LEDs whose peak did not shift up to 275 and 200 A/cm2",
+      "tag": "sourced"
+    },
     {
       "text": "Chen et al. 2026 (AlN): 3 min in 2% HF left 3 at.% F and small particles assigned to AlF3; 5% HCl left no Cl but removed less oxide",
       "tag": "sourced"
@@ -228,8 +248,9 @@
     "Several older activation papers were read as abstracts only (for example Hull 2000, Nagata 2010, Obata 2004); library copies would firm up the recipe comparison (user, optional)",
     "Spectrometer: grating label, detector model and any filter used are still to be read from the setup",
     "Mask Design questions still need the user's answers",
-    "8 Codex-drafted V-contact readings still need a Gemini review after the budget resets (Sat 12-12)"
+    "8 Codex-drafted V-contact readings still need a Gemini review after the budget resets (Sat 12-12)",
+    "Spectrum peaks: an order-sorting filter rescan, an Hg calibration scan, pulsed vs DC spectra and a temperature series would confirm the readings (user, optional)"
   ],
-  "next": "Test no dip, HCl and 1:4 HF on metal-free p-GaN pieces; run the anneal split after asking the grower about activation; after the Gemini budget resets, review the 8 remaining V-contact readings.",
-  "today": "Brief on possible HF/HCl harm finished and Codex-checked; Mg-activation review and revised acid-clean review finished the evening before."
+  "next": "If the user runs the filter, pulsed and temperature scans, read them against the peak review; after the Gemini budget resets, review the 8 remaining V-contact readings.",
+  "today": "Peak-origins review (main, defect and second-order peaks) finished and Codex-checked; HF/HCl harm brief finished overnight."
 }
