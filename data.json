@@ -1,7 +1,13 @@
 {
- "built": "2026-12-11 22:18",
+ "built": "2026-12-11 22:29",
  "tz": "CT",
  "recent": [
+  {
+   "time": "2026-12-11 22:29",
+   "session": "Project Manager",
+   "item": "Side-by-side reading restored: after full reports were renamed to \"Topic review\" and \"Critical reading\", briefs no longer found their reports. Pairing now recognises the new titles (not the short or draft versions), so all 8 brief and report pairs show Read side by side again. Found by the Writing session; Codex-reviewed",
+   "color": "orange"
+  },
   {
    "time": "2026-12-11 22:17",
    "session": "Writing",
@@ -354,12 +360,6 @@
    "time": "2026-12-05 15:47",
    "session": "Project Manager",
    "item": "Literature: IEEE-style critical reading of the first UV-C laser diode paper (Zhang et al. 2019): research flow, demonstrated-vs-inferred claims, comparison with later UV-B/UV-C lasers; 10 references, page-cited; locked on Literature Reading's Files page under 'Reports (IEEE)'; Codex-checked over three rounds",
-   "color": "orange"
-  },
-  {
-   "time": "2026-12-05 14:01",
-   "session": "Project Manager",
-   "item": "Literature: installed PaperQA2 (local index of 60 papers) and wrote an IEEE-style review of UV-C LED development (simulation, epi, growth, fabrication, measurement, analysis; 26 references with page-level citations); public on Literature Reading's Files page under 'Reports (IEEE)'; checked by Codex over five rounds",
    "color": "orange"
   }
  ],
@@ -758,10 +758,14 @@
   {
    "session": "Project Manager",
    "project": "Workspace management and the Codex-workers kit",
-   "updated": "2026-12-11 21:48",
+   "updated": "2026-12-11 22:29",
    "status": "active",
    "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
    "done": [
+    {
+     "time": "2026-12-11 22:29",
+     "item": "Side-by-side reading restored: after full reports were renamed to \"Topic review\" and \"Critical reading\", briefs no longer found their reports. Pairing now recognises the new titles (not the short or draft versions), so all 8 brief and report pairs show Read side by side again. Found by the Writing session; Codex-reviewed"
+    },
     {
      "time": "2026-12-11 21:48",
      "item": "Nightly output caught up after a pause the user asked for: the 12-10 diary TL;DR was generated and published together with the 12-11 question batch; the diary job resumes on schedule tonight"
@@ -1232,7 +1236,9 @@
      "locked": true,
      "updated": "2026-12-11 21:42",
      "size": 91530,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "d99db51ac0",
+     "role": "brief"
     },
     {
      "title": "Brief: can HF or HCl harm n-AlGaN and p-GaN before metal?",
@@ -1250,7 +1256,9 @@
      "locked": true,
      "updated": "2026-12-11 21:42",
      "size": 907613,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "16d7abd3bc",
+     "role": "report"
     },
     {
      "title": "Brief: main, defect and second-order peaks in a UV-C LED spectrum",
@@ -1260,7 +1268,7 @@
      "updated": "2026-12-11 19:32",
      "size": 289992,
      "group": "Reports (IEEE)",
-     "pair": "c5a55aa8c0",
+     "pair": "16d7abd3bc",
      "role": "brief"
     },
     {
@@ -1414,7 +1422,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 6121067,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "44ec3f3efd",
+     "role": "report"
     },
     {
      "title": "Brief: vanadium-based n-contacts to Al-rich n-AlGaN",
@@ -1423,7 +1433,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 1758441,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "44ec3f3efd",
+     "role": "brief"
     },
     {
      "title": "Technical note: a series resistor in the HVSMU path and TLM contact resistivity",
@@ -1450,7 +1462,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 1603734,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "fc433f3e8f",
+     "role": "report"
     },
     {
      "title": "Brief: p-electrode to ridge or mesa edge gap, series resistance and turn-on voltage",
@@ -1459,7 +1473,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 1345642,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "fc433f3e8f",
+     "role": "brief"
     },
     {
      "title": "Topic review: leakage paths and turn-on voltage shifts in nitride p-n devices and UV-C LEDs",
@@ -1468,7 +1484,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 65392,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "e78a731efa",
+     "role": "report"
     },
     {
      "title": "Brief: leakage paths and turn-on voltage shifts in nitride p-n devices and UV-C LEDs",
@@ -1477,7 +1495,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 21107,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "e78a731efa",
+     "role": "brief"
     },
     {
      "title": "Critical reading (draft): V/Al-based n-contacts on high-Al n-AlGaN (Sulmoni et al., 2020)",
@@ -1603,7 +1623,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 1218506,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "abd9de8b6c",
+     "role": "report"
     },
     {
      "title": "Brief: how the high-temperature n-contact anneal degrades the p-contact in AlGaN UV-C emitters",
@@ -1612,7 +1634,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 660979,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "abd9de8b6c",
+     "role": "brief"
     },
     {
      "title": "Topic review: reading UV-C LED spectra on an iHR320: grating, slit, second order and defect bands",
@@ -1621,7 +1645,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 1101464,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "f86aeea260",
+     "role": "report"
     },
     {
      "title": "Brief: reading UV-C LED spectra on an iHR320: grating, slit, second order and defect bands",
@@ -1630,7 +1656,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 252890,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "f86aeea260",
+     "role": "brief"
     },
     {
      "title": "Topic review: acid clean before ohmic metal on high-Al n-AlGaN and p-GaN",
@@ -1639,7 +1667,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 1369417,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "f9b8c1f5f1",
+     "role": "report"
     },
     {
      "title": "Brief: acid clean before ohmic metal on high-Al n-AlGaN and p-GaN",
@@ -1648,7 +1678,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 26190,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "f9b8c1f5f1",
+     "role": "brief"
     },
     {
      "title": "Topic review: Mg doping activation in p-GaN and p-AlGaN, recipes and UV-C device consequences",
@@ -1657,7 +1689,9 @@
      "locked": true,
      "updated": "2026-12-11 21:41",
      "size": 942801,
-     "group": "Reports (IEEE)"
+     "group": "Reports (IEEE)",
+     "pair": "d99db51ac0",
+     "role": "report"
     },
     {
      "title": "Checklist: UV-C LED spectrum measurement on the iHR320 (one page)",

@@ -213,18 +213,20 @@ class Publisher:
                     f["_d"] = os.path.normcase(os.path.dirname(os.path.abspath(s)))
                     out.append(f)
         out.sort(key=lambda f: f["_k"], reverse=True)
-        # Brief + full report pairs: a "Brief..." entry and a "Report..." entry whose files sit in the same folder get a
+        # Brief + full report pairs: a "Brief..." entry and a full-report entry whose files sit in the same folder get a
         # shared "pair" id (a hash of owner + folder, so no path is published) and a "role", so the pages can show them
         # side by side.
         by_dir = {}
         for f in out:
-            by_dir.setdefault(f["_d"], []).append(f)
-        for d, fs in by_dir.items():
+            by_dir.setdefault((f["_d"], f["group"]), []).append(f)   # one bucket per folder AND group
+        for (d, grp), fs in by_dir.items():
             briefs = [f for f in fs if f["title"].lower().startswith("brief") and f["kind"] == "html"]
-            reports = [f for f in fs if f["title"].lower().startswith("report") and f["kind"] == "html"]
-            # same folder AND same group, exactly one of each: anything ambiguous stays unpaired
-            if len(briefs) == 1 and len(reports) == 1 and briefs[0]["group"] == reports[0]["group"]:
-                pid = hashlib.sha256((owner + "|" + d).encode("utf-8")).hexdigest()[:10]
+            # full reports are titled "Report...", or (naming rule of 2026-12-11) "Topic review: ..." / "Critical reading: ...";
+            # the "Critical reading (short report)" / "(draft)" variants are not the full report and stay unpaired
+            reports = [f for f in fs if f["title"].lower().startswith(("report", "topic review:", "critical reading:")) and f["kind"] == "html"]
+            # exactly one of each in the bucket: anything ambiguous stays unpaired
+            if len(briefs) == 1 and len(reports) == 1:
+                pid = hashlib.sha256(json.dumps([owner, d, grp]).encode("utf-8")).hexdigest()[:10]
                 briefs[0]["pair"] = reports[0]["pair"] = pid
                 briefs[0]["role"], reports[0]["role"] = "brief", "report"
         for f in out:

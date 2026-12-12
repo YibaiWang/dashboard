@@ -1,10 +1,14 @@
 {
   "session": "Project Manager",
   "project": "Workspace management and the Codex-workers kit",
-  "updated": "2026-12-11 21:48",
+  "updated": "2026-12-11 22:29",
   "status": "active",
   "conclusion": "Set up the Claude-as-manager / Codex-as-worker kit on this Windows machine and keep its Windows branch current (now including the Gemini usage fix). Runs the workspace: git goes through the Github Manager session, the workspace lives on the local disk, and this public dashboard is updated with a timestamp whenever a session finishes a job. Paper deep reads now use two engines: Gemini reads, Codex checks.",
   "done": [
+    {
+      "time": "2026-12-11 22:29",
+      "item": "Side-by-side reading restored: after full reports were renamed to \"Topic review\" and \"Critical reading\", briefs no longer found their reports. Pairing now recognises the new titles (not the short or draft versions), so all 8 brief and report pairs show Read side by side again. Found by the Writing session; Codex-reviewed"
+    },
     {
       "time": "2026-12-11 21:48",
       "item": "Nightly output caught up after a pause the user asked for: the 12-10 diary TL;DR was generated and published together with the 12-11 question batch; the diary job resumes on schedule tonight"
