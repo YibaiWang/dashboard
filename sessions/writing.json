@@ -1,10 +1,14 @@
 {
   "session": "Writing",
   "project": "Emails, daily updates and small analyzer requests",
-  "updated": "2026-12-11 21:55",
+  "updated": "2026-12-11 22:17",
   "status": "active",
   "conclusion": "Drafts the user's emails (daily updates, facility and lab requests) straight into the user's mail client as unsent drafts, each checked against the user's notes before it is saved. Also contributed the crosshair cursor now used in the TLM analyzer's version comparison.",
   "done": [
+    {
+      "time": "2026-12-11 22:17",
+      "item": "Daily update for 12/11, with the sample and acid-clean questions folded in, saved as an unsent draft"
+    },
     {
       "time": "2026-12-11 21:55",
       "item": "Reply on the new laser traveler (sample choice and acid-clean question) saved as an unsent draft"
@@ -60,10 +64,6 @@
     {
       "time": "2026-12-02 13:59",
       "item": "TLM analyzer: added the single-sample figure's crosshair cursor to the version comparison (a one-panel combined I–V layout was tried and later replaced by the user's request)"
-    },
-    {
-      "time": "2026-12-02 13:20",
-      "item": "Reply draft to a facility engineer asking which evaporator crystal-monitor issue to watch for"
     }
   ],
   "findings": [],
